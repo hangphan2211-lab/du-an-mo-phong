@@ -32,7 +32,14 @@ const VisualAssets = {
   },
 
   // 2. Ảnh sản phẩm theo danh mục / SKU
+  assetPath(path) {
+    return (typeof window !== 'undefined' && window.__INLINE_ASSET_MAP__ && window.__INLINE_ASSET_MAP__[path]) || path;
+  },
+
   product(type = 'polo', badge = '') {
+    const photo = { polo:'assets/products/polo.webp', headphone:'assets/products/headphones.webp', thermos:'assets/products/thermos.webp', beauty:'assets/products/skincare.webp', stationery:'assets/products/stationery.webp', tote:'assets/products/tote.webp' }[type];
+    if (photo) return this.assetPath(photo);
+
     const configs = {
       polo: {
         bg1: '#0F172A', bg2: '#1E3A8A', accent: '#F97316', label: 'POLO COTTON',
@@ -71,6 +78,9 @@ const VisualAssets = {
 
   // 3. Banner rộng cho Market Lab, Trang trí Shop, Quảng cáo & Ảnh bìa Cộng đồng
   banner(title, subtitle, palette = 'navyOrange', tag = 'E-COM PRACTICE LAB') {
+    const photo = { navyOrange:'assets/banners/market.webp', navyGreen:'assets/banners/rewards.webp', blueSky:'assets/banners/community.webp', flashSale:'assets/banners/flash-sale.webp', social:'assets/banners/community.webp' }[palette];
+    if (photo) return this.assetPath(photo);
+
     const schemes = {
       navyOrange: ['#081226', '#1D4ED8', '#F97316'],
       navyGreen:  ['#0F172A', '#047857', '#10B981'],
@@ -106,6 +116,8 @@ const VisualAssets = {
     if (txt.includes('tai nghe') || txt.includes('bluetooth') || txt.includes('điện tử')) return this.product('headphone');
     if (txt.includes('bình') || txt.includes('nhà cửa') || txt.includes('inox')) return this.product('thermos');
     if (txt.includes('mỹ phẩm') || txt.includes('sắc đẹp') || txt.includes('skincare')) return this.product('beauty');
+    if (txt.includes('văn phòng') || txt.includes('sổ') || txt.includes('bút') || txt.includes('sách')) return this.product('stationery');
+    if (txt.includes('túi') || txt.includes('tote') || txt.includes('phụ kiện')) return this.product('tote');
     return this.product('default');
   }
 };

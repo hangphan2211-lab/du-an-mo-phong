@@ -200,16 +200,17 @@ const MarketLab = {
     return `
       <!-- Bộ ba banner tương tác chuẩn V3.7 — giữ nguyên hero giới thiệu và các bộ lọc ở dưới -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 mb-5">
-        <button type="button" onclick="MarketLab.view='shop';renderApp()" class="lg:col-span-8 relative rounded-3xl overflow-hidden cursor-pointer group shadow-sm text-left">
+        <button type="button" onclick="MarketLab.view='shop';renderApp()" class="lg:col-span-8 relative rounded-3xl overflow-hidden cursor-pointer group shadow-sm text-left market-banner market-banner-primary">
           <img src="${VisualAssets.banner('SIÊU SALE MARKET LAB 12.12', 'Nhập mã LAB10 giảm 10% • Đồng bộ kho & đơn hàng mô phỏng', 'navyOrange', 'SÀN TMĐT THỰC HÀNH')}" alt="Siêu Sale Market Lab" class="w-full h-44 sm:h-52 object-cover" />
-          <span class="absolute bottom-4 right-4 px-3.5 py-2 text-xs font-bold bg-white text-navy-900 rounded-xl shadow">Ghé Gian hàng Shop →</span>
+          <div class="market-banner-copy market-banner-copy-main"><span class="market-banner-kicker">BỘ SƯU TẬP SINH VIÊN</span><strong>Khám phá gian hàng sáng tạo</strong><small>Ưu đãi mỗi ngày · Mua sắm mô phỏng</small></div>
+          <span class="market-banner-cta">Khám phá ngay →</span>
         </button>
         <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3">
-          <button type="button" onclick="MarketLab.sortBy='bestselling';MarketLab.view='home';renderApp()" class="relative rounded-2xl overflow-hidden cursor-pointer text-left shadow-xs">
-            <img src="${VisualAssets.banner('FLASH SALE GIỜ VÀNG', 'Top sản phẩm bán chạy nhất', 'flashSale', 'DEAL SỐC')}" alt="Flash Sale giờ vàng" class="w-full h-24 object-cover" />
+          <button type="button" onclick="MarketLab.sortBy='bestselling';MarketLab.view='home';renderApp()" class="relative rounded-2xl overflow-hidden cursor-pointer text-left shadow-xs market-banner market-banner-secondary">
+            <img src="${VisualAssets.banner('FLASH SALE GIỜ VÀNG', 'Top sản phẩm bán chạy nhất', 'flashSale', 'DEAL SỐC')}" alt="Bộ sưu tập ưu đãi nổi bật" class="w-full h-24 object-cover" /><span class="market-banner-copy mini"><strong>Ưu đãi giờ vàng</strong><small>Khám phá sản phẩm</small></span>
           </button>
-          <button type="button" onclick="navigate('community',{tab:'rewards'})" class="relative rounded-2xl overflow-hidden cursor-pointer text-left shadow-xs">
-            <img src="${VisualAssets.banner('ĐIỂM DANH ĐỔI VOUCHER', 'Nhận thưởng mỗi ngày tại Cộng đồng', 'navyGreen', 'ƯU ĐÃI SINH VIÊN')}" alt="Điểm danh và đổi voucher" class="w-full h-24 object-cover" />
+          <button type="button" onclick="navigate('community',{tab:'rewards'})" class="relative rounded-2xl overflow-hidden cursor-pointer text-left shadow-xs market-banner market-banner-secondary">
+            <img src="${VisualAssets.banner('ĐIỂM DANH ĐỔI VOUCHER', 'Nhận thưởng mỗi ngày tại Cộng đồng', 'navyGreen', 'ƯU ĐÃI SINH VIÊN')}" alt="Điểm danh và đổi voucher" class="w-full h-24 object-cover" /><span class="market-banner-copy mini"><strong>Điểm danh nhận quà</strong><small>Đổi ưu đãi tại cộng đồng</small></span>
           </button>
         </div>
       </div>

@@ -13,16 +13,16 @@ let shopeeTab = 'products';
 
 
 const SPACE_META = {
-  market: {title:'Market Lab — Sàn mua sắm',subtitle:'Sàn mua hàng mô phỏng của sinh viên'},
-  admin: {title:'Admin Console',subtitle:'Quản trị hệ thống và kiểm duyệt'},
+  market: {title:'Sàn mua sắm sinh viên',subtitle:'Sàn mua hàng mô phỏng của sinh viên'},
+  admin: {title:'Quản trị hệ thống',subtitle:'Quản trị hệ thống và kiểm duyệt'},
 
-  dashboard: { title: '1. Tổng quan điều hành', subtitle: 'Theo dõi KPI thời gian thực đồng bộ giữa Shopee, Pancake POS và Kho hàng' },
-  community: { title: '2. Cộng đồng Sinh viên', subtitle: 'Trao đổi case study, hỏi đáp nghiệp vụ thương mại điện tử và thông báo học phần' },
-  shopee:    { title: '3. Gian hàng Shopee', subtitle: 'Quản lý danh mục sản phẩm, SKU, giá bán và đồng bộ tồn kho đa kênh' },
-  orders:    { title: '4. Đơn hàng & Vận chuyển', subtitle: 'Xử lý quy trình xác nhận, đóng gói, giao vận và hoàn hủy thực tế' },
-  pancake:   { title: '5. Pancake POS & Chat', subtitle: 'Chăm sóc khách hàng tập trung, gắn thẻ phân loại và chốt đơn ngay trên khung chat' },
-  finance:   { title: '6. Kho hàng & Tài chính', subtitle: 'Nhập kho, cảnh báo tồn kho thấp và tính toán biên lợi nhuận sau phí sàn' },
-  lab:       { title: '7. Thực hành & Chấm điểm', subtitle: 'Hệ thống tự động ghi nhận thao tác nghiệp vụ thật để tính điểm quá trình' }
+  dashboard: { title: 'Trung tâm sinh viên', subtitle: 'Theo dõi tiến độ, đơn hàng, kinh doanh và hoạt động cộng đồng' },
+  community: { title: 'Cộng đồng sinh viên', subtitle: 'Trao đổi case study, hỏi đáp nghiệp vụ thương mại điện tử và thông báo học phần' },
+  shopee:    { title: 'Gian hàng & tiếp thị', subtitle: 'Quản lý danh mục sản phẩm, SKU, giá bán và đồng bộ tồn kho đa kênh' },
+  orders:    { title: 'Đơn hàng & vận chuyển', subtitle: 'Xử lý quy trình xác nhận, đóng gói, giao vận và hoàn hủy thực tế' },
+  pancake:   { title: 'Bán hàng đa kênh & chat', subtitle: 'Chăm sóc khách hàng tập trung, gắn thẻ phân loại và chốt đơn ngay trên khung chat' },
+  finance:   { title: 'Kho hàng & tài chính', subtitle: 'Nhập kho, cảnh báo tồn kho thấp và tính toán biên lợi nhuận sau phí sàn' },
+  lab:       { title: 'Thực hành & chấm điểm', subtitle: 'Hệ thống tự động ghi nhận thao tác nghiệp vụ thật để tính điểm quá trình' }
 };
 
 const STATUS_MAP = {
@@ -53,11 +53,13 @@ function toggleSidebar(open) {
 
 function toggleSubmenu(subId, space) {
   const panel = document.getElementById(subId);
-  const chev = document.getElementById('chev-' + subId);
-  const isHidden = panel.classList.contains('hidden');
-  panel.classList.toggle('hidden', !isHidden);
-  if (chev) chev.classList.toggle('rotate-180', isHidden);
-  if (space) navigate(space);
+  if (!panel) return;
+  const shouldOpen = panel.classList.contains('hidden');
+  // Chỉ một không gian mở: giảm rối, giữ nguyên mọi button con và onclick của V3.8.
+  document.querySelectorAll('#sidebar-nav .submenu-panel').forEach(p => p.classList.add('hidden'));
+  if (shouldOpen) panel.classList.remove('hidden');
+  if (typeof applyNavState === 'function') applyNavState();
+  if (space && window.innerWidth >= 1024) navigate(space); // Trên điện thoại: mở nhóm trước, chọn mục con sau.
 }
 
 function toggleSpaceSwitcher(force) {

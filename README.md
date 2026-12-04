@@ -86,3 +86,14 @@ Mã nối ghép và tài nguyên SVG trong bản dựng được cung cấp theo
 - **Vai trò demo:** có chọn Sinh viên/Giảng viên/Quản trị chỉ thay đổi màn hình trình diễn, không phải phân quyền thật.
 - **Lệnh kiểm thử:** `node tests/smoke.js && node tests/review-v38.js`; tham khảo kết quả ảnh kiểm thử và báo cáo audit.
 
+
+
+## Cập nhật giao diện V3.9 — Tên riêng, menu dễ tìm, ảnh mới
+
+- **Giữ nguyên:** 7 không gian, 36 nút điều hướng bên dưới nhóm, tất cả module nghiệp vụ, dữ liệu và đường dẫn `onclick` của V3.8.
+- **Thay đổi UI:** tiêu đề độc lập E-Commerce Practice Lab; không quảng bá tên của các nền tảng khác trên màn hình. Những mã kỹ thuật/kênh lịch sử vẫn giữ để không hỏng bản sao lưu, quy tắc tồn kho, API.
+- **Menu:** 7 nhóm thu gọn, mục con được sắp theo tiểu mục, ô tìm chức năng; điện thoại chạm nhóm để mở rồi chạm chức năng để vào.
+- **Ảnh:** `public/assets/products/` có 6 ảnh sản phẩm tạo mới, `public/assets/banners/` có 4 banner phối mới, ưu tiên WebP. Tài nguyên học viên tải lên không bị thay thế.
+- **Demo một tệp:** `public/gemini-ecommerce-lab-demo.html` bao gồm CSS, JS và ảnh (data URI); được tạo cùng giao diện ở `public/index.html`. Có thể mở offline.
+- **Kiểm tra:** `node tests/smoke.js`, `node tests/review-v38.js`, `python3 tests/test-v39-structure.py`. Kiểm thử trình duyệt có bằng chứng ở `docs/v3-9-browser-results.json`.
+- **Cảnh báo:** V3.9 là bản hoàn thiện menu và hình ảnh, không phải bổ sung các backend nâng cao/kiểm thử online còn thiếu trong V3.8. Xem `docs/limitations.md`.

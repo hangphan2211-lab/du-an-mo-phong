@@ -146,19 +146,25 @@ const DataSync = {
 
     if (typeof VisualAssets !== 'undefined') {
       Store.data.products.forEach(p => {
-        if (!p.coverImage && (!p.images || !p.images.length)) {
+        const generatedSvg = url => typeof url === 'string' && url.startsWith('data:image/svg+xml') && /POLO%20COTTON|ANC%20BLUETOOTH|INOX%20304|SKINCARE%20LAB|E-COM%20PRODUCT/i.test(url);
+        // Dữ liệu hình vẽ mẫu V3.7 được nâng sang ảnh mới, riêng ảnh do học viên tải lên luôn được giữ.
+        const coverIsAutoIllustration = generatedSvg(p.coverImage);
+        if ((!p.coverImage && (!p.images || !p.images.length)) || coverIsAutoIllustration) {
           const img = VisualAssets.guessProductImage(p);
+          if (coverIsAutoIllustration) {
+            p.images = (p.images || []).map(url => url === p.coverImage ? img : url);
+            if (!p.images.length) p.images = [img];
+          } else p.images = [img];
           p.coverImage = img;
-          p.images = [img];
         }
       });
 
       if (Store.data.shop) {
         if (!Store.data.shop.logoUrl) Store.data.shop.logoUrl = VisualAssets.avatar(Store.data.shop.shopName || 'SP', 'orange');
-        if (!Store.data.shop.bannerUrl) Store.data.shop.bannerUrl = VisualAssets.banner(Store.data.shop.shopName || 'Shop Sinh Viên Official', Store.data.shop.slogan || 'Chính hãng • Giao nhanh 2H • Đổi trả 7 ngày', 'navyOrange', 'SHOPEE PRACTICE');
+        if (!Store.data.shop.bannerUrl || (typeof Store.data.shop.bannerUrl === 'string' && Store.data.shop.bannerUrl.startsWith('data:image/svg+xml') && Store.data.shop.bannerUrl.includes('SHOPEE%20PRACTICE'))) Store.data.shop.bannerUrl = VisualAssets.banner(Store.data.shop.shopName || 'Shop Sinh Viên Official', Store.data.shop.slogan || 'Chính hãng • Giao nhanh 2H • Đổi trả 7 ngày', 'navyOrange', 'SHOPEE PRACTICE');
       }
 
-      if (Store.data.community?.profile && !Store.data.community.profile.coverUrl) {
+      if (Store.data.community?.profile && (!Store.data.community.profile.coverUrl || (Store.data.community.profile.coverUrl.startsWith('data:image/svg+xml') && Store.data.community.profile.coverUrl.includes('COMMUNITY%20CREATOR')))) {
         Store.data.community.profile.coverUrl = VisualAssets.banner(
           Store.data.community.profile.channelName || 'Kênh Sáng Tạo Sinh Viên',
           'Chia sẻ kinh nghiệm vận hành TMĐT • Review sản phẩm • Affiliate',
