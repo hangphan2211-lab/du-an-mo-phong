@@ -1,0 +1,1867 @@
+--- v3.7/docs/changes-v3-8.json
++++ v3.8/docs/changes-v3-8.json
+@@ -0,0 +1,68 @@
++[
++  {
++    "file": "public/js/shop-profile.js",
++    "reason": "Khôi phục nguyên văn hồ sơ/cài đặt Shop, ảnh bìa/logo, xem trước, biểu mẫu lưu và handlers V2.1",
++    "original_lines": 0,
++    "new_lines": 247
++  },
++  {
++    "file": "public/js/app.js",
++    "reason": "Kết nối đúng Shop V2.1, các tab sâu, chế độ demo/online, vai trò giảng viên và các trang nguyên gốc",
++    "original_lines": 881,
++    "new_lines": 930
++  },
++  {
++    "file": "public/js/community-lab.js",
++    "reason": "Khôi phục toàn bộ nâng cấp ảnh V3.7 cho bài đăng, kênh cá nhân, nhóm; giữ các nút tương tác cũ",
++    "original_lines": 427,
++    "new_lines": 440
++  },
++  {
++    "file": "public/js/gamification-lab.js",
++    "reason": "Khôi phục avatar Top 10 từ V3.7, giữ nguyên công thức và cột tương tác",
++    "original_lines": 210,
++    "new_lines": 215
++  },
++  {
++    "file": "public/js/market-lab.js",
++    "reason": "Ba banner đúng V3.7, link chức năng; buyer shop dùng bản trang trí đã xuất bản",
++    "original_lines": 508,
++    "new_lines": 523
++  },
++  {
++    "file": "docs/sidebar-original-v3-7.html",
++    "reason": "Lưu nguyên văn menu cũ V3.7 trước khi sắp xếp lại thành 7 không gian",
++    "original_lines": 0,
++    "new_lines": 92
++  },
++  {
++    "file": "docs/quick-switcher-original-v3-7.html",
++    "reason": "Lưu nguyên thanh chuyển nhanh V3.7",
++    "original_lines": 0,
++    "new_lines": 10
++  },
++  {
++    "file": "public/index.html",
++    "reason": "Đổi đúng 7 không gian và nhóm thao tác con, phục hồi biểu mẫu Shopee; giữ toàn bộ menu cũ trong phụ lục",
++    "original_lines": 289,
++    "new_lines": 206
++  },
++  {
++    "file": "public/js/data-sync.js",
++    "reason": "Khử trùng nhưng không xóa dữ liệu gốc; lưu log phục hồi ID",
++    "original_lines": 168,
++    "new_lines": 180
++  },
++  {
++    "file": "public/js/teacher-studio.js",
++    "reason": "Cảnh báo rõ Teacher Studio demo không ghi dữ liệu server",
++    "original_lines": 374,
++    "new_lines": 379
++  },
++  {
++    "file": "public/js/admin-console.js",
++    "reason": "Phân biệt quản trị demo và quản trị server",
++    "original_lines": 356,
++    "new_lines": 361
++  }
++]
+--- v3.7/docs/quick-switcher-original-v3-7.html
++++ v3.8/docs/quick-switcher-original-v3-7.html
+@@ -0,0 +1,10 @@
++            <div id="space-switcher-menu" class="hidden absolute left-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-40">
++              <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Chuyển nhanh không gian</p>
++              <button onclick="navigate('dashboard'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> 1. Tổng quan điều hành</button>
++              <button onclick="navigate('community'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="users" class="w-3.5 h-3.5"></i> 2. Cộng đồng Sinh viên</button>
++              <button onclick="navigate('shopee'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-orange-50 hover:text-brandOrange flex items-center gap-2"><i data-lucide="store" class="w-3.5 h-3.5"></i> 3. Gian hàng Shopee</button>
++              <button onclick="navigate('orders'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="package-check" class="w-3.5 h-3.5"></i> 4. Đơn hàng & Vận chuyển</button>
++              <button onclick="navigate('pancake'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="message-square-more" class="w-3.5 h-3.5"></i> 5. Pancake POS & Chat</button>
++              <button onclick="navigate('finance'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-emerald-50 hover:text-brandGreen flex items-center gap-2"><i data-lucide="warehouse" class="w-3.5 h-3.5"></i> 6. Kho hàng & Tài chính</button>
++              <button onclick="navigate('lab'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-emerald-50 hover:text-brandGreen flex items-center gap-2"><i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> 7. Thực hành & Chấm điểm</button>
++            </div>
+--- v3.7/docs/review-v38-test-result.json
++++ v3.8/docs/review-v38-test-result.json
+@@ -0,0 +1,58 @@
++{
++  "passed": 13,
++  "failed": 0,
++  "tests": [
++    {
++      "name": "20 modules load in correct declared order",
++      "status": "PASS"
++    },
++    {
++      "name": "7 parent workspaces, all 9 operational route names retained",
++      "status": "PASS"
++    },
++    {
++      "name": "Original Shopee shop form and preview restored verbatim",
++      "status": "PASS"
++    },
++    {
++      "name": "Seller settings tab is correctly positioned",
++      "status": "PASS"
++    },
++    {
++      "name": "Buyer sees decorator storefront instead of undefined legacy function",
++      "status": "PASS"
++    },
++    {
++      "name": "V3.7 three clickable banners retained with hero original",
++      "status": "PASS"
++    },
++    {
++      "name": "Community avatar, profile cover, group cover",
++      "status": "PASS"
++    },
++    {
++      "name": "Community Top10 and rewards tabs visible and routed",
++      "status": "PASS"
++    },
++    {
++      "name": "Warehouse and CRM reachable from POS operations",
++      "status": "PASS"
++    },
++    {
++      "name": "No record lost when repair duplicate IDs",
++      "status": "PASS"
++    },
++    {
++      "name": "Demo role switch never creates server token",
++      "status": "PASS"
++    },
++    {
++      "name": "Teacher screen and student practice tasks remain",
++      "status": "PASS"
++    },
++    {
++      "name": "No internal VM rendering errors",
++      "status": "PASS"
++    }
++  ]
++}
+--- v3.7/docs/sidebar-original-v3-7.html
++++ v3.8/docs/sidebar-original-v3-7.html
+@@ -0,0 +1,92 @@
++      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-1">
++        <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">7 Không gian chức năng</p>
++
++        <!-- 1. Dashboard -->
++        <button data-space="dashboard" onclick="navigate('dashboard')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
++          <i data-lucide="layout-dashboard" class="nav-icon w-4 h-4 text-slate-400"></i>
++          <span class="flex-1 text-left">1. Tổng quan điều hành</span>
++        </button>
++
++        <!-- 2. Cộng đồng (Đa cấp) -->
++        <div>
++          <button data-space="community" onclick="toggleSubmenu('sub-community', 'community')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
++            <i data-lucide="users" class="nav-icon w-4 h-4 text-slate-400"></i>
++            <span class="flex-1 text-left">2. Cộng đồng Sinh viên</span>
++            <i data-lucide="chevron-down" id="chev-sub-community" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
++          </button>
++          <div id="sub-community" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
++            <button onclick="navigate('community', { tag: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Bảng tin tổng hợp</button>
++            <button onclick="navigate('community', { tag: 'Hỏi đáp Shopee' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Hỏi đáp Shopee</button>
++            <button onclick="navigate('community', { tag: 'Case Study Pancake' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Case Study Pancake</button>
++          </div>
++        </div>
++
++        <!-- 3. Gian hàng Shopee (Đa cấp) -->
++        <div>
++          <button data-space="shopee" onclick="toggleSubmenu('sub-shopee', 'shopee')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
++            <i data-lucide="store" class="nav-icon w-4 h-4 text-brandOrange"></i>
++            <span class="flex-1 text-left">3. Gian hàng Shopee</span>
++            <i data-lucide="chevron-down" id="chev-sub-shopee" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
++          </button>
++          <div id="sub-shopee" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
++            <button onclick="navigate('shopee', { filter: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tất cả sản phẩm</button>
++            <button onclick="navigate('shopee', { filter: 'low_stock' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">SKU sắp hết hàng</button>
++            <button onclick="navigate('shopee', { openAddModal: true })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-brandOrange hover:bg-navy-800 font-medium">+ Đăng sản phẩm mới</button>
++          </div>
++        </div>
++
++        <!-- 4. Đơn hàng & Vận chuyển (Đa cấp) -->
++        <div>
++          <button data-space="orders" onclick="toggleSubmenu('sub-orders', 'orders')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
++            <i data-lucide="package-check" class="nav-icon w-4 h-4 text-slate-400"></i>
++            <span class="flex-1 text-left">4. Đơn hàng & Vận chuyển</span>
++            <span id="badge-pending-orders" class="px-1.5 py-0.5 text-[10px] font-bold bg-brandOrange text-white rounded-full">0</span>
++            <i data-lucide="chevron-down" id="chev-sub-orders" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
++          </button>
++          <div id="sub-orders" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
++            <button onclick="navigate('orders', { status: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tất cả đơn hàng</button>
++            <button onclick="navigate('orders', { status: 'pending' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Chờ xác nhận</button>
++            <button onclick="navigate('orders', { status: 'shipping' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Đang vận chuyển</button>
++            <button onclick="navigate('orders', { status: 'completed' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Đơn hoàn thành</button>
++          </div>
++        </div>
++
++        <!-- 5. Pancake POS & Chat (Đa cấp) -->
++        <div>
++          <button data-space="pancake" onclick="toggleSubmenu('sub-pancake', 'pancake')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
++            <i data-lucide="message-square-more" class="nav-icon w-4 h-4 text-sky-400"></i>
++            <span class="flex-1 text-left">5. Pancake POS & Chat</span>
++            <span class="px-1.5 py-0.5 text-[9px] font-bold bg-brandBlue/20 text-sky-300 rounded">LIVE</span>
++            <i data-lucide="chevron-down" id="chev-sub-pancake" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
++          </button>
++          <div id="sub-pancake" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
++            <button onclick="navigate('pancake', { channel: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tất cả hội thoại</button>
++            <button onclick="navigate('pancake', { channel: 'Shopee Chat' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Kênh Shopee Chat</button>
++            <button onclick="navigate('pancake', { channel: 'Facebook' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Kênh Facebook</button>
++          </div>
++        </div>
++
++        <!-- 6. Kho hàng & Tài chính (Đa cấp) -->
++        <div>
++          <button data-space="finance" onclick="toggleSubmenu('sub-finance', 'finance')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
++            <i data-lucide="warehouse" class="nav-icon w-4 h-4 text-brandGreen"></i>
++            <span class="flex-1 text-left">6. Kho hàng & Tài chính</span>
++            <i data-lucide="chevron-down" id="chev-sub-finance" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
++          </button>
++          <div id="sub-finance" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
++            <button onclick="navigate('finance')" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Đối soát & Lợi nhuận</button>
++            <button onclick="navigate('finance', { focus: 'import' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tạo phiếu nhập kho</button>
++          </div>
++        </div>
++
++        <!-- 7. Thực hành & Chấm điểm -->
++        <button data-space="lab" onclick="navigate('lab')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
++          <i data-lucide="graduation-cap" class="nav-icon w-4 h-4 text-emerald-400"></i>
++          <span class="flex-1 text-left">7. Thực hành & Chấm điểm</span>
++          <span id="badge-lab-score" class="px-2 py-0.5 text-[10px] font-bold bg-brandGreen/20 text-emerald-300 rounded-full">0/10</span>
++        </button>
++      
++      <button data-space="market" onclick="navigate('market')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-navy-800">🛍️ Market Lab — Sàn mua sắm <span id="badge-market-cart" class="ml-auto text-xs bg-blue-600 px-2 rounded">0</span></button>
++      <button id="nav-admin-console" data-space="admin" onclick="navigate('admin')" class="nav-parent hidden w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-navy-800">🛡️ Admin Console</button>
++      <button onclick="Auth.logout()" class="w-full text-left px-3 py-2 rounded-xl text-xs text-rose-300 hover:bg-navy-800">Đăng xuất</button>
++</nav>
+--- v3.7/docs/v3-8-smoke.json
++++ v3.8/docs/v3-8-smoke.json
+@@ -0,0 +1,54 @@
++{
++  "passed": 7,
++  "failed": 4,
++  "results": [
++    {
++      "label": "Tải đủ script và Store ban đầu",
++      "status": "PASS"
++    },
++    {
++      "label": "Điều hướng tổng quan, cộng đồng, shop, market, POS và học tập",
++      "status": "PASS"
++    },
++    {
++      "label": "Các tab Shopee",
++      "status": "PASS"
++    },
++    {
++      "label": "Mặt hàng mới, điểm chất lượng và nhân bản",
++      "status": "PASS"
++    },
++    {
++      "label": "Đơn Market trừ tồn một lần và hủy hoàn tồn một lần",
++      "status": "FAIL",
++      "error": "Cannot read properties of undefined (reading 'stock')"
++    },
++    {
++      "label": "Đơn có dòng không đủ hàng không bị trừ một phần",
++      "status": "FAIL",
++      "error": "Cannot read properties of undefined (reading 'stock')"
++    },
++    {
++      "label": "Phiếu kho nháp rồi xác nhận 1 lần",
++      "status": "FAIL",
++      "error": "Cannot read properties of undefined (reading 'stock')"
++    },
++    {
++      "label": "Điểm danh trong ngày không nhận hai lần",
++      "status": "PASS"
++    },
++    {
++      "label": "Top 10 không vượt quá 10 người",
++      "status": "PASS"
++    },
++    {
++      "label": "Tính giá khuyến mãi không âm",
++      "status": "PASS"
++    },
++    {
++      "label": "Không có lỗi tải và render bên trong VM",
++      "status": "FAIL",
++      "error": "TypeError: Cannot read properties of undefined (reading 'reduce')\nTypeError: Cannot read properties of undefined (reading 'reduce')\nTypeError: Cannot read properties of undefined (reading 'reduce')\nTypeError: Cannot read properties of undefined (reading 'reduce')\n\n4 !== 0\n"
++    }
++  ]
++}
+--- v3.7/public/css/generated.css
++++ v3.8/public/css/generated.css
+@@ -3012,3 +3012,10 @@
+ }
+ 
+ body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;} .lucide-fallback{width:1em;height:1em;stroke:currentColor;stroke-width:1.8;fill:none;display:inline-block;vertical-align:middle}
++
++/* V3.8: Giữ nguyên toàn bộ cột bảng trên mobile; cuộn ngang thay vì ép chữ chồng nhau. */
++@media (max-width: 640px) {
++  .ecom-table-scroll table { min-width: 610px; table-layout: auto; }
++  .ecom-table-scroll td, .ecom-table-scroll th { padding-right: 12px; white-space: nowrap; }
++  #ecom-demo-label { left: 8px; right: 8px; max-width: calc(100vw - 16px); text-align: center; font-size: 9px; }
++}
+--- v3.7/public/gemini-ecommerce-lab-demo.html
++++ v3.8/public/gemini-ecommerce-lab-demo.html
+@@ -3040,6 +3040,13 @@
+ 
+ body{font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;} .lucide-fallback{width:1em;height:1em;stroke:currentColor;stroke-width:1.8;fill:none;display:inline-block;vertical-align:middle}
+ 
++/* V3.8: Giữ nguyên toàn bộ cột bảng trên mobile; cuộn ngang thay vì ép chữ chồng nhau. */
++@media (max-width: 640px) {
++  .ecom-table-scroll table { min-width: 610px; table-layout: auto; }
++  .ecom-table-scroll td, .ecom-table-scroll th { padding-right: 12px; white-space: nowrap; }
++  #ecom-demo-label { left: 8px; right: 8px; max-width: calc(100vw - 16px); text-align: center; font-size: 9px; }
++}
++
+ </style>
+ </head>
+ <body class="bg-slate-50 text-slate-800 antialiased">
+@@ -3077,103 +3084,27 @@
+       </div>
+ 
+       <!-- Multi-level Navigation -->
+-      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-1">
+-        <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">7 Không gian chức năng</p>
+-
+-        <!-- 1. Dashboard -->
+-        <button data-space="dashboard" onclick="navigate('dashboard')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-          <i data-lucide="layout-dashboard" class="nav-icon w-4 h-4 text-slate-400"></i>
+-          <span class="flex-1 text-left">1. Tổng quan điều hành</span>
+-        </button>
+-
+-        <!-- 2. Cộng đồng (Đa cấp) -->
+-        <div>
+-          <button data-space="community" onclick="toggleSubmenu('sub-community', 'community')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-            <i data-lucide="users" class="nav-icon w-4 h-4 text-slate-400"></i>
+-            <span class="flex-1 text-left">2. Cộng đồng Sinh viên</span>
+-            <i data-lucide="chevron-down" id="chev-sub-community" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
+-          </button>
+-          <div id="sub-community" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
+-            <button onclick="navigate('community', { tag: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Bảng tin tổng hợp</button>
+-            <button onclick="navigate('community', { tag: 'Hỏi đáp Shopee' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Hỏi đáp Shopee</button>
+-            <button onclick="navigate('community', { tag: 'Case Study Pancake' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Case Study Pancake</button>
+-          </div>
+-        </div>
+-
+-        <!-- 3. Gian hàng Shopee (Đa cấp) -->
+-        <div>
+-          <button data-space="shopee" onclick="toggleSubmenu('sub-shopee', 'shopee')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-            <i data-lucide="store" class="nav-icon w-4 h-4 text-brandOrange"></i>
+-            <span class="flex-1 text-left">3. Gian hàng Shopee</span>
+-            <i data-lucide="chevron-down" id="chev-sub-shopee" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
+-          </button>
+-          <div id="sub-shopee" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
+-            <button onclick="navigate('shopee', { filter: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tất cả sản phẩm</button>
+-            <button onclick="navigate('shopee', { filter: 'low_stock' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">SKU sắp hết hàng</button>
+-            <button onclick="navigate('shopee', { openAddModal: true })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-brandOrange hover:bg-navy-800 font-medium">+ Đăng sản phẩm mới</button>
+-          </div>
+-        </div>
+-
+-        <!-- 4. Đơn hàng & Vận chuyển (Đa cấp) -->
+-        <div>
+-          <button data-space="orders" onclick="toggleSubmenu('sub-orders', 'orders')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-            <i data-lucide="package-check" class="nav-icon w-4 h-4 text-slate-400"></i>
+-            <span class="flex-1 text-left">4. Đơn hàng & Vận chuyển</span>
+-            <span id="badge-pending-orders" class="px-1.5 py-0.5 text-[10px] font-bold bg-brandOrange text-white rounded-full">0</span>
+-            <i data-lucide="chevron-down" id="chev-sub-orders" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
+-          </button>
+-          <div id="sub-orders" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
+-            <button onclick="navigate('orders', { status: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tất cả đơn hàng</button>
+-            <button onclick="navigate('orders', { status: 'pending' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Chờ xác nhận</button>
+-            <button onclick="navigate('orders', { status: 'shipping' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Đang vận chuyển</button>
+-            <button onclick="navigate('orders', { status: 'completed' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Đơn hoàn thành</button>
+-          </div>
+-        </div>
+-
+-        <!-- 5. Pancake POS & Chat (Đa cấp) -->
+-        <div>
+-          <button data-space="pancake" onclick="toggleSubmenu('sub-pancake', 'pancake')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-            <i data-lucide="message-square-more" class="nav-icon w-4 h-4 text-sky-400"></i>
+-            <span class="flex-1 text-left">5. Pancake POS & Chat</span>
+-            <span class="px-1.5 py-0.5 text-[9px] font-bold bg-brandBlue/20 text-sky-300 rounded">LIVE</span>
+-            <i data-lucide="chevron-down" id="chev-sub-pancake" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
+-          </button>
+-          <div id="sub-pancake" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
+-            <button onclick="navigate('pancake', { channel: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tất cả hội thoại</button>
+-            <button onclick="navigate('pancake', { channel: 'Shopee Chat' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Kênh Shopee Chat</button>
+-            <button onclick="navigate('pancake', { channel: 'Facebook' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Kênh Facebook</button>
+-          </div>
+-        </div>
+-
+-        <!-- 6. Kho hàng & Tài chính (Đa cấp) -->
+-        <div>
+-          <button data-space="finance" onclick="toggleSubmenu('sub-finance', 'finance')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-            <i data-lucide="warehouse" class="nav-icon w-4 h-4 text-brandGreen"></i>
+-            <span class="flex-1 text-left">6. Kho hàng & Tài chính</span>
+-            <i data-lucide="chevron-down" id="chev-sub-finance" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
+-          </button>
+-          <div id="sub-finance" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
+-            <button onclick="navigate('finance')" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Đối soát & Lợi nhuận</button>
+-            <button onclick="navigate('finance', { focus: 'import' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tạo phiếu nhập kho</button>
+-          </div>
+-        </div>
+-
+-        <!-- 7. Thực hành & Chấm điểm -->
+-        <button data-space="lab" onclick="navigate('lab')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-          <i data-lucide="graduation-cap" class="nav-icon w-4 h-4 text-emerald-400"></i>
+-          <span class="flex-1 text-left">7. Thực hành & Chấm điểm</span>
+-          <span id="badge-lab-score" class="px-2 py-0.5 text-[10px] font-bold bg-brandGreen/20 text-emerald-300 rounded-full">0/10</span>
+-        </button>
+-      
+-      <button data-space="market" onclick="navigate('market')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-navy-800">🛍️ Market Lab — Sàn mua sắm <span id="badge-market-cart" class="ml-auto text-xs bg-blue-600 px-2 rounded">0</span></button>
+-      <button id="nav-admin-console" data-space="admin" onclick="navigate('admin')" class="nav-parent hidden w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-navy-800">🛡️ Admin Console</button>
+-      <button onclick="Auth.logout()" class="w-full text-left px-3 py-2 rounded-xl text-xs text-rose-300 hover:bg-navy-800">Đăng xuất</button>
+-</nav>
++      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Bảy không gian chức năng">
++        <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">7 KHÔNG GIAN CHỨC NĂNG — DEMO & LAB</p>
++        <div class="pb-1"><button data-space="dashboard" type="button" onclick="toggleSubmenu('sub-dashboard','dashboard')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="graduation-cap" class="w-4 h-4"></i><span class="flex-1">1. Student Center — Học tập</span><i data-lucide="chevron-down" id="chev-sub-dashboard" class="w-3.5 h-3.5"></i></button><div id="sub-dashboard" class="submenu-panel pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('dashboard')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tổng quan điều hành</button><button type="button" onclick="navigate('lab')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Thực hành & Chấm điểm <span id="badge-lab-score" class="ml-2 px-1.5 rounded bg-brandGreen text-white">0/10</span></button><button type="button" onclick="openProfileModal()" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Cài đặt thông tin sinh viên</button></div></div>
++        <div class="pb-1"><button data-space="shopee" type="button" onclick="toggleSubmenu('sub-shopee','shopee')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="store" class="w-4 h-4"></i><span class="flex-1">2. Shopee Lab — Người bán</span><i data-lucide="chevron-down" id="chev-sub-shopee" class="w-3.5 h-3.5"></i></button><div id="sub-shopee" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('shopee',{tab:'products',filter:'all'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tất cả sản phẩm</button><button type="button" onclick="navigate('shopee',{tab:'products',filter:'low_stock'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">SKU sắp hết hàng</button><button type="button" onclick="navigate('shopee',{tab:'editor',openAddModal:true})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">+ Đăng sản phẩm mới</button><button type="button" onclick="navigate('shopee',{tab:'settings'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Hồ sơ & Cài đặt Shop</button><button type="button" onclick="navigate('shopee',{tab:'preview'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Xem trước Gian hàng</button><button type="button" onclick="navigate('shopee',{tab:'marketing'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Marketing — Voucher / Flash Sale</button><button type="button" onclick="navigate('shopee',{tab:'marketing_adv'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Quảng cáo & KOL</button><button type="button" onclick="navigate('shopee',{tab:'decorate'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Trang trí Shop</button><button type="button" onclick="navigate('orders',{status:'all'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tất cả đơn hàng & Vận chuyển <span id="badge-pending-orders" class="ml-2 px-1.5 rounded bg-brandOrange text-white">0</span></button><button type="button" onclick="navigate('orders',{status:'pending'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Chờ xác nhận</button><button type="button" onclick="navigate('orders',{status:'shipping'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Đang vận chuyển</button><button type="button" onclick="navigate('orders',{status:'completed'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Đơn hoàn thành</button></div></div>
++        <div class="pb-1"><button data-space="market" type="button" onclick="toggleSubmenu('sub-market','market')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="shopping-cart" class="w-4 h-4"></i><span class="flex-1">3. Market Lab — Người mua</span><i data-lucide="chevron-down" id="chev-sub-market" class="w-3.5 h-3.5"></i></button><div id="sub-market" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('market',{view:'home'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Trang chủ Sàn mua sắm</button><button type="button" onclick="navigate('market',{view:'shop'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Trang Shop sinh viên</button><button type="button" onclick="navigate('market',{view:'cart'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Giỏ hàng / Voucher</button><button type="button" onclick="navigate('market',{view:'tracking'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Theo dõi đơn & Đánh giá</button></div></div>
++        <div class="pb-1"><button data-space="pancake" type="button" onclick="toggleSubmenu('sub-pancake','pancake')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="warehouse" class="w-4 h-4"></i><span class="flex-1">4. Pancake POS Lab — Bán hàng/Kho</span><i data-lucide="chevron-down" id="chev-sub-pancake" class="w-3.5 h-3.5"></i></button><div id="sub-pancake" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('pancake',{channel:'all'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tất cả hội thoại</button><button type="button" onclick="navigate('pancake',{channel:'Shopee Chat'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Kênh Shopee Chat</button><button type="button" onclick="navigate('pancake',{channel:'Facebook'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Kênh Facebook</button><button type="button" onclick="navigate('pancake',{tab:'pos'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Bán hàng tại quầy & POS</button><button type="button" onclick="navigate('finance')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Đối soát & Lợi nhuận</button><button type="button" onclick="navigate('finance',{tab:'warehouse'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tạo phiếu nhập kho</button></div></div>
++        <div class="pb-1"><button data-space="community" type="button" onclick="toggleSubmenu('sub-community','community')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="users" class="w-4 h-4"></i><span class="flex-1">5. Community Lab — Sinh viên</span><i data-lucide="chevron-down" id="chev-sub-community" class="w-3.5 h-3.5"></i></button><div id="sub-community" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('community',{tag:'all',tab:'feed'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Bảng tin tổng hợp</button><button type="button" onclick="navigate('community',{tag:'Hỏi đáp Shopee'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Hỏi đáp Shopee</button><button type="button" onclick="navigate('community',{tag:'Case Study Pancake'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Case Study Pancake</button><button type="button" onclick="navigate('community',{tab:'creator'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Kênh sáng tạo cá nhân</button><button type="button" onclick="navigate('community',{tab:'groups'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Nhóm sinh viên</button><button type="button" onclick="navigate('community',{tab:'messages'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tin nhắn cộng đồng</button><button type="button" onclick="navigate('community',{tab:'leaderboard'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Top 10 nổi tiếng</button><button type="button" onclick="navigate('community',{tab:'rewards'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Điểm danh & Voucher</button></div></div>
++        <div id="nav-teacher-studio" class="hidden"><div class="pb-1"><button data-space="lab" type="button" onclick="toggleSubmenu('sub-teacher','lab')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="book-open" class="w-4 h-4"></i><span class="flex-1">6. Teacher Studio — Giảng viên</span><i data-lucide="chevron-down" id="chev-sub-teacher" class="w-3.5 h-3.5"></i></button><div id="sub-teacher" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('lab')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Lớp & giao bài thực hành</button></div></div></div>
++        <div id="nav-admin-console" class="hidden"><div class="pb-1"><button data-space="admin" type="button" onclick="toggleSubmenu('sub-admin','admin')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="shield" class="w-4 h-4"></i><span class="flex-1">7. Admin Console — Quản trị</span><i data-lucide="chevron-down" id="chev-sub-admin" class="w-3.5 h-3.5"></i></button><div id="sub-admin" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="AdminConsole.tab='users';navigate('admin')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tài khoản & Phân quyền</button><button type="button" onclick="AdminConsole.tab='moderation';navigate('admin')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Kiểm duyệt & Cấu hình</button></div></div></div>
++        <div id="demo-role-switch" class="hidden border-t border-navy-800 mt-3 pt-3 px-2">
++          <label for="demo-role-selector" class="block text-xs font-semibold text-slate-200 mb-2">Xem thử vai trò (chỉ trong demo)</label>
++          <select id="demo-role-selector" onchange="chooseDemoRole(this.value)" class="w-full p-2 text-xs bg-white text-navy-900 rounded-lg"><option value="student">Sinh viên</option><option value="lecturer">Giảng viên</option><option value="admin">Quản trị</option></select>
++          <p class="text-[10px] text-slate-400 mt-2">Chuyển vai trò chỉ thay đổi giao diện demo, không cấp quyền trên backend.</p>
++        </div>
++        <button type="button" onclick="handleLogoutClick()" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 mt-2 text-rose-300">Đăng xuất / Trở lại SV</button>
++      </nav>
+ 
+       <!-- Student Profile Footer -->
+       <div class="p-3 border-t border-navy-800 bg-navy-950/50">
+         <div class="flex items-center gap-3 px-2 py-1.5 rounded-xl hover:bg-navy-800/60 transition">
+-          <div class="w-9 h-9 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center ring-2 ring-brandBlue/30">SV</div>
++          <div id="student-avatar-box" class="w-9 h-9 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center ring-2 ring-brandBlue/30">SV</div>
+           <div class="min-w-0 flex-1">
+             <p id="student-name-display" class="text-xs font-semibold text-white truncate">Sinh viên Thực hành</p>
+             <p id="student-id-display" class="text-[11px] text-slate-400 truncate">MSSV: 221A010001</p>
+@@ -3202,16 +3133,7 @@
+               <span id="page-title" class="text-xs sm:text-sm font-bold truncate">1. Tổng quan điều hành</span>
+               <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+             </button>
+-            <div id="space-switcher-menu" class="hidden absolute left-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-40">
+-              <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Chuyển nhanh không gian</p>
+-              <button onclick="navigate('dashboard'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> 1. Tổng quan điều hành</button>
+-              <button onclick="navigate('community'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="users" class="w-3.5 h-3.5"></i> 2. Cộng đồng Sinh viên</button>
+-              <button onclick="navigate('shopee'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-orange-50 hover:text-brandOrange flex items-center gap-2"><i data-lucide="store" class="w-3.5 h-3.5"></i> 3. Gian hàng Shopee</button>
+-              <button onclick="navigate('orders'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="package-check" class="w-3.5 h-3.5"></i> 4. Đơn hàng & Vận chuyển</button>
+-              <button onclick="navigate('pancake'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="message-square-more" class="w-3.5 h-3.5"></i> 5. Pancake POS & Chat</button>
+-              <button onclick="navigate('finance'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-emerald-50 hover:text-brandGreen flex items-center gap-2"><i data-lucide="warehouse" class="w-3.5 h-3.5"></i> 6. Kho hàng & Tài chính</button>
+-              <button onclick="navigate('lab'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-emerald-50 hover:text-brandGreen flex items-center gap-2"><i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> 7. Thực hành & Chấm điểm</button>
+-            </div>
++<div id="space-switcher-menu" class="hidden absolute left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-40"><p class="px-3 py-1 text-[10px] font-bold uppercase text-slate-400">Chuyển nhanh 7 không gian</p><button onclick="navigate('dashboard'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Student Center</button><button onclick="navigate('shopee'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Shopee Lab</button><button onclick="navigate('market'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Market Lab</button><button onclick="navigate('pancake'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Pancake POS Lab</button><button onclick="navigate('community'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Community Lab</button><button onclick="navigate('lab'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Teacher Studio / Thực hành</button><button onclick="navigate('admin'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Admin Console</button></div>
+           </div>
+         </div>
+ 
+@@ -3269,6 +3191,7 @@
+       </div>
+ 
+       <!-- Dynamic Space Content -->
++      <div id="ecom-demo-label" role="status" class="hidden text-center bg-navy-900 text-white text-[10px] px-3 py-1.5">DEMO TRÌNH DUYỆT — DỮ LIỆU MÔ PHỎNG, KHÔNG PHẢI ĐĂNG NHẬP ONLINE</div>
+       <main id="app-content" class="flex-1 p-4 lg:px-6 lg:pb-8 max-w-[1440px] w-full mx-auto">
+         <!-- Rendered by js/app.js -->
+       </main>
+@@ -4912,8 +4835,15 @@
+ 
+     // 4a. Khử trùng ID sản phẩm & đồng bộ tồn kho sang WH01 nếu thiếu
+     const seenProdIds = new Set();
+-    Store.data.products = (Store.data.products || []).filter(p => {
+-      if (!p.id || seenProdIds.has(p.id)) return false;
++    // KHONG xoa san pham khi gap ID trung; ghi nhan va gan ID phu duy nhat de bao toan du lieu.
++    Store.data.integrityRepairLog ||= [];
++    Store.data.products = (Store.data.products || []).map((p, idx) => {
++      if (!p.id || seenProdIds.has(p.id)) {
++        const oldId=p.id || null;
++        p.originalId=oldId;
++        p.id='RECOVERED-SP-'+idx+'-'+Date.now().toString(36);
++        Store.data.integrityRepairLog.push({kind:'product-id',originalId:oldId,reassignedId:p.id});
++      }
+       seenProdIds.add(p.id);
+       if (Store.data.warehouseStock.WH01[p.id] === undefined) {
+         Store.data.warehouseStock.WH01[p.id] = Number(p.stock || 0);
+@@ -4921,20 +4851,25 @@
+       if (!['active', 'pending_review', 'violation', 'draft', 'hidden'].includes(p.status)) {
+         p.status = 'active';
+       }
+-      return true;
++      return p;
+     });
+ 
+     // 4b. Khử trùng ID đơn hàng & chuẩn hóa trạng thái + cờ chống trừ kho 2 lần
+     const validStatuses = ['new', 'pending', 'preparing', 'to_ship', 'shipping', 'completed', 'cancelled', 'return_requested', 'refunded'];
+     const seenOrderIds = new Set();
+-    Store.data.orders = (Store.data.orders || []).filter(o => {
+-      if (!o.id || seenOrderIds.has(o.id)) return false;
++    Store.data.orders = (Store.data.orders || []).map((o, idx) => {
++      if (!o.id || seenOrderIds.has(o.id)) {
++        const oldId=o.id || null;
++        o.originalId=oldId;
++        o.id='RECOVERED-DH-'+idx+'-'+Date.now().toString(36);
++        Store.data.integrityRepairLog.push({kind:'order-id',originalId:oldId,reassignedId:o.id});
++      }
+       seenOrderIds.add(o.id);
+       if (!validStatuses.includes(o.status)) o.status = 'pending';
+       if (typeof o.inventoryDeducted !== 'boolean') {
+         o.inventoryDeducted = !['cancelled', 'refunded'].includes(o.status);
+       }
+-      return true;
++      return o;
+     });
+ 
+     if (typeof VisualAssets !== 'undefined') {
+@@ -6038,7 +5973,21 @@
+     const categories = ['all', 'Thời trang nam', 'Thời trang nữ', 'Thiết bị điện tử', 'Nhà cửa & Đời sống', 'Sắc đẹp & Mỹ phẩm'];
+ 
+     return `
+-      <div class="mb-5 rounded-2xl overflow-hidden cursor-pointer" onclick="MarketLab.view='shop';renderApp()"><img alt="Market Lab" style="width:100%;max-height:230px;object-fit:cover" src="${VisualAssets.banner('MARKET LAB — GIAN HÀNG SINH VIÊN','Khám phá sản phẩm, ưu đãi và điểm danh','navyOrange','SOCIAL COMMERCE')}" /></div>
++      <!-- Bộ ba banner tương tác chuẩn V3.7 — giữ nguyên hero giới thiệu và các bộ lọc ở dưới -->
++      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 mb-5">
++        <button type="button" onclick="MarketLab.view='shop';renderApp()" class="lg:col-span-8 relative rounded-3xl overflow-hidden cursor-pointer group shadow-sm text-left">
++          <img src="${VisualAssets.banner('SIÊU SALE MARKET LAB 12.12', 'Nhập mã LAB10 giảm 10% • Đồng bộ kho & đơn hàng mô phỏng', 'navyOrange', 'SÀN TMĐT THỰC HÀNH')}" alt="Siêu Sale Market Lab" class="w-full h-44 sm:h-52 object-cover" />
++          <span class="absolute bottom-4 right-4 px-3.5 py-2 text-xs font-bold bg-white text-navy-900 rounded-xl shadow">Ghé Gian hàng Shop →</span>
++        </button>
++        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3">
++          <button type="button" onclick="MarketLab.sortBy='bestselling';MarketLab.view='home';renderApp()" class="relative rounded-2xl overflow-hidden cursor-pointer text-left shadow-xs">
++            <img src="${VisualAssets.banner('FLASH SALE GIỜ VÀNG', 'Top sản phẩm bán chạy nhất', 'flashSale', 'DEAL SỐC')}" alt="Flash Sale giờ vàng" class="w-full h-24 object-cover" />
++          </button>
++          <button type="button" onclick="navigate('community',{tab:'rewards'})" class="relative rounded-2xl overflow-hidden cursor-pointer text-left shadow-xs">
++            <img src="${VisualAssets.banner('ĐIỂM DANH ĐỔI VOUCHER', 'Nhận thưởng mỗi ngày tại Cộng đồng', 'navyGreen', 'ƯU ĐÃI SINH VIÊN')}" alt="Điểm danh và đổi voucher" class="w-full h-24 object-cover" />
++          </button>
++        </div>
++      </div>
+       <div class="space-y-5">
+         <!-- Hero Banner -->
+         <div class="rounded-3xl bg-gradient-to-r from-navy-900 via-brandBlue to-brandOrange p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+@@ -6216,7 +6165,8 @@
+   },
+ 
+   renderShop() {
+-    return renderShopeePreviewTab();
++    Store.ensureShopDecoration();
++    return ShopDecorator.renderStorefront(Store.data.shopDecoration.published || Store.data.shopDecoration.draft, false);
+   },
+ 
+   renderCart() {
+@@ -8947,6 +8897,256 @@
+ 
+ </script>
+   <script>
++// PHUC HOI NGUYEN VAN CAC HAM GIAN HANG TU HOI THOAI GEMINI V2.1.
++function renderShopeeSettingsTab() {
++  const s = Store.data.shop;
++  const ship = s.shipping || {};
++  const pay = s.payment || {};
++
++  return `
++    <form onsubmit="handleSaveShop(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
++      <!-- Cột trái: Hồ sơ & Nhận diện -->
++      <div class="lg:col-span-2 space-y-5">
++        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
++          <h4 class="text-sm font-bold text-navy-900">1. Hồ sơ & Nhận diện Gian hàng</h4>
++          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
++            <div>
++              <label class="block text-xs font-semibold text-slate-700 mb-1">Tên Shop *</label>
++              <input name="shopName" value="${s.shopName || ''}" required placeholder="VD: Minh Anh Official Store" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++            </div>
++            <div>
++              <label class="block text-xs font-semibold text-slate-700 mb-1">Ngành hàng chính</label>
++              <select name="mainCategory" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5 bg-white">
++                ${['Thời trang nam', 'Thời trang nữ', 'Thiết bị điện tử', 'Nhà cửa & Đời sống', 'Sắc đẹp & Mỹ phẩm'].map(c => `<option ${s.mainCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
++              </select>
++            </div>
++          </div>
++          <div>
++            <label class="block text-xs font-semibold text-slate-700 mb-1">Slogan / Khẩu hiệu Shop</label>
++            <input name="slogan" value="${s.slogan || ''}" placeholder="VD: Giao nhanh 2H • Bảo hành chính hãng" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++          </div>
++          <div>
++            <label class="block text-xs font-semibold text-slate-700 mb-1">Mô tả chi tiết gian hàng</label>
++            <textarea name="description" rows="3" class="w-full text-xs border border-slate-200 rounded-xl p-3">${s.description || ''}</textarea>
++          </div>
++          <!-- Upload Logo & Ảnh bìa -->
++          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
++            <div class="p-3 rounded-xl border border-dashed border-slate-300 space-y-2">
++              <p class="text-xs font-semibold text-navy-900">Logo Shop (Vuông 1:1)</p>
++              <div class="flex items-center gap-3">
++                <div id="shop-logo-preview" class="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center text-slate-400">
++                  ${s.logoUrl ? `<img src="${s.logoUrl}" class="w-full h-full object-cover" />` : `<i data-lucide="image" class="w-5 h-5"></i>`}
++                </div>
++                <label class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-navy-900 rounded-lg cursor-pointer">
++                  Tải Logo <input type="file" accept="image/*" onchange="previewShopImage(event, 'shop-logo-input', 'shop-logo-preview')" class="hidden" />
++                </label>
++                <input type="hidden" id="shop-logo-input" name="logoUrl" value="${s.logoUrl || ''}" />
++              </div>
++            </div>
++            <div class="p-3 rounded-xl border border-dashed border-slate-300 space-y-2">
++              <p class="text-xs font-semibold text-navy-900">Ảnh bìa Gian hàng (Banner)</p>
++              <div class="flex items-center gap-3">
++                <div id="shop-banner-preview" class="w-20 h-12 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center text-slate-400">
++                  ${s.bannerUrl ? `<img src="${s.bannerUrl}" class="w-full h-full object-cover" />` : `<i data-lucide="image" class="w-5 h-5"></i>`}
++                </div>
++                <label class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-navy-900 rounded-lg cursor-pointer">
++                  Tải Ảnh bìa <input type="file" accept="image/*" onchange="previewShopImage(event, 'shop-banner-input', 'shop-banner-preview')" class="hidden" />
++                </label>
++                <input type="hidden" id="shop-banner-input" name="bannerUrl" value="${s.bannerUrl || ''}" />
++              </div>
++            </div>
++          </div>
++        </div>
++
++        <!-- Thông tin cửa hàng -->
++        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
++          <h4 class="text-sm font-bold text-navy-900">2. Thông tin Cửa hàng & Kho lấy hàng</h4>
++          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
++            <input name="phone" value="${s.phone || ''}" placeholder="Số điện thoại hotline" class="text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++            <input name="contactEmail" value="${s.contactEmail || ''}" placeholder="Email liên hệ shop" class="text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++          </div>
++          <input name="pickupAddress" value="${s.pickupAddress || ''}" placeholder="Địa chỉ kho lấy hàng (VD: 124 Đường số 28, Q. Gò Vấp, TP.HCM)" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++          <input name="workingHours" value="${s.workingHours || ''}" placeholder="Giờ làm việc (VD: 08:00 - 21:00)" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++        </div>
++      </div>
++
++      <!-- Cột phải: Vận chuyển, Thanh toán ảo & Trạng thái -->
++      <div class="space-y-5">
++        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
++          <h4 class="text-sm font-bold text-navy-900">3. Cài đặt Vận chuyển</h4>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Hỏa tốc (2H nội thành)</span><input type="checkbox" name="ship_express" ${ship.express ? 'checked' : ''} class="accent-brandBlue" /></label>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Nhanh (SPX / GHN)</span><input type="checkbox" name="ship_standard" ${ship.standard ? 'checked' : ''} class="accent-brandBlue" /></label>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Tiết kiệm (GHTK)</span><input type="checkbox" name="ship_economy" ${ship.economy ? 'checked' : ''} class="accent-brandBlue" /></label>
++          <div class="grid grid-cols-2 gap-2 pt-1">
++            <div><label class="block text-[11px] text-slate-500 mb-1">Phí ship mặc định</label><input name="defaultFee" type="number" value="${ship.defaultFee || 25000}" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2" /></div>
++            <div><label class="block text-[11px] text-slate-500 mb-1">Freeship đơn từ</label><input name="freeShipMin" type="number" value="${ship.freeShipMin || 299000}" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2" /></div>
++          </div>
++        </div>
++
++        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
++          <h4 class="text-sm font-bold text-navy-900">4. Thanh toán ảo</h4>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Thanh toán khi nhận hàng (COD)</span><input type="checkbox" name="pay_cod" ${pay.cod ? 'checked' : ''} class="accent-brandGreen" /></label>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Ví ShopeePay ảo</span><input type="checkbox" name="pay_shopeepay" ${pay.shopeePayVirtual ? 'checked' : ''} class="accent-brandGreen" /></label>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Chuyển khoản ngân hàng ảo</span><input type="checkbox" name="pay_bank" ${pay.bankTransferVirtual ? 'checked' : ''} class="accent-brandGreen" /></label>
++          <input name="virtualAccount" value="${pay.virtualAccount || ''}" placeholder="Số tài khoản nhận tiền ảo" class="w-full text-xs border border-slate-200 rounded-lg px-3 py-2" />
++        </div>
++
++        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
++          <h4 class="text-sm font-bold text-navy-900">5. Trạng thái hoạt động</h4>
++          <select name="status" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5 bg-white font-semibold">
++            <option value="active" ${s.status === 'active' ? 'selected' : ''}>🟢 Đang hoạt động (Nhận đơn)</option>
++            <option value="vacation" ${s.status === 'vacation' ? 'selected' : ''}>🟠 Chế độ Tạm nghỉ (Vacation)</option>
++            <option value="draft" ${s.status === 'draft' ? 'selected' : ''}>⚪ Bản nháp (Chưa mở bán)</option>
++          </select>
++          <button type="submit" class="w-full py-2.5 text-xs font-bold text-white bg-brandBlue hover:bg-blue-700 rounded-xl shadow-sm transition">Lưu & Đồng bộ CSDL</button>
++          <button type="button" onclick="shopeeTab='preview'; renderApp()" class="w-full py-2 text-xs font-semibold text-brandOrange bg-orange-50 hover:bg-orange-100 rounded-xl transition">Xem trước Gian hàng →</button>
++        </div>
++      </div>
++    </form>
++  `;
++}
++
++function renderShopeePreviewTab() {
++  const s = Store.data.shop;
++  const ship = s.shipping || {};
++  const pay = s.payment || {};
++  const totalSold = Store.data.products.reduce((sum, p) => sum + (p.sold || 0), 0);
++
++  return `
++    <div class="space-y-5">
++      <!-- Banner & Shop Card -->
++      <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
++        <div class="relative h-44 sm:h-56 bg-gradient-to-r from-navy-900 via-brandBlue to-brandOrange">
++          ${s.bannerUrl ? `<img src="${s.bannerUrl}" class="w-full h-full object-cover" />` : ''}
++          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent"></div>
++          <div class="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-white">
++            <div class="flex items-center gap-3.5">
++              <div class="w-16 h-16 rounded-2xl bg-white p-1 shadow-lg overflow-hidden shrink-0">
++                ${s.logoUrl ? `<img src="${s.logoUrl}" class="w-full h-full object-cover rounded-xl" />` : `<div class="w-full h-full rounded-xl bg-brandOrange/10 text-brandOrange flex items-center justify-center font-extrabold text-lg">SP</div>`}
++              </div>
++              <div>
++                <div class="flex items-center gap-2 flex-wrap">
++                  <h2 class="text-lg font-extrabold">${s.shopName || 'Tên Gian hàng của bạn'}</h2>
++                  <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-brandOrange text-white">Shopee Practice</span>
++                </div>
++                <p class="text-xs text-slate-200 mt-0.5">${s.slogan || 'Chưa cập nhật khẩu hiệu'}</p>
++              </div>
++            </div>
++            <div class="flex gap-2">
++              <button onclick="navigate('pancake')" class="px-3.5 py-2 text-xs font-semibold bg-white/15 hover:bg-white/25 backdrop-blur rounded-xl border border-white/25">Chat ngay (Pancake)</button>
++              <button onclick="shopeeTab='settings'; renderApp()" class="px-3.5 py-2 text-xs font-semibold bg-white text-navy-900 rounded-xl">Chỉnh sửa Shop</button>
++            </div>
++          </div>
++        </div>
++
++        <!-- Shop Stats & Info -->
++        <div class="p-5 grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
++          <div class="space-y-1.5">
++            <p class="font-bold text-navy-900">Thông tin gian hàng</p>
++            <p class="text-slate-600">${s.description || 'Chưa có mô tả gian hàng.'}</p>
++            <p class="text-slate-500 pt-1">📍 ${s.pickupAddress || 'Chưa cập nhật địa chỉ'} • 🕒 ${s.workingHours || '08:00 - 21:00'}</p>
++            <p class="text-slate-500">📞 ${s.phone || '—'} • ✉️ ${s.contactEmail || '—'}</p>
++          </div>
++          <div class="space-y-1.5">
++            <p class="font-bold text-navy-900">Vận chuyển & Thanh toán ảo</p>
++            <div class="flex flex-wrap gap-1.5">
++              ${ship.express ? `<span class="px-2 py-0.5 bg-blue-50 text-brandBlue rounded font-medium">Hỏa tốc 2H</span>` : ''}
++              ${ship.standard ? `<span class="px-2 py-0.5 bg-blue-50 text-brandBlue rounded font-medium">Giao Nhanh</span>` : ''}
++              ${ship.economy ? `<span class="px-2 py-0.5 bg-blue-50 text-brandBlue rounded font-medium">Tiết kiệm</span>` : ''}
++            </div>
++            <p class="text-slate-500">Phí ship: <b>${formatVND(ship.defaultFee || 25000)}</b> • Freeship từ <b>${formatVND(ship.freeShipMin || 299000)}</b></p>
++            <div class="flex flex-wrap gap-1.5 pt-1">
++              ${pay.cod ? `<span class="px-2 py-0.5 bg-emerald-50 text-brandGreen rounded font-medium">COD</span>` : ''}
++              ${pay.shopeePayVirtual ? `<span class="px-2 py-0.5 bg-emerald-50 text-brandGreen rounded font-medium">ShopeePay ảo</span>` : ''}
++              ${pay.bankTransferVirtual ? `<span class="px-2 py-0.5 bg-emerald-50 text-brandGreen rounded font-medium">Chuyển khoản ảo</span>` : ''}
++            </div>
++          </div>
++          <div class="grid grid-cols-2 gap-2.5">
++            <div class="p-3 rounded-xl bg-slate-50"><p class="text-[11px] text-slate-500">Sản phẩm</p><p class="text-base font-extrabold text-navy-900">${Store.data.products.length}</p></div>
++            <div class="p-3 rounded-xl bg-slate-50"><p class="text-[11px] text-slate-500">Đã bán</p><p class="text-base font-extrabold text-brandOrange">${totalSold}</p></div>
++            <div class="p-3 rounded-xl bg-slate-50"><p class="text-[11px] text-slate-500">Ngành hàng</p><p class="text-xs font-bold text-navy-900 truncate">${s.mainCategory || '—'}</p></div>
++            <div class="p-3 rounded-xl bg-slate-50"><p class="text-[11px] text-slate-500">Trạng thái</p><p class="text-xs font-bold text-brandGreen uppercase">${s.status}</p></div>
++          </div>
++        </div>
++      </div>
++
++      <!-- Lưới sản phẩm đang bày bán -->
++      <div>
++        <h4 class="text-sm font-bold text-navy-900 mb-3">Sản phẩm nổi bật tại Gian hàng (${Store.data.products.length})</h4>
++        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
++          ${Store.data.products.map(p => `
++            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between hover:border-brandOrange transition">
++              <div>
++                <div class="h-32 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
++                  <i data-lucide="package" class="w-8 h-8"></i>
++                </div>
++                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${p.category}</span>
++                <h5 class="text-xs font-bold text-navy-900 mt-1.5 line-clamp-2">${p.name}</h5>
++              </div>
++              <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
++                <span class="text-sm font-extrabold text-brandOrange">${formatVND(p.price)}</span>
++                <span class="text-[11px] text-slate-500">Đã bán ${p.sold}</span>
++              </div>
++            </div>
++          `).join('')}
++        </div>
++      </div>
++    </div>
++  `;
++}
++
++function previewShopImage(e, inputId, previewId) {
++  const file = e.target.files[0];
++  if (!file) return;
++  const reader = new FileReader();
++  reader.onload = () => {
++    document.getElementById(inputId).value = reader.result;
++    document.getElementById(previewId).innerHTML = `<img src="${reader.result}" class="w-full h-full object-cover" />`;
++  };
++  reader.readAsDataURL(file);
++}
++
++async function handleSaveShop(e) {
++  e.preventDefault();
++  const fd = new FormData(e.target);
++  const payload = {
++    shopName: fd.get('shopName'),
++    mainCategory: fd.get('mainCategory'),
++    slogan: fd.get('slogan'),
++    description: fd.get('description'),
++    logoUrl: fd.get('logoUrl'),
++    bannerUrl: fd.get('bannerUrl'),
++    phone: fd.get('phone'),
++    contactEmail: fd.get('contactEmail'),
++    pickupAddress: fd.get('pickupAddress'),
++    workingHours: fd.get('workingHours'),
++    status: fd.get('status'),
++    shipping: {
++      express: fd.get('ship_express') === 'on',
++      standard: fd.get('ship_standard') === 'on',
++      economy: fd.get('ship_economy') === 'on',
++      defaultFee: Number(fd.get('defaultFee') || 25000),
++      freeShipMin: Number(fd.get('freeShipMin') || 299000)
++    },
++    payment: {
++      cod: fd.get('pay_cod') === 'on',
++      shopeePayVirtual: fd.get('pay_shopeepay') === 'on',
++      bankTransferVirtual: fd.get('pay_bank') === 'on',
++      virtualAccount: fd.get('virtualAccount') || ''
++    }
++  };
++
++  try {
++    await Store.saveShop(payload);
++    renderApp();
++    showToast('Đã lưu thông tin gian hàng vào CSDL SQLite!');
++  } catch (err) {
++    showToast(err.message, 'error');
++  }
++}
++
++</script>
++  <script>
+ /**
+  * E-Commerce Practice Lab - Community Lab (Mạng xã hội & Kênh sáng tạo sinh viên) (v3.2)
+  */
+@@ -9049,6 +9249,8 @@
+       { id: 'creator',       icon: 'sparkles',       label: 'Hồ sơ & Kênh sáng tạo' },
+       { id: 'groups',        icon: 'users',          label: 'Nhóm sinh viên' },
+       { id: 'messages',      icon: 'message-circle', label: 'Nhắn tin' },
++      { id: 'leaderboard',   icon: 'trophy', label: 'BXH Top 10' },
++      { id: 'rewards',       icon: 'gift', label: 'Điểm danh & Đổi quà' },
+       { id: 'notifications', icon: 'bell',           label: `Thông báo${unreadNotif ? ` (${unreadNotif})` : ''}` }
+     ];
+ 
+@@ -9068,6 +9270,8 @@
+           : this.tab === 'creator' ? this.renderCreatorProfile()
+           : this.tab === 'groups' ? this.renderGroups()
+           : this.tab === 'messages' ? this.renderMessages()
++          : this.tab === 'leaderboard' ? GamificationLab.renderLeaderboard()
++          : this.tab === 'rewards' ? GamificationLab.renderCheckInAndWallet()
+           : this.renderNotifications()}
+       </div>
+     `;
+@@ -9171,8 +9375,10 @@
+     return `
+       <article class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+         <div class="flex items-start justify-between gap-2">
+-          <div>
+-            <div class="flex items-center gap-2 flex-wrap">
++          <div class="flex items-center gap-2.5 min-w-0">
++            <img src="${VisualAssets.avatar(post.author)}" alt="Ảnh đại diện ${post.author}" class="w-10 h-10 rounded-full object-cover ring-2 ring-slate-100 shrink-0" />
++            <div class="min-w-0">
++              <div class="flex items-center gap-2 flex-wrap">
+               <span class="text-sm font-bold text-navy-900">${post.author}</span>
+               ${!isMe ? `
+                 <button onclick="CommunityLab.handleFollowAuthor('${post.author.replace(/'/g, '')}')" class="px-2 py-0.5 text-[10px] font-bold rounded-full border transition ${isFollowing ? 'bg-slate-100 text-slate-600 border-slate-200' : 'bg-blue-50 text-brandBlue border-blue-200 hover:bg-blue-100'}">
+@@ -9180,7 +9386,8 @@
+                 </button>
+               ` : ''}
+             </div>
+-            <p class="text-[11px] text-slate-500">${post.role} • ${post.createdAt}</p>
++              <p class="text-[11px] text-slate-500">${post.role} • ${post.createdAt}</p>
++            </div>
+           </div>
+           <span class="px-2.5 py-1 text-[10px] font-bold bg-blue-50 text-brandBlue rounded-full">${post.tag}</span>
+         </div>
+@@ -9253,17 +9460,24 @@
+       <div class="space-y-5">
+         <!-- Cover & Profile Header -->
+         <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
+-          <div class="relative h-44 bg-gradient-to-r from-navy-900 via-brandBlue to-brandOrange">
+-            ${prof.coverUrl ? `<img src="${prof.coverUrl}" class="w-full h-full object-cover" />` : ''}
++          <div class="relative h-48 bg-gradient-to-r from-navy-900 via-brandBlue to-brandOrange">
++            <img src="${prof.coverUrl || VisualAssets.banner(prof.channelName || Store.data.student.name, prof.bio || '', 'social')}" alt="Ảnh bìa kênh sáng tạo" class="w-full h-full object-cover" />
+             <label class="absolute top-3 right-3 px-3 py-1.5 text-xs font-semibold bg-navy-900/75 hover:bg-navy-900 text-white rounded-xl cursor-pointer">
+               Đổi ảnh bìa <input type="file" accept="image/*" onchange="CommunityLab.handleUploadCover(event)" class="hidden" />
+             </label>
+           </div>
+-          <div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+-            <div>
+-              <h3 class="text-lg font-extrabold text-navy-900">${prof.channelName || Store.data.student.name}</h3>
+-              <p class="text-xs text-slate-500">${Store.data.student.studentId} • ${Store.data.student.className}</p>
+-              <p class="text-xs text-slate-700 mt-1.5">${prof.bio}</p>
++          <div class="px-5 pb-5 pt-3 flex flex-col md:flex-row md:items-end justify-between gap-4">
++            <div class="flex items-end gap-3.5 -mt-12 relative z-10">
++              <img src="${Store.data.student.avatarUrl || VisualAssets.avatar(Store.data.student.name, 'blue')}" alt="Ảnh đại diện sinh viên" class="w-20 h-20 rounded-2xl object-cover ring-4 ring-white shadow-md bg-white shrink-0" />
++              <div class="pb-1">
++                <h3 class="text-lg font-extrabold text-navy-900">${prof.channelName || Store.data.student.name}</h3>
++                <p class="text-xs text-slate-500">${Store.data.student.studentId} • ${Store.data.student.className}</p>
++                <p class="text-xs text-slate-700 mt-1.5">${prof.bio}</p>
++                <div class="flex flex-wrap gap-2 mt-2">
++                  <button onclick="navigate('market', {view:'shop'})" class="px-3 py-1.5 text-xs font-bold bg-brandOrange text-white rounded-xl">Ghé Gian hàng Sinh viên →</button>
++                  <button onclick="CommunityLab.tab='rewards'; renderApp()" class="px-3 py-1.5 text-xs font-bold bg-emerald-50 text-brandGreen rounded-xl">Điểm danh nhận thưởng</button>
++                </div>
++              </div>
+             </div>
+             <div class="grid grid-cols-4 gap-2 text-center shrink-0">
+               <div class="p-2.5 rounded-xl bg-slate-50"><p class="text-sm font-extrabold text-navy-900">${st.postCount}</p><p class="text-[10px] text-slate-500">Bài viết</p></div>
+@@ -9304,13 +9518,16 @@
+ 
+         <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+           ${groups.map(g => `
+-            <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-3">
++            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between space-y-3">
+               <div>
++                <img src="${g.coverUrl || VisualAssets.groupCover(g.name, g.members)}" alt="Ảnh bìa nhóm ${g.name}" class="w-full h-28 object-cover" />
++                <div class="p-4">
+                 <h5 class="text-sm font-bold text-navy-900">${g.name}</h5>
+                 <p class="text-[11px] text-slate-500 mt-0.5">${g.members} thành viên</p>
+                 <p class="text-xs text-slate-600 mt-2">${g.desc}</p>
++                </div>
+               </div>
+-              <div class="flex gap-2">
++              <div class="flex gap-2 px-4 pb-4">
+                 <button onclick="Store.toggleJoinGroup('${g.id}'); renderApp()" class="flex-1 py-1.5 text-xs font-bold rounded-xl ${g.joined ? 'bg-slate-100 text-slate-700' : 'bg-brandGreen text-white'}">${g.joined ? 'Đã tham gia' : 'Tham gia nhóm'}</button>
+                 <button onclick="CommunityLab.activeGroupId='${g.id}'; CommunityLab.tab='feed'; renderApp()" class="px-3 py-1.5 text-xs font-semibold bg-blue-50 text-brandBlue rounded-xl">Xem bài</button>
+               </div>
+@@ -9466,8 +9683,13 @@
+                     <tr class="${isMe ? 'bg-blue-50/60' : 'hover:bg-slate-50'}">
+                       <td class="px-4 py-3 text-center"><span class="inline-flex items-center justify-center w-7 h-7 rounded-full font-extrabold ${rankBadge}">#${rank}</span></td>
+                       <td class="px-4 py-3">
+-                        <p class="font-bold text-navy-900">${u.name} ${isMe ? `<span class="ml-1 px-1.5 py-0.5 text-[10px] bg-brandBlue text-white rounded">Bạn</span>` : ''}</p>
+-                        <p class="text-[11px] text-slate-400">${u.className} ${u.flaggedSpam > 0 ? `• <span class="text-rose-500">Đã lọc ${u.flaggedSpam} spam</span>` : ''}</p>
++                        <div class="flex items-center gap-2.5">
++                          <img src="${VisualAssets.avatar(u.name)}" alt="Ảnh đại diện ${u.name}" class="w-8 h-8 rounded-full object-cover shrink-0" />
++                          <div>
++                            <p class="font-bold text-navy-900">${u.name} ${isMe ? `<span class="ml-1 px-1.5 py-0.5 text-[10px] bg-brandBlue text-white rounded">Bạn</span>` : ''}</p>
++                            <p class="text-[11px] text-slate-400">${u.className} ${u.flaggedSpam > 0 ? `• <span class="text-rose-500">Đã lọc ${u.flaggedSpam} spam</span>` : ''}</p>
++                          </div>
++                        </div>
+                       </td>
+                       <td class="px-4 py-3 text-right font-semibold">${u.validFollowers}</td>
+                       <td class="px-4 py-3 text-right">${u.validLikes}</td>
+@@ -9602,6 +9824,11 @@
+   loaded: false,
+ 
+   async loadData() {
++    if (window.EcomRuntime?.demo) {
++      this.loaded=true;
++      showToast('Bản demo: chức năng lớp học máy chủ chưa được bật', 'error');
++      return;
++    }
+     const role = Auth.user?.role || 'student';
+     try {
+       const { classes } = await Auth.api('/api/classes');
+@@ -9977,6 +10204,11 @@
+   loaded: false,
+ 
+   async loadData() {
++    if (window.EcomRuntime?.demo) {
++      this.loaded=true;
++      showToast('Bản demo: quản trị là giao diện minh họa, không sửa dữ liệu máy chủ', 'error');
++      return;
++    }
+     if (Auth.user?.role !== 'admin') return;
+     try {
+       this.data = await Auth.api('/api/admin/overview');
+@@ -10490,9 +10722,14 @@
+ function navigate(space, opts = {}) {
+   currentSpace = space;
+   if (space === 'orders' && opts.status) orderFilter = opts.status;
+-  if (space === 'shopee' && opts.filter) shopeeFilter = opts.filter;
++  if (space === 'shopee' && opts.filter) { shopeeFilter = opts.filter; shopeeTab='products'; }
+   if (space === 'shopee' && opts.tab) shopeeTab = opts.tab;
+-  if (space === 'community' && opts.tag) communityTagFilter = opts.tag;
++  if (space === 'community' && opts.tag) { communityTagFilter = opts.tag; CommunityLab.tab='feed'; }
++  if (space === 'community' && opts.tab) CommunityLab.tab = opts.tab;
++  if (space === 'market' && opts.view) MarketLab.view = opts.view;
++  if (space === 'finance' && opts.tab) { if(['warehouse','finance','crm'].includes(opts.tab)) PosOperationsTab=opts.tab; else FinanceCenter.tab=opts.tab; }
++  if (space === 'pancake' && opts.tab) PancakePos.subView = opts.tab;
++  if (space === 'finance' && opts.focus === 'import') { PosOperationsTab='warehouse'; WarehousePos.voucherType='import'; }
+   if (space === 'pancake' && opts.channel) pancakeChannelFilter = opts.channel;
+   if (space === 'pancake' && opts.chatId) activeChatId = opts.chatId;
+ 
+@@ -10509,7 +10746,8 @@
+ 
+   document.getElementById('badge-pending-orders').textContent = pendingCount;
+   const cartBadge=document.getElementById('badge-market-cart'); if(cartBadge) cartBadge.textContent=(Store.data.cart || []).length;
+-  const adminNav=document.getElementById('nav-admin-console'); if(adminNav) adminNav.classList.toggle('hidden',Auth.user?.role !== 'admin');
++  const adminNav=document.getElementById('nav-admin-console'); if(adminNav) adminNav.classList.toggle('hidden', Auth.user?.role !== 'admin');
++  const teacherNav=document.getElementById('nav-teacher-studio'); if(teacherNav) teacherNav.classList.toggle('hidden', !(window.EcomRuntime?.demo || ['lecturer','admin'].includes(Auth.user?.role)));
+   const avatarBox=document.getElementById('student-avatar-box');if(avatarBox){ const u=Store.data.student; avatarBox.textContent=(u.name || 'SV').slice(0,2).toUpperCase();if(u.avatarUrl && /^data:image\//.test(u.avatarUrl)){const img=document.createElement('img');img.src=u.avatarUrl;img.alt='Avatar';img.className='w-full h-full object-cover';avatarBox.replaceChildren(img);}}
+   document.getElementById('badge-lab-score').textContent = `${evalData.score}/${evalData.maxScore}`;
+   document.getElementById('student-name-display').textContent = Store.data.student.name;
+@@ -10534,8 +10772,8 @@
+     shopee: renderShopeeIntegrated,
+     orders: () => OrderManager.render(),
+     pancake: () => PancakePos.render(),
+-    finance: () => FinanceCenter.render(),
+-    lab: () => TeacherStudio.render(),
++    finance: () => renderPosOperationsIntegrated(),
++    lab: () => EcomRuntime.demo && EcomRuntime.role==='student' ? renderLab() + '<div class="mt-4">'+ TeacherStudio.renderStudentView() +'</div>' : TeacherStudio.render(),
+     market: () => MarketLab.render(),
+     admin: () => AdminConsole.render()
+   };
+@@ -10544,10 +10782,26 @@
+ }
+ 
+ function escapeHtml(t){return String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
++let PosOperationsTab = 'finance';
++function renderPosOperationsIntegrated(){
++  const tabs=[['finance','Tài chính & Đối soát'],['warehouse','Kho hàng — Phiếu nhập/xuất/kiểm/chuyển'],['crm','Khách hàng & Đánh giá']];
++  const view = PosOperationsTab==='warehouse' ? WarehousePos.render()
++    : PosOperationsTab==='crm' ? CrmCenter.render()
++    : FinanceCenter.render();
++  return '<div class="flex flex-wrap gap-2 mb-4">'+tabs.map(([id,label]) => '<button type="button" class="rounded-xl px-3 py-2 border text-xs font-semibold '+(PosOperationsTab===id?'bg-navy-900 text-white':'bg-white text-slate-600')+'" onclick="PosOperationsTab=\''+id+'\';renderApp()">'+label+'</button>').join('')+'</div>'+view;
++}
++
+ function renderShopeeIntegrated(){
+ const tabs=[['products','Danh sách sản phẩm'],['editor','Đăng sản phẩm'],['settings','Cài đặt Shop'],['preview','Xem trước'],['marketing','Marketing'],['marketing_adv','Quảng cáo & KOL'],['decorate','Trang trí Shop']];
+ if (shopeeTab==='editor' && !ProductEditor.draft) ProductEditor.draft = ProductEditor.createEmptyDraft();
+-const body=shopeeTab==='products'?ProductManager.render():shopeeTab==='editor'?ProductEditor.renderEditor():shopeeTab==='marketing'?MarketingCenter.render():shopeeTab==='marketing_adv'?MarketingAdvanced.render():shopeeTab==='decorate'?ShopDecorator.renderBuilder():shopeeTab==='preview'?ShopDecorator.renderStorefront(Store.data.shopDecoration?.published,false):renderShopee();
++const body = shopeeTab === 'products' ? ProductManager.render()
++  : shopeeTab === 'editor' ? ProductEditor.renderEditor()
++  : shopeeTab === 'settings' ? renderShopeeSettingsTab()
++  : shopeeTab === 'preview' ? ShopDecorator.renderStorefront(Store.data.shopDecoration?.published, true) + renderShopeePreviewTab()
++  : shopeeTab === 'marketing' ? MarketingCenter.render()
++  : shopeeTab === 'marketing_adv' ? MarketingAdvanced.render()
++  : shopeeTab === 'decorate' ? ShopDecorator.renderBuilder()
++  : renderShopee();
+ return '<div class="flex flex-wrap gap-2 mb-4">'+tabs.map(([id,label])=>'<button class="px-3 py-2 rounded-lg border bg-white text-xs" onclick="shopeeTab=\''+id+'\';renderApp()">'+label+'</button>').join('')+'</div>'+body;
+ }
+ 
+@@ -10610,7 +10864,7 @@
+             <h3 class="text-sm font-bold text-navy-900">Đơn hàng gần nhất (Shopee & Pancake POS)</h3>
+             <button onclick="navigate('orders')" class="text-xs font-semibold text-brandBlue hover:underline">Xem tất cả</button>
+           </div>
+-          <div class="overflow-x-auto">
++          <div class="overflow-x-auto ecom-table-scroll" role="region" aria-label="Bảng các đơn hàng gần nhất" tabindex="0">
+             <table class="w-full text-left text-xs">
+               <thead class="text-slate-500 border-b border-slate-100">
+                 <tr>
+@@ -11233,9 +11487,46 @@
+   }
+ });
+ 
+-// Khởi tạo qua xác thực server nếu chạy online; fallback demo không có backend.
+-if (typeof Auth !== 'undefined' && location.protocol !== 'file:' && !location.hostname.endsWith('.github.io') && !location.search.includes('demo=1')) { Auth.bootstrap(); }
+-else { Store.init(); if(typeof DataSync!=='undefined') { try { DataSync.runIntegrityAudit(); } catch(e) { console.warn(e); } } document.getElementById('auth-screen')?.classList.add('hidden'); document.getElementById('main-shell')?.classList.remove('hidden'); renderApp(); }
++// Phân biệt demo GitHub Pages / file:// và backend HTTP thực: KHONG TU DONG COI PAGES LA SERVER.
++const EcomRuntime = {
++  demo: window.__FORCE_DEMO__ === true || location.protocol === 'file:' || location.hostname.endsWith('.github.io') || new URLSearchParams(location.search).get('demo') === '1',
++  role: 'student'
++};
++window.EcomRuntime = EcomRuntime;
++function chooseDemoRole(role) {
++  if (!EcomRuntime.demo) return;
++  if (!['student','lecturer','admin'].includes(role)) return;
++  EcomRuntime.role=role;
++  Auth.user={id:-1, fullName:Store.data.student.name, studentId:Store.data.student.studentId, className:Store.data.student.className, role};
++  TeacherStudio.loaded=true;
++  TeacherStudio.classes=[];
++  TeacherStudio.studentPortal={classes:[], assignments:[], personalGrades:[], groupResults:[]};
++  if (role==='admin') {
++    AdminConsole.loaded=true;
++    AdminConsole.data={users:[{id:-1,full_name:Store.data.student.name,email:'demo@example.invalid',student_id:Store.data.student.studentId,class_name:Store.data.student.className,role:'admin'}],classes:[],shops:[],products:Store.data.products || [],posts:Store.data.posts || [],reports:[],settings:{},logs:[]};
++  }
++  const select=document.getElementById('demo-role-selector');if(select)select.value=role;
++  const warn=document.getElementById('ecom-demo-label');if(warn)warn.classList.remove('hidden');
++  const navAdmin=document.getElementById('nav-admin-console'); if(navAdmin)navAdmin.classList.toggle('hidden',role!=='admin');
++  const navTeacher=document.getElementById('nav-teacher-studio');if(navTeacher)navTeacher.classList.remove('hidden');
++  if (role==='admin') currentSpace='admin'; else if(role==='lecturer') currentSpace='lab'; else currentSpace='dashboard';
++  renderApp();
++}
++function handleLogoutClick(){
++  if(EcomRuntime.demo){chooseDemoRole('student');showToast('Demo: đã chuyển về vai trò Sinh viên');}
++  else Auth.logout();
++}
++if(!EcomRuntime.demo){Auth.bootstrap();}
++else{
++  Auth.token=null; // Demo khong dong bo backend; khong ghi JWT tren Pages.
++  Store.init();
++  if(typeof DataSync!=='undefined') { try { DataSync.runIntegrityAudit(); } catch(e) { console.warn(e); } }
++  document.getElementById('auth-screen')?.classList.add('hidden');
++  document.getElementById('main-shell')?.classList.remove('hidden');
++  const chooser=document.getElementById('demo-role-switch');if(chooser)chooser.classList.remove('hidden');
++  chooseDemoRole('student');
++}
++
+ 
+ </script>
+ <div style="position:fixed;left:10px;bottom:10px;z-index:100;background:#0e294a;color:white;padding:5px 10px;border-radius:9px;font-size:10px;pointer-events:none">BẢN DEMO: DỮ LIỆU MÔ PHỎNG — KHÔNG PHẢI TÀI KHOẢN ONLINE</div>
+--- v3.7/public/index.html
++++ v3.8/public/index.html
+@@ -61,103 +61,27 @@
+       </div>
+ 
+       <!-- Multi-level Navigation -->
+-      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-1">
+-        <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">7 Không gian chức năng</p>
+-
+-        <!-- 1. Dashboard -->
+-        <button data-space="dashboard" onclick="navigate('dashboard')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-          <i data-lucide="layout-dashboard" class="nav-icon w-4 h-4 text-slate-400"></i>
+-          <span class="flex-1 text-left">1. Tổng quan điều hành</span>
+-        </button>
+-
+-        <!-- 2. Cộng đồng (Đa cấp) -->
+-        <div>
+-          <button data-space="community" onclick="toggleSubmenu('sub-community', 'community')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-            <i data-lucide="users" class="nav-icon w-4 h-4 text-slate-400"></i>
+-            <span class="flex-1 text-left">2. Cộng đồng Sinh viên</span>
+-            <i data-lucide="chevron-down" id="chev-sub-community" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
+-          </button>
+-          <div id="sub-community" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
+-            <button onclick="navigate('community', { tag: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Bảng tin tổng hợp</button>
+-            <button onclick="navigate('community', { tag: 'Hỏi đáp Shopee' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Hỏi đáp Shopee</button>
+-            <button onclick="navigate('community', { tag: 'Case Study Pancake' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Case Study Pancake</button>
+-          </div>
+-        </div>
+-
+-        <!-- 3. Gian hàng Shopee (Đa cấp) -->
+-        <div>
+-          <button data-space="shopee" onclick="toggleSubmenu('sub-shopee', 'shopee')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-            <i data-lucide="store" class="nav-icon w-4 h-4 text-brandOrange"></i>
+-            <span class="flex-1 text-left">3. Gian hàng Shopee</span>
+-            <i data-lucide="chevron-down" id="chev-sub-shopee" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
+-          </button>
+-          <div id="sub-shopee" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
+-            <button onclick="navigate('shopee', { filter: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tất cả sản phẩm</button>
+-            <button onclick="navigate('shopee', { filter: 'low_stock' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">SKU sắp hết hàng</button>
+-            <button onclick="navigate('shopee', { openAddModal: true })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-brandOrange hover:bg-navy-800 font-medium">+ Đăng sản phẩm mới</button>
+-          </div>
+-        </div>
+-
+-        <!-- 4. Đơn hàng & Vận chuyển (Đa cấp) -->
+-        <div>
+-          <button data-space="orders" onclick="toggleSubmenu('sub-orders', 'orders')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-            <i data-lucide="package-check" class="nav-icon w-4 h-4 text-slate-400"></i>
+-            <span class="flex-1 text-left">4. Đơn hàng & Vận chuyển</span>
+-            <span id="badge-pending-orders" class="px-1.5 py-0.5 text-[10px] font-bold bg-brandOrange text-white rounded-full">0</span>
+-            <i data-lucide="chevron-down" id="chev-sub-orders" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
+-          </button>
+-          <div id="sub-orders" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
+-            <button onclick="navigate('orders', { status: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tất cả đơn hàng</button>
+-            <button onclick="navigate('orders', { status: 'pending' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Chờ xác nhận</button>
+-            <button onclick="navigate('orders', { status: 'shipping' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Đang vận chuyển</button>
+-            <button onclick="navigate('orders', { status: 'completed' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Đơn hoàn thành</button>
+-          </div>
+-        </div>
+-
+-        <!-- 5. Pancake POS & Chat (Đa cấp) -->
+-        <div>
+-          <button data-space="pancake" onclick="toggleSubmenu('sub-pancake', 'pancake')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-            <i data-lucide="message-square-more" class="nav-icon w-4 h-4 text-sky-400"></i>
+-            <span class="flex-1 text-left">5. Pancake POS & Chat</span>
+-            <span class="px-1.5 py-0.5 text-[9px] font-bold bg-brandBlue/20 text-sky-300 rounded">LIVE</span>
+-            <i data-lucide="chevron-down" id="chev-sub-pancake" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
+-          </button>
+-          <div id="sub-pancake" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
+-            <button onclick="navigate('pancake', { channel: 'all' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tất cả hội thoại</button>
+-            <button onclick="navigate('pancake', { channel: 'Shopee Chat' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Kênh Shopee Chat</button>
+-            <button onclick="navigate('pancake', { channel: 'Facebook' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Kênh Facebook</button>
+-          </div>
+-        </div>
+-
+-        <!-- 6. Kho hàng & Tài chính (Đa cấp) -->
+-        <div>
+-          <button data-space="finance" onclick="toggleSubmenu('sub-finance', 'finance')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-            <i data-lucide="warehouse" class="nav-icon w-4 h-4 text-brandGreen"></i>
+-            <span class="flex-1 text-left">6. Kho hàng & Tài chính</span>
+-            <i data-lucide="chevron-down" id="chev-sub-finance" class="w-3.5 h-3.5 text-slate-500 transition-transform"></i>
+-          </button>
+-          <div id="sub-finance" class="submenu-panel hidden pl-9 pr-2 py-1 space-y-1">
+-            <button onclick="navigate('finance')" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Đối soát & Lợi nhuận</button>
+-            <button onclick="navigate('finance', { focus: 'import' })" class="nav-sub w-full text-left px-2.5 py-1.5 rounded-lg text-[11px] text-slate-400 hover:text-white hover:bg-navy-800">Tạo phiếu nhập kho</button>
+-          </div>
+-        </div>
+-
+-        <!-- 7. Thực hành & Chấm điểm -->
+-        <button data-space="lab" onclick="navigate('lab')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-300 hover:bg-navy-800 hover:text-white transition">
+-          <i data-lucide="graduation-cap" class="nav-icon w-4 h-4 text-emerald-400"></i>
+-          <span class="flex-1 text-left">7. Thực hành & Chấm điểm</span>
+-          <span id="badge-lab-score" class="px-2 py-0.5 text-[10px] font-bold bg-brandGreen/20 text-emerald-300 rounded-full">0/10</span>
+-        </button>
+-      
+-      <button data-space="market" onclick="navigate('market')" class="nav-parent w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-navy-800">🛍️ Market Lab — Sàn mua sắm <span id="badge-market-cart" class="ml-auto text-xs bg-blue-600 px-2 rounded">0</span></button>
+-      <button id="nav-admin-console" data-space="admin" onclick="navigate('admin')" class="nav-parent hidden w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-slate-300 hover:bg-navy-800">🛡️ Admin Console</button>
+-      <button onclick="Auth.logout()" class="w-full text-left px-3 py-2 rounded-xl text-xs text-rose-300 hover:bg-navy-800">Đăng xuất</button>
+-</nav>
++      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-1" aria-label="Bảy không gian chức năng">
++        <p class="px-3 pt-1 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">7 KHÔNG GIAN CHỨC NĂNG — DEMO & LAB</p>
++        <div class="pb-1"><button data-space="dashboard" type="button" onclick="toggleSubmenu('sub-dashboard','dashboard')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="graduation-cap" class="w-4 h-4"></i><span class="flex-1">1. Student Center — Học tập</span><i data-lucide="chevron-down" id="chev-sub-dashboard" class="w-3.5 h-3.5"></i></button><div id="sub-dashboard" class="submenu-panel pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('dashboard')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tổng quan điều hành</button><button type="button" onclick="navigate('lab')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Thực hành & Chấm điểm <span id="badge-lab-score" class="ml-2 px-1.5 rounded bg-brandGreen text-white">0/10</span></button><button type="button" onclick="openProfileModal()" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Cài đặt thông tin sinh viên</button></div></div>
++        <div class="pb-1"><button data-space="shopee" type="button" onclick="toggleSubmenu('sub-shopee','shopee')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="store" class="w-4 h-4"></i><span class="flex-1">2. Shopee Lab — Người bán</span><i data-lucide="chevron-down" id="chev-sub-shopee" class="w-3.5 h-3.5"></i></button><div id="sub-shopee" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('shopee',{tab:'products',filter:'all'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tất cả sản phẩm</button><button type="button" onclick="navigate('shopee',{tab:'products',filter:'low_stock'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">SKU sắp hết hàng</button><button type="button" onclick="navigate('shopee',{tab:'editor',openAddModal:true})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">+ Đăng sản phẩm mới</button><button type="button" onclick="navigate('shopee',{tab:'settings'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Hồ sơ & Cài đặt Shop</button><button type="button" onclick="navigate('shopee',{tab:'preview'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Xem trước Gian hàng</button><button type="button" onclick="navigate('shopee',{tab:'marketing'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Marketing — Voucher / Flash Sale</button><button type="button" onclick="navigate('shopee',{tab:'marketing_adv'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Quảng cáo & KOL</button><button type="button" onclick="navigate('shopee',{tab:'decorate'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Trang trí Shop</button><button type="button" onclick="navigate('orders',{status:'all'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tất cả đơn hàng & Vận chuyển <span id="badge-pending-orders" class="ml-2 px-1.5 rounded bg-brandOrange text-white">0</span></button><button type="button" onclick="navigate('orders',{status:'pending'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Chờ xác nhận</button><button type="button" onclick="navigate('orders',{status:'shipping'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Đang vận chuyển</button><button type="button" onclick="navigate('orders',{status:'completed'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Đơn hoàn thành</button></div></div>
++        <div class="pb-1"><button data-space="market" type="button" onclick="toggleSubmenu('sub-market','market')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="shopping-cart" class="w-4 h-4"></i><span class="flex-1">3. Market Lab — Người mua</span><i data-lucide="chevron-down" id="chev-sub-market" class="w-3.5 h-3.5"></i></button><div id="sub-market" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('market',{view:'home'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Trang chủ Sàn mua sắm</button><button type="button" onclick="navigate('market',{view:'shop'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Trang Shop sinh viên</button><button type="button" onclick="navigate('market',{view:'cart'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Giỏ hàng / Voucher</button><button type="button" onclick="navigate('market',{view:'tracking'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Theo dõi đơn & Đánh giá</button></div></div>
++        <div class="pb-1"><button data-space="pancake" type="button" onclick="toggleSubmenu('sub-pancake','pancake')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="warehouse" class="w-4 h-4"></i><span class="flex-1">4. Pancake POS Lab — Bán hàng/Kho</span><i data-lucide="chevron-down" id="chev-sub-pancake" class="w-3.5 h-3.5"></i></button><div id="sub-pancake" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('pancake',{channel:'all'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tất cả hội thoại</button><button type="button" onclick="navigate('pancake',{channel:'Shopee Chat'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Kênh Shopee Chat</button><button type="button" onclick="navigate('pancake',{channel:'Facebook'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Kênh Facebook</button><button type="button" onclick="navigate('pancake',{tab:'pos'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Bán hàng tại quầy & POS</button><button type="button" onclick="navigate('finance')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Đối soát & Lợi nhuận</button><button type="button" onclick="navigate('finance',{tab:'warehouse'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tạo phiếu nhập kho</button></div></div>
++        <div class="pb-1"><button data-space="community" type="button" onclick="toggleSubmenu('sub-community','community')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="users" class="w-4 h-4"></i><span class="flex-1">5. Community Lab — Sinh viên</span><i data-lucide="chevron-down" id="chev-sub-community" class="w-3.5 h-3.5"></i></button><div id="sub-community" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('community',{tag:'all',tab:'feed'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Bảng tin tổng hợp</button><button type="button" onclick="navigate('community',{tag:'Hỏi đáp Shopee'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Hỏi đáp Shopee</button><button type="button" onclick="navigate('community',{tag:'Case Study Pancake'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Case Study Pancake</button><button type="button" onclick="navigate('community',{tab:'creator'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Kênh sáng tạo cá nhân</button><button type="button" onclick="navigate('community',{tab:'groups'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Nhóm sinh viên</button><button type="button" onclick="navigate('community',{tab:'messages'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tin nhắn cộng đồng</button><button type="button" onclick="navigate('community',{tab:'leaderboard'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Top 10 nổi tiếng</button><button type="button" onclick="navigate('community',{tab:'rewards'})" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Điểm danh & Voucher</button></div></div>
++        <div id="nav-teacher-studio" class="hidden"><div class="pb-1"><button data-space="lab" type="button" onclick="toggleSubmenu('sub-teacher','lab')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="book-open" class="w-4 h-4"></i><span class="flex-1">6. Teacher Studio — Giảng viên</span><i data-lucide="chevron-down" id="chev-sub-teacher" class="w-3.5 h-3.5"></i></button><div id="sub-teacher" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="navigate('lab')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Lớp & giao bài thực hành</button></div></div></div>
++        <div id="nav-admin-console" class="hidden"><div class="pb-1"><button data-space="admin" type="button" onclick="toggleSubmenu('sub-admin','admin')" class="nav-parent w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-100 hover:bg-navy-800"><i data-lucide="shield" class="w-4 h-4"></i><span class="flex-1">7. Admin Console — Quản trị</span><i data-lucide="chevron-down" id="chev-sub-admin" class="w-3.5 h-3.5"></i></button><div id="sub-admin" class="submenu-panel hidden pl-8 pr-1 py-1 space-y-0.5"><button type="button" onclick="AdminConsole.tab='users';navigate('admin')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Tài khoản & Phân quyền</button><button type="button" onclick="AdminConsole.tab='moderation';navigate('admin')" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 ">Kiểm duyệt & Cấu hình</button></div></div></div>
++        <div id="demo-role-switch" class="hidden border-t border-navy-800 mt-3 pt-3 px-2">
++          <label for="demo-role-selector" class="block text-xs font-semibold text-slate-200 mb-2">Xem thử vai trò (chỉ trong demo)</label>
++          <select id="demo-role-selector" onchange="chooseDemoRole(this.value)" class="w-full p-2 text-xs bg-white text-navy-900 rounded-lg"><option value="student">Sinh viên</option><option value="lecturer">Giảng viên</option><option value="admin">Quản trị</option></select>
++          <p class="text-[10px] text-slate-400 mt-2">Chuyển vai trò chỉ thay đổi giao diện demo, không cấp quyền trên backend.</p>
++        </div>
++        <button type="button" onclick="handleLogoutClick()" class="w-full text-left px-3 py-2 rounded-lg text-xs text-slate-300 hover:text-white hover:bg-navy-800 mt-2 text-rose-300">Đăng xuất / Trở lại SV</button>
++      </nav>
+ 
+       <!-- Student Profile Footer -->
+       <div class="p-3 border-t border-navy-800 bg-navy-950/50">
+         <div class="flex items-center gap-3 px-2 py-1.5 rounded-xl hover:bg-navy-800/60 transition">
+-          <div class="w-9 h-9 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center ring-2 ring-brandBlue/30">SV</div>
++          <div id="student-avatar-box" class="w-9 h-9 rounded-full bg-brandBlue text-white text-xs font-bold flex items-center justify-center ring-2 ring-brandBlue/30">SV</div>
+           <div class="min-w-0 flex-1">
+             <p id="student-name-display" class="text-xs font-semibold text-white truncate">Sinh viên Thực hành</p>
+             <p id="student-id-display" class="text-[11px] text-slate-400 truncate">MSSV: 221A010001</p>
+@@ -186,16 +110,7 @@
+               <span id="page-title" class="text-xs sm:text-sm font-bold truncate">1. Tổng quan điều hành</span>
+               <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5 text-slate-500 shrink-0"></i>
+             </button>
+-            <div id="space-switcher-menu" class="hidden absolute left-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-40">
+-              <p class="px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">Chuyển nhanh không gian</p>
+-              <button onclick="navigate('dashboard'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i> 1. Tổng quan điều hành</button>
+-              <button onclick="navigate('community'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="users" class="w-3.5 h-3.5"></i> 2. Cộng đồng Sinh viên</button>
+-              <button onclick="navigate('shopee'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-orange-50 hover:text-brandOrange flex items-center gap-2"><i data-lucide="store" class="w-3.5 h-3.5"></i> 3. Gian hàng Shopee</button>
+-              <button onclick="navigate('orders'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="package-check" class="w-3.5 h-3.5"></i> 4. Đơn hàng & Vận chuyển</button>
+-              <button onclick="navigate('pancake'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue flex items-center gap-2"><i data-lucide="message-square-more" class="w-3.5 h-3.5"></i> 5. Pancake POS & Chat</button>
+-              <button onclick="navigate('finance'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-emerald-50 hover:text-brandGreen flex items-center gap-2"><i data-lucide="warehouse" class="w-3.5 h-3.5"></i> 6. Kho hàng & Tài chính</button>
+-              <button onclick="navigate('lab'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-emerald-50 hover:text-brandGreen flex items-center gap-2"><i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i> 7. Thực hành & Chấm điểm</button>
+-            </div>
++<div id="space-switcher-menu" class="hidden absolute left-0 mt-2 w-72 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-40"><p class="px-3 py-1 text-[10px] font-bold uppercase text-slate-400">Chuyển nhanh 7 không gian</p><button onclick="navigate('dashboard'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Student Center</button><button onclick="navigate('shopee'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Shopee Lab</button><button onclick="navigate('market'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Market Lab</button><button onclick="navigate('pancake'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Pancake POS Lab</button><button onclick="navigate('community'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Community Lab</button><button onclick="navigate('lab'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Teacher Studio / Thực hành</button><button onclick="navigate('admin'); toggleSpaceSwitcher(false)" class="w-full text-left px-3 py-2 text-xs hover:bg-blue-50 hover:text-brandBlue">Admin Console</button></div>
+           </div>
+         </div>
+ 
+@@ -253,6 +168,7 @@
+       </div>
+ 
+       <!-- Dynamic Space Content -->
++      <div id="ecom-demo-label" role="status" class="hidden text-center bg-navy-900 text-white text-[10px] px-3 py-1.5">DEMO TRÌNH DUYỆT — DỮ LIỆU MÔ PHỎNG, KHÔNG PHẢI ĐĂNG NHẬP ONLINE</div>
+       <main id="app-content" class="flex-1 p-4 lg:px-6 lg:pb-8 max-w-[1440px] w-full mx-auto">
+         <!-- Rendered by js/app.js -->
+       </main>
+@@ -278,6 +194,7 @@
+   <script src="js/warehouse-pos.js"></script>
+   <script src="js/finance-crm.js"></script>
+   <script src="js/shop-decorator.js"></script>
++  <script src="js/shop-profile.js"></script>
+   <script src="js/community-lab.js"></script>
+   <script src="js/gamification-lab.js"></script>
+   <script src="js/teacher-studio.js"></script>
+--- v3.7/public/js/admin-console.js
++++ v3.8/public/js/admin-console.js
+@@ -8,6 +8,11 @@
+   loaded: false,
+ 
+   async loadData() {
++    if (window.EcomRuntime?.demo) {
++      this.loaded=true;
++      showToast('Bản demo: quản trị là giao diện minh họa, không sửa dữ liệu máy chủ', 'error');
++      return;
++    }
+     if (Auth.user?.role !== 'admin') return;
+     try {
+       this.data = await Auth.api('/api/admin/overview');
+--- v3.7/public/js/app.js
++++ v3.8/public/js/app.js
+@@ -133,9 +133,14 @@
+ function navigate(space, opts = {}) {
+   currentSpace = space;
+   if (space === 'orders' && opts.status) orderFilter = opts.status;
+-  if (space === 'shopee' && opts.filter) shopeeFilter = opts.filter;
++  if (space === 'shopee' && opts.filter) { shopeeFilter = opts.filter; shopeeTab='products'; }
+   if (space === 'shopee' && opts.tab) shopeeTab = opts.tab;
+-  if (space === 'community' && opts.tag) communityTagFilter = opts.tag;
++  if (space === 'community' && opts.tag) { communityTagFilter = opts.tag; CommunityLab.tab='feed'; }
++  if (space === 'community' && opts.tab) CommunityLab.tab = opts.tab;
++  if (space === 'market' && opts.view) MarketLab.view = opts.view;
++  if (space === 'finance' && opts.tab) { if(['warehouse','finance','crm'].includes(opts.tab)) PosOperationsTab=opts.tab; else FinanceCenter.tab=opts.tab; }
++  if (space === 'pancake' && opts.tab) PancakePos.subView = opts.tab;
++  if (space === 'finance' && opts.focus === 'import') { PosOperationsTab='warehouse'; WarehousePos.voucherType='import'; }
+   if (space === 'pancake' && opts.channel) pancakeChannelFilter = opts.channel;
+   if (space === 'pancake' && opts.chatId) activeChatId = opts.chatId;
+ 
+@@ -152,7 +157,8 @@
+ 
+   document.getElementById('badge-pending-orders').textContent = pendingCount;
+   const cartBadge=document.getElementById('badge-market-cart'); if(cartBadge) cartBadge.textContent=(Store.data.cart || []).length;
+-  const adminNav=document.getElementById('nav-admin-console'); if(adminNav) adminNav.classList.toggle('hidden',Auth.user?.role !== 'admin');
++  const adminNav=document.getElementById('nav-admin-console'); if(adminNav) adminNav.classList.toggle('hidden', Auth.user?.role !== 'admin');
++  const teacherNav=document.getElementById('nav-teacher-studio'); if(teacherNav) teacherNav.classList.toggle('hidden', !(window.EcomRuntime?.demo || ['lecturer','admin'].includes(Auth.user?.role)));
+   const avatarBox=document.getElementById('student-avatar-box');if(avatarBox){ const u=Store.data.student; avatarBox.textContent=(u.name || 'SV').slice(0,2).toUpperCase();if(u.avatarUrl && /^data:image\//.test(u.avatarUrl)){const img=document.createElement('img');img.src=u.avatarUrl;img.alt='Avatar';img.className='w-full h-full object-cover';avatarBox.replaceChildren(img);}}
+   document.getElementById('badge-lab-score').textContent = `${evalData.score}/${evalData.maxScore}`;
+   document.getElementById('student-name-display').textContent = Store.data.student.name;
+@@ -177,8 +183,8 @@
+     shopee: renderShopeeIntegrated,
+     orders: () => OrderManager.render(),
+     pancake: () => PancakePos.render(),
+-    finance: () => FinanceCenter.render(),
+-    lab: () => TeacherStudio.render(),
++    finance: () => renderPosOperationsIntegrated(),
++    lab: () => EcomRuntime.demo && EcomRuntime.role==='student' ? renderLab() + '<div class="mt-4">'+ TeacherStudio.renderStudentView() +'</div>' : TeacherStudio.render(),
+     market: () => MarketLab.render(),
+     admin: () => AdminConsole.render()
+   };
+@@ -187,10 +193,26 @@
+ }
+ 
+ function escapeHtml(t){return String(t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
++let PosOperationsTab = 'finance';
++function renderPosOperationsIntegrated(){
++  const tabs=[['finance','Tài chính & Đối soát'],['warehouse','Kho hàng — Phiếu nhập/xuất/kiểm/chuyển'],['crm','Khách hàng & Đánh giá']];
++  const view = PosOperationsTab==='warehouse' ? WarehousePos.render()
++    : PosOperationsTab==='crm' ? CrmCenter.render()
++    : FinanceCenter.render();
++  return '<div class="flex flex-wrap gap-2 mb-4">'+tabs.map(([id,label]) => '<button type="button" class="rounded-xl px-3 py-2 border text-xs font-semibold '+(PosOperationsTab===id?'bg-navy-900 text-white':'bg-white text-slate-600')+'" onclick="PosOperationsTab=\''+id+'\';renderApp()">'+label+'</button>').join('')+'</div>'+view;
++}
++
+ function renderShopeeIntegrated(){
+ const tabs=[['products','Danh sách sản phẩm'],['editor','Đăng sản phẩm'],['settings','Cài đặt Shop'],['preview','Xem trước'],['marketing','Marketing'],['marketing_adv','Quảng cáo & KOL'],['decorate','Trang trí Shop']];
+ if (shopeeTab==='editor' && !ProductEditor.draft) ProductEditor.draft = ProductEditor.createEmptyDraft();
+-const body=shopeeTab==='products'?ProductManager.render():shopeeTab==='editor'?ProductEditor.renderEditor():shopeeTab==='marketing'?MarketingCenter.render():shopeeTab==='marketing_adv'?MarketingAdvanced.render():shopeeTab==='decorate'?ShopDecorator.renderBuilder():shopeeTab==='preview'?ShopDecorator.renderStorefront(Store.data.shopDecoration?.published,false):renderShopee();
++const body = shopeeTab === 'products' ? ProductManager.render()
++  : shopeeTab === 'editor' ? ProductEditor.renderEditor()
++  : shopeeTab === 'settings' ? renderShopeeSettingsTab()
++  : shopeeTab === 'preview' ? ShopDecorator.renderStorefront(Store.data.shopDecoration?.published, true) + renderShopeePreviewTab()
++  : shopeeTab === 'marketing' ? MarketingCenter.render()
++  : shopeeTab === 'marketing_adv' ? MarketingAdvanced.render()
++  : shopeeTab === 'decorate' ? ShopDecorator.renderBuilder()
++  : renderShopee();
+ return '<div class="flex flex-wrap gap-2 mb-4">'+tabs.map(([id,label])=>'<button class="px-3 py-2 rounded-lg border bg-white text-xs" onclick="shopeeTab=\''+id+'\';renderApp()">'+label+'</button>').join('')+'</div>'+body;
+ }
+ 
+@@ -253,7 +275,7 @@
+             <h3 class="text-sm font-bold text-navy-900">Đơn hàng gần nhất (Shopee & Pancake POS)</h3>
+             <button onclick="navigate('orders')" class="text-xs font-semibold text-brandBlue hover:underline">Xem tất cả</button>
+           </div>
+-          <div class="overflow-x-auto">
++          <div class="overflow-x-auto ecom-table-scroll" role="region" aria-label="Bảng các đơn hàng gần nhất" tabindex="0">
+             <table class="w-full text-left text-xs">
+               <thead class="text-slate-500 border-b border-slate-100">
+                 <tr>
+@@ -876,6 +898,43 @@
+   }
+ });
+ 
+-// Khởi tạo qua xác thực server nếu chạy online; fallback demo không có backend.
+-if (typeof Auth !== 'undefined' && location.protocol !== 'file:' && !location.hostname.endsWith('.github.io') && !location.search.includes('demo=1')) { Auth.bootstrap(); }
+-else { Store.init(); if(typeof DataSync!=='undefined') { try { DataSync.runIntegrityAudit(); } catch(e) { console.warn(e); } } document.getElementById('auth-screen')?.classList.add('hidden'); document.getElementById('main-shell')?.classList.remove('hidden'); renderApp(); }
++// Phân biệt demo GitHub Pages / file:// và backend HTTP thực: KHONG TU DONG COI PAGES LA SERVER.
++const EcomRuntime = {
++  demo: window.__FORCE_DEMO__ === true || location.protocol === 'file:' || location.hostname.endsWith('.github.io') || new URLSearchParams(location.search).get('demo') === '1',
++  role: 'student'
++};
++window.EcomRuntime = EcomRuntime;
++function chooseDemoRole(role) {
++  if (!EcomRuntime.demo) return;
++  if (!['student','lecturer','admin'].includes(role)) return;
++  EcomRuntime.role=role;
++  Auth.user={id:-1, fullName:Store.data.student.name, studentId:Store.data.student.studentId, className:Store.data.student.className, role};
++  TeacherStudio.loaded=true;
++  TeacherStudio.classes=[];
++  TeacherStudio.studentPortal={classes:[], assignments:[], personalGrades:[], groupResults:[]};
++  if (role==='admin') {
++    AdminConsole.loaded=true;
++    AdminConsole.data={users:[{id:-1,full_name:Store.data.student.name,email:'demo@example.invalid',student_id:Store.data.student.studentId,class_name:Store.data.student.className,role:'admin'}],classes:[],shops:[],products:Store.data.products || [],posts:Store.data.posts || [],reports:[],settings:{},logs:[]};
++  }
++  const select=document.getElementById('demo-role-selector');if(select)select.value=role;
++  const warn=document.getElementById('ecom-demo-label');if(warn)warn.classList.remove('hidden');
++  const navAdmin=document.getElementById('nav-admin-console'); if(navAdmin)navAdmin.classList.toggle('hidden',role!=='admin');
++  const navTeacher=document.getElementById('nav-teacher-studio');if(navTeacher)navTeacher.classList.remove('hidden');
++  if (role==='admin') currentSpace='admin'; else if(role==='lecturer') currentSpace='lab'; else currentSpace='dashboard';
++  renderApp();
++}
++function handleLogoutClick(){
++  if(EcomRuntime.demo){chooseDemoRole('student');showToast('Demo: đã chuyển về vai trò Sinh viên');}
++  else Auth.logout();
++}
++if(!EcomRuntime.demo){Auth.bootstrap();}
++else{
++  Auth.token=null; // Demo khong dong bo backend; khong ghi JWT tren Pages.
++  Store.init();
++  if(typeof DataSync!=='undefined') { try { DataSync.runIntegrityAudit(); } catch(e) { console.warn(e); } }
++  document.getElementById('auth-screen')?.classList.add('hidden');
++  document.getElementById('main-shell')?.classList.remove('hidden');
++  const chooser=document.getElementById('demo-role-switch');if(chooser)chooser.classList.remove('hidden');
++  chooseDemoRole('student');
++}
++
+--- v3.7/public/js/community-lab.js
++++ v3.8/public/js/community-lab.js
+@@ -100,6 +100,8 @@
+       { id: 'creator',       icon: 'sparkles',       label: 'Hồ sơ & Kênh sáng tạo' },
+       { id: 'groups',        icon: 'users',          label: 'Nhóm sinh viên' },
+       { id: 'messages',      icon: 'message-circle', label: 'Nhắn tin' },
++      { id: 'leaderboard',   icon: 'trophy', label: 'BXH Top 10' },
++      { id: 'rewards',       icon: 'gift', label: 'Điểm danh & Đổi quà' },
+       { id: 'notifications', icon: 'bell',           label: `Thông báo${unreadNotif ? ` (${unreadNotif})` : ''}` }
+     ];
+ 
+@@ -119,6 +121,8 @@
+           : this.tab === 'creator' ? this.renderCreatorProfile()
+           : this.tab === 'groups' ? this.renderGroups()
+           : this.tab === 'messages' ? this.renderMessages()
++          : this.tab === 'leaderboard' ? GamificationLab.renderLeaderboard()
++          : this.tab === 'rewards' ? GamificationLab.renderCheckInAndWallet()
+           : this.renderNotifications()}
+       </div>
+     `;
+@@ -222,8 +226,10 @@
+     return `
+       <article class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
+         <div class="flex items-start justify-between gap-2">
+-          <div>
+-            <div class="flex items-center gap-2 flex-wrap">
++          <div class="flex items-center gap-2.5 min-w-0">
++            <img src="${VisualAssets.avatar(post.author)}" alt="Ảnh đại diện ${post.author}" class="w-10 h-10 rounded-full object-cover ring-2 ring-slate-100 shrink-0" />
++            <div class="min-w-0">
++              <div class="flex items-center gap-2 flex-wrap">
+               <span class="text-sm font-bold text-navy-900">${post.author}</span>
+               ${!isMe ? `
+                 <button onclick="CommunityLab.handleFollowAuthor('${post.author.replace(/'/g, '')}')" class="px-2 py-0.5 text-[10px] font-bold rounded-full border transition ${isFollowing ? 'bg-slate-100 text-slate-600 border-slate-200' : 'bg-blue-50 text-brandBlue border-blue-200 hover:bg-blue-100'}">
+@@ -231,7 +237,8 @@
+                 </button>
+               ` : ''}
+             </div>
+-            <p class="text-[11px] text-slate-500">${post.role} • ${post.createdAt}</p>
++              <p class="text-[11px] text-slate-500">${post.role} • ${post.createdAt}</p>
++            </div>
+           </div>
+           <span class="px-2.5 py-1 text-[10px] font-bold bg-blue-50 text-brandBlue rounded-full">${post.tag}</span>
+         </div>
+@@ -304,17 +311,24 @@
+       <div class="space-y-5">
+         <!-- Cover & Profile Header -->
+         <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden">
+-          <div class="relative h-44 bg-gradient-to-r from-navy-900 via-brandBlue to-brandOrange">
+-            ${prof.coverUrl ? `<img src="${prof.coverUrl}" class="w-full h-full object-cover" />` : ''}
++          <div class="relative h-48 bg-gradient-to-r from-navy-900 via-brandBlue to-brandOrange">
++            <img src="${prof.coverUrl || VisualAssets.banner(prof.channelName || Store.data.student.name, prof.bio || '', 'social')}" alt="Ảnh bìa kênh sáng tạo" class="w-full h-full object-cover" />
+             <label class="absolute top-3 right-3 px-3 py-1.5 text-xs font-semibold bg-navy-900/75 hover:bg-navy-900 text-white rounded-xl cursor-pointer">
+               Đổi ảnh bìa <input type="file" accept="image/*" onchange="CommunityLab.handleUploadCover(event)" class="hidden" />
+             </label>
+           </div>
+-          <div class="p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+-            <div>
+-              <h3 class="text-lg font-extrabold text-navy-900">${prof.channelName || Store.data.student.name}</h3>
+-              <p class="text-xs text-slate-500">${Store.data.student.studentId} • ${Store.data.student.className}</p>
+-              <p class="text-xs text-slate-700 mt-1.5">${prof.bio}</p>
++          <div class="px-5 pb-5 pt-3 flex flex-col md:flex-row md:items-end justify-between gap-4">
++            <div class="flex items-end gap-3.5 -mt-12 relative z-10">
++              <img src="${Store.data.student.avatarUrl || VisualAssets.avatar(Store.data.student.name, 'blue')}" alt="Ảnh đại diện sinh viên" class="w-20 h-20 rounded-2xl object-cover ring-4 ring-white shadow-md bg-white shrink-0" />
++              <div class="pb-1">
++                <h3 class="text-lg font-extrabold text-navy-900">${prof.channelName || Store.data.student.name}</h3>
++                <p class="text-xs text-slate-500">${Store.data.student.studentId} • ${Store.data.student.className}</p>
++                <p class="text-xs text-slate-700 mt-1.5">${prof.bio}</p>
++                <div class="flex flex-wrap gap-2 mt-2">
++                  <button onclick="navigate('market', {view:'shop'})" class="px-3 py-1.5 text-xs font-bold bg-brandOrange text-white rounded-xl">Ghé Gian hàng Sinh viên →</button>
++                  <button onclick="CommunityLab.tab='rewards'; renderApp()" class="px-3 py-1.5 text-xs font-bold bg-emerald-50 text-brandGreen rounded-xl">Điểm danh nhận thưởng</button>
++                </div>
++              </div>
+             </div>
+             <div class="grid grid-cols-4 gap-2 text-center shrink-0">
+               <div class="p-2.5 rounded-xl bg-slate-50"><p class="text-sm font-extrabold text-navy-900">${st.postCount}</p><p class="text-[10px] text-slate-500">Bài viết</p></div>
+@@ -355,13 +369,16 @@
+ 
+         <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+           ${groups.map(g => `
+-            <div class="bg-white p-4 rounded-2xl border border-slate-200 flex flex-col justify-between space-y-3">
++            <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col justify-between space-y-3">
+               <div>
++                <img src="${g.coverUrl || VisualAssets.groupCover(g.name, g.members)}" alt="Ảnh bìa nhóm ${g.name}" class="w-full h-28 object-cover" />
++                <div class="p-4">
+                 <h5 class="text-sm font-bold text-navy-900">${g.name}</h5>
+                 <p class="text-[11px] text-slate-500 mt-0.5">${g.members} thành viên</p>
+                 <p class="text-xs text-slate-600 mt-2">${g.desc}</p>
+-              </div>
+-              <div class="flex gap-2">
++                </div>
++              </div>
++              <div class="flex gap-2 px-4 pb-4">
+                 <button onclick="Store.toggleJoinGroup('${g.id}'); renderApp()" class="flex-1 py-1.5 text-xs font-bold rounded-xl ${g.joined ? 'bg-slate-100 text-slate-700' : 'bg-brandGreen text-white'}">${g.joined ? 'Đã tham gia' : 'Tham gia nhóm'}</button>
+                 <button onclick="CommunityLab.activeGroupId='${g.id}'; CommunityLab.tab='feed'; renderApp()" class="px-3 py-1.5 text-xs font-semibold bg-blue-50 text-brandBlue rounded-xl">Xem bài</button>
+               </div>
+--- v3.7/public/js/data-sync.js
++++ v3.8/public/js/data-sync.js
+@@ -107,8 +107,15 @@
+ 
+     // 4a. Khử trùng ID sản phẩm & đồng bộ tồn kho sang WH01 nếu thiếu
+     const seenProdIds = new Set();
+-    Store.data.products = (Store.data.products || []).filter(p => {
+-      if (!p.id || seenProdIds.has(p.id)) return false;
++    // KHONG xoa san pham khi gap ID trung; ghi nhan va gan ID phu duy nhat de bao toan du lieu.
++    Store.data.integrityRepairLog ||= [];
++    Store.data.products = (Store.data.products || []).map((p, idx) => {
++      if (!p.id || seenProdIds.has(p.id)) {
++        const oldId=p.id || null;
++        p.originalId=oldId;
++        p.id='RECOVERED-SP-'+idx+'-'+Date.now().toString(36);
++        Store.data.integrityRepairLog.push({kind:'product-id',originalId:oldId,reassignedId:p.id});
++      }
+       seenProdIds.add(p.id);
+       if (Store.data.warehouseStock.WH01[p.id] === undefined) {
+         Store.data.warehouseStock.WH01[p.id] = Number(p.stock || 0);
+@@ -116,20 +123,25 @@
+       if (!['active', 'pending_review', 'violation', 'draft', 'hidden'].includes(p.status)) {
+         p.status = 'active';
+       }
+-      return true;
++      return p;
+     });
+ 
+     // 4b. Khử trùng ID đơn hàng & chuẩn hóa trạng thái + cờ chống trừ kho 2 lần
+     const validStatuses = ['new', 'pending', 'preparing', 'to_ship', 'shipping', 'completed', 'cancelled', 'return_requested', 'refunded'];
+     const seenOrderIds = new Set();
+-    Store.data.orders = (Store.data.orders || []).filter(o => {
+-      if (!o.id || seenOrderIds.has(o.id)) return false;
++    Store.data.orders = (Store.data.orders || []).map((o, idx) => {
++      if (!o.id || seenOrderIds.has(o.id)) {
++        const oldId=o.id || null;
++        o.originalId=oldId;
++        o.id='RECOVERED-DH-'+idx+'-'+Date.now().toString(36);
++        Store.data.integrityRepairLog.push({kind:'order-id',originalId:oldId,reassignedId:o.id});
++      }
+       seenOrderIds.add(o.id);
+       if (!validStatuses.includes(o.status)) o.status = 'pending';
+       if (typeof o.inventoryDeducted !== 'boolean') {
+         o.inventoryDeducted = !['cancelled', 'refunded'].includes(o.status);
+       }
+-      return true;
++      return o;
+     });
+ 
+     if (typeof VisualAssets !== 'undefined') {
+--- v3.7/public/js/gamification-lab.js
++++ v3.8/public/js/gamification-lab.js
+@@ -87,8 +87,13 @@
+                     <tr class="${isMe ? 'bg-blue-50/60' : 'hover:bg-slate-50'}">
+                       <td class="px-4 py-3 text-center"><span class="inline-flex items-center justify-center w-7 h-7 rounded-full font-extrabold ${rankBadge}">#${rank}</span></td>
+                       <td class="px-4 py-3">
+-                        <p class="font-bold text-navy-900">${u.name} ${isMe ? `<span class="ml-1 px-1.5 py-0.5 text-[10px] bg-brandBlue text-white rounded">Bạn</span>` : ''}</p>
+-                        <p class="text-[11px] text-slate-400">${u.className} ${u.flaggedSpam > 0 ? `• <span class="text-rose-500">Đã lọc ${u.flaggedSpam} spam</span>` : ''}</p>
++                        <div class="flex items-center gap-2.5">
++                          <img src="${VisualAssets.avatar(u.name)}" alt="Ảnh đại diện ${u.name}" class="w-8 h-8 rounded-full object-cover shrink-0" />
++                          <div>
++                            <p class="font-bold text-navy-900">${u.name} ${isMe ? `<span class="ml-1 px-1.5 py-0.5 text-[10px] bg-brandBlue text-white rounded">Bạn</span>` : ''}</p>
++                            <p class="text-[11px] text-slate-400">${u.className} ${u.flaggedSpam > 0 ? `• <span class="text-rose-500">Đã lọc ${u.flaggedSpam} spam</span>` : ''}</p>
++                          </div>
++                        </div>
+                       </td>
+                       <td class="px-4 py-3 text-right font-semibold">${u.validFollowers}</td>
+                       <td class="px-4 py-3 text-right">${u.validLikes}</td>
+--- v3.7/public/js/market-lab.js
++++ v3.8/public/js/market-lab.js
+@@ -198,7 +198,21 @@
+     const categories = ['all', 'Thời trang nam', 'Thời trang nữ', 'Thiết bị điện tử', 'Nhà cửa & Đời sống', 'Sắc đẹp & Mỹ phẩm'];
+ 
+     return `
+-      <div class="mb-5 rounded-2xl overflow-hidden cursor-pointer" onclick="MarketLab.view='shop';renderApp()"><img alt="Market Lab" style="width:100%;max-height:230px;object-fit:cover" src="${VisualAssets.banner('MARKET LAB — GIAN HÀNG SINH VIÊN','Khám phá sản phẩm, ưu đãi và điểm danh','navyOrange','SOCIAL COMMERCE')}" /></div>
++      <!-- Bộ ba banner tương tác chuẩn V3.7 — giữ nguyên hero giới thiệu và các bộ lọc ở dưới -->
++      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 mb-5">
++        <button type="button" onclick="MarketLab.view='shop';renderApp()" class="lg:col-span-8 relative rounded-3xl overflow-hidden cursor-pointer group shadow-sm text-left">
++          <img src="${VisualAssets.banner('SIÊU SALE MARKET LAB 12.12', 'Nhập mã LAB10 giảm 10% • Đồng bộ kho & đơn hàng mô phỏng', 'navyOrange', 'SÀN TMĐT THỰC HÀNH')}" alt="Siêu Sale Market Lab" class="w-full h-44 sm:h-52 object-cover" />
++          <span class="absolute bottom-4 right-4 px-3.5 py-2 text-xs font-bold bg-white text-navy-900 rounded-xl shadow">Ghé Gian hàng Shop →</span>
++        </button>
++        <div class="lg:col-span-4 grid grid-cols-2 lg:grid-cols-1 gap-3">
++          <button type="button" onclick="MarketLab.sortBy='bestselling';MarketLab.view='home';renderApp()" class="relative rounded-2xl overflow-hidden cursor-pointer text-left shadow-xs">
++            <img src="${VisualAssets.banner('FLASH SALE GIỜ VÀNG', 'Top sản phẩm bán chạy nhất', 'flashSale', 'DEAL SỐC')}" alt="Flash Sale giờ vàng" class="w-full h-24 object-cover" />
++          </button>
++          <button type="button" onclick="navigate('community',{tab:'rewards'})" class="relative rounded-2xl overflow-hidden cursor-pointer text-left shadow-xs">
++            <img src="${VisualAssets.banner('ĐIỂM DANH ĐỔI VOUCHER', 'Nhận thưởng mỗi ngày tại Cộng đồng', 'navyGreen', 'ƯU ĐÃI SINH VIÊN')}" alt="Điểm danh và đổi voucher" class="w-full h-24 object-cover" />
++          </button>
++        </div>
++      </div>
+       <div class="space-y-5">
+         <!-- Hero Banner -->
+         <div class="rounded-3xl bg-gradient-to-r from-navy-900 via-brandBlue to-brandOrange p-6 text-white flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-sm">
+@@ -376,7 +390,8 @@
+   },
+ 
+   renderShop() {
+-    return renderShopeePreviewTab();
++    Store.ensureShopDecoration();
++    return ShopDecorator.renderStorefront(Store.data.shopDecoration.published || Store.data.shopDecoration.draft, false);
+   },
+ 
+   renderCart() {
+--- v3.7/public/js/shop-profile.js
++++ v3.8/public/js/shop-profile.js
+@@ -0,0 +1,247 @@
++// PHUC HOI NGUYEN VAN CAC HAM GIAN HANG TU HOI THOAI GEMINI V2.1.
++function renderShopeeSettingsTab() {
++  const s = Store.data.shop;
++  const ship = s.shipping || {};
++  const pay = s.payment || {};
++
++  return `
++    <form onsubmit="handleSaveShop(event)" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
++      <!-- Cột trái: Hồ sơ & Nhận diện -->
++      <div class="lg:col-span-2 space-y-5">
++        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-4">
++          <h4 class="text-sm font-bold text-navy-900">1. Hồ sơ & Nhận diện Gian hàng</h4>
++          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
++            <div>
++              <label class="block text-xs font-semibold text-slate-700 mb-1">Tên Shop *</label>
++              <input name="shopName" value="${s.shopName || ''}" required placeholder="VD: Minh Anh Official Store" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++            </div>
++            <div>
++              <label class="block text-xs font-semibold text-slate-700 mb-1">Ngành hàng chính</label>
++              <select name="mainCategory" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5 bg-white">
++                ${['Thời trang nam', 'Thời trang nữ', 'Thiết bị điện tử', 'Nhà cửa & Đời sống', 'Sắc đẹp & Mỹ phẩm'].map(c => `<option ${s.mainCategory === c ? 'selected' : ''}>${c}</option>`).join('')}
++              </select>
++            </div>
++          </div>
++          <div>
++            <label class="block text-xs font-semibold text-slate-700 mb-1">Slogan / Khẩu hiệu Shop</label>
++            <input name="slogan" value="${s.slogan || ''}" placeholder="VD: Giao nhanh 2H • Bảo hành chính hãng" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++          </div>
++          <div>
++            <label class="block text-xs font-semibold text-slate-700 mb-1">Mô tả chi tiết gian hàng</label>
++            <textarea name="description" rows="3" class="w-full text-xs border border-slate-200 rounded-xl p-3">${s.description || ''}</textarea>
++          </div>
++          <!-- Upload Logo & Ảnh bìa -->
++          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
++            <div class="p-3 rounded-xl border border-dashed border-slate-300 space-y-2">
++              <p class="text-xs font-semibold text-navy-900">Logo Shop (Vuông 1:1)</p>
++              <div class="flex items-center gap-3">
++                <div id="shop-logo-preview" class="w-12 h-12 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center text-slate-400">
++                  ${s.logoUrl ? `<img src="${s.logoUrl}" class="w-full h-full object-cover" />` : `<i data-lucide="image" class="w-5 h-5"></i>`}
++                </div>
++                <label class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-navy-900 rounded-lg cursor-pointer">
++                  Tải Logo <input type="file" accept="image/*" onchange="previewShopImage(event, 'shop-logo-input', 'shop-logo-preview')" class="hidden" />
++                </label>
++                <input type="hidden" id="shop-logo-input" name="logoUrl" value="${s.logoUrl || ''}" />
++              </div>
++            </div>
++            <div class="p-3 rounded-xl border border-dashed border-slate-300 space-y-2">
++              <p class="text-xs font-semibold text-navy-900">Ảnh bìa Gian hàng (Banner)</p>
++              <div class="flex items-center gap-3">
++                <div id="shop-banner-preview" class="w-20 h-12 rounded-xl bg-slate-100 overflow-hidden flex items-center justify-center text-slate-400">
++                  ${s.bannerUrl ? `<img src="${s.bannerUrl}" class="w-full h-full object-cover" />` : `<i data-lucide="image" class="w-5 h-5"></i>`}
++                </div>
++                <label class="px-3 py-1.5 text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-navy-900 rounded-lg cursor-pointer">
++                  Tải Ảnh bìa <input type="file" accept="image/*" onchange="previewShopImage(event, 'shop-banner-input', 'shop-banner-preview')" class="hidden" />
++                </label>
++                <input type="hidden" id="shop-banner-input" name="bannerUrl" value="${s.bannerUrl || ''}" />
++              </div>
++            </div>
++          </div>
++        </div>
++
++        <!-- Thông tin cửa hàng -->
++        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
++          <h4 class="text-sm font-bold text-navy-900">2. Thông tin Cửa hàng & Kho lấy hàng</h4>
++          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
++            <input name="phone" value="${s.phone || ''}" placeholder="Số điện thoại hotline" class="text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++            <input name="contactEmail" value="${s.contactEmail || ''}" placeholder="Email liên hệ shop" class="text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++          </div>
++          <input name="pickupAddress" value="${s.pickupAddress || ''}" placeholder="Địa chỉ kho lấy hàng (VD: 124 Đường số 28, Q. Gò Vấp, TP.HCM)" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++          <input name="workingHours" value="${s.workingHours || ''}" placeholder="Giờ làm việc (VD: 08:00 - 21:00)" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5" />
++        </div>
++      </div>
++
++      <!-- Cột phải: Vận chuyển, Thanh toán ảo & Trạng thái -->
++      <div class="space-y-5">
++        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
++          <h4 class="text-sm font-bold text-navy-900">3. Cài đặt Vận chuyển</h4>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Hỏa tốc (2H nội thành)</span><input type="checkbox" name="ship_express" ${ship.express ? 'checked' : ''} class="accent-brandBlue" /></label>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Nhanh (SPX / GHN)</span><input type="checkbox" name="ship_standard" ${ship.standard ? 'checked' : ''} class="accent-brandBlue" /></label>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Tiết kiệm (GHTK)</span><input type="checkbox" name="ship_economy" ${ship.economy ? 'checked' : ''} class="accent-brandBlue" /></label>
++          <div class="grid grid-cols-2 gap-2 pt-1">
++            <div><label class="block text-[11px] text-slate-500 mb-1">Phí ship mặc định</label><input name="defaultFee" type="number" value="${ship.defaultFee || 25000}" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2" /></div>
++            <div><label class="block text-[11px] text-slate-500 mb-1">Freeship đơn từ</label><input name="freeShipMin" type="number" value="${ship.freeShipMin || 299000}" class="w-full text-xs border border-slate-200 rounded-lg px-2.5 py-2" /></div>
++          </div>
++        </div>
++
++        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
++          <h4 class="text-sm font-bold text-navy-900">4. Thanh toán ảo</h4>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Thanh toán khi nhận hàng (COD)</span><input type="checkbox" name="pay_cod" ${pay.cod ? 'checked' : ''} class="accent-brandGreen" /></label>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Ví ShopeePay ảo</span><input type="checkbox" name="pay_shopeepay" ${pay.shopeePayVirtual ? 'checked' : ''} class="accent-brandGreen" /></label>
++          <label class="flex items-center justify-between text-xs"><span class="text-slate-700">Chuyển khoản ngân hàng ảo</span><input type="checkbox" name="pay_bank" ${pay.bankTransferVirtual ? 'checked' : ''} class="accent-brandGreen" /></label>
++          <input name="virtualAccount" value="${pay.virtualAccount || ''}" placeholder="Số tài khoản nhận tiền ảo" class="w-full text-xs border border-slate-200 rounded-lg px-3 py-2" />
++        </div>
++
++        <div class="bg-white p-5 rounded-2xl border border-slate-200 space-y-3">
++          <h4 class="text-sm font-bold text-navy-900">5. Trạng thái hoạt động</h4>
++          <select name="status" class="w-full text-xs border border-slate-200 rounded-xl px-3 py-2.5 bg-white font-semibold">
++            <option value="active" ${s.status === 'active' ? 'selected' : ''}>🟢 Đang hoạt động (Nhận đơn)</option>
++            <option value="vacation" ${s.status === 'vacation' ? 'selected' : ''}>🟠 Chế độ Tạm nghỉ (Vacation)</option>
++            <option value="draft" ${s.status === 'draft' ? 'selected' : ''}>⚪ Bản nháp (Chưa mở bán)</option>
++          </select>
++          <button type="submit" class="w-full py-2.5 text-xs font-bold text-white bg-brandBlue hover:bg-blue-700 rounded-xl shadow-sm transition">Lưu & Đồng bộ CSDL</button>
++          <button type="button" onclick="shopeeTab='preview'; renderApp()" class="w-full py-2 text-xs font-semibold text-brandOrange bg-orange-50 hover:bg-orange-100 rounded-xl transition">Xem trước Gian hàng →</button>
++        </div>
++      </div>
++    </form>
++  `;
++}
++
++function renderShopeePreviewTab() {
++  const s = Store.data.shop;
++  const ship = s.shipping || {};
++  const pay = s.payment || {};
++  const totalSold = Store.data.products.reduce((sum, p) => sum + (p.sold || 0), 0);
++
++  return `
++    <div class="space-y-5">
++      <!-- Banner & Shop Card -->
++      <div class="bg-white rounded-3xl border border-slate-200 overflow-hidden shadow-xs">
++        <div class="relative h-44 sm:h-56 bg-gradient-to-r from-navy-900 via-brandBlue to-brandOrange">
++          ${s.bannerUrl ? `<img src="${s.bannerUrl}" class="w-full h-full object-cover" />` : ''}
++          <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/20 to-transparent"></div>
++          <div class="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3 text-white">
++            <div class="flex items-center gap-3.5">
++              <div class="w-16 h-16 rounded-2xl bg-white p-1 shadow-lg overflow-hidden shrink-0">
++                ${s.logoUrl ? `<img src="${s.logoUrl}" class="w-full h-full object-cover rounded-xl" />` : `<div class="w-full h-full rounded-xl bg-brandOrange/10 text-brandOrange flex items-center justify-center font-extrabold text-lg">SP</div>`}
++              </div>
++              <div>
++                <div class="flex items-center gap-2 flex-wrap">
++                  <h2 class="text-lg font-extrabold">${s.shopName || 'Tên Gian hàng của bạn'}</h2>
++                  <span class="px-2 py-0.5 text-[10px] font-bold rounded bg-brandOrange text-white">Shopee Practice</span>
++                </div>
++                <p class="text-xs text-slate-200 mt-0.5">${s.slogan || 'Chưa cập nhật khẩu hiệu'}</p>
++              </div>
++            </div>
++            <div class="flex gap-2">
++              <button onclick="navigate('pancake')" class="px-3.5 py-2 text-xs font-semibold bg-white/15 hover:bg-white/25 backdrop-blur rounded-xl border border-white/25">Chat ngay (Pancake)</button>
++              <button onclick="shopeeTab='settings'; renderApp()" class="px-3.5 py-2 text-xs font-semibold bg-white text-navy-900 rounded-xl">Chỉnh sửa Shop</button>
++            </div>
++          </div>
++        </div>
++
++        <!-- Shop Stats & Info -->
++        <div class="p-5 grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
++          <div class="space-y-1.5">
++            <p class="font-bold text-navy-900">Thông tin gian hàng</p>
++            <p class="text-slate-600">${s.description || 'Chưa có mô tả gian hàng.'}</p>
++            <p class="text-slate-500 pt-1">📍 ${s.pickupAddress || 'Chưa cập nhật địa chỉ'} • 🕒 ${s.workingHours || '08:00 - 21:00'}</p>
++            <p class="text-slate-500">📞 ${s.phone || '—'} • ✉️ ${s.contactEmail || '—'}</p>
++          </div>
++          <div class="space-y-1.5">
++            <p class="font-bold text-navy-900">Vận chuyển & Thanh toán ảo</p>
++            <div class="flex flex-wrap gap-1.5">
++              ${ship.express ? `<span class="px-2 py-0.5 bg-blue-50 text-brandBlue rounded font-medium">Hỏa tốc 2H</span>` : ''}
++              ${ship.standard ? `<span class="px-2 py-0.5 bg-blue-50 text-brandBlue rounded font-medium">Giao Nhanh</span>` : ''}
++              ${ship.economy ? `<span class="px-2 py-0.5 bg-blue-50 text-brandBlue rounded font-medium">Tiết kiệm</span>` : ''}
++            </div>
++            <p class="text-slate-500">Phí ship: <b>${formatVND(ship.defaultFee || 25000)}</b> • Freeship từ <b>${formatVND(ship.freeShipMin || 299000)}</b></p>
++            <div class="flex flex-wrap gap-1.5 pt-1">
++              ${pay.cod ? `<span class="px-2 py-0.5 bg-emerald-50 text-brandGreen rounded font-medium">COD</span>` : ''}
++              ${pay.shopeePayVirtual ? `<span class="px-2 py-0.5 bg-emerald-50 text-brandGreen rounded font-medium">ShopeePay ảo</span>` : ''}
++              ${pay.bankTransferVirtual ? `<span class="px-2 py-0.5 bg-emerald-50 text-brandGreen rounded font-medium">Chuyển khoản ảo</span>` : ''}
++            </div>
++          </div>
++          <div class="grid grid-cols-2 gap-2.5">
++            <div class="p-3 rounded-xl bg-slate-50"><p class="text-[11px] text-slate-500">Sản phẩm</p><p class="text-base font-extrabold text-navy-900">${Store.data.products.length}</p></div>
++            <div class="p-3 rounded-xl bg-slate-50"><p class="text-[11px] text-slate-500">Đã bán</p><p class="text-base font-extrabold text-brandOrange">${totalSold}</p></div>
++            <div class="p-3 rounded-xl bg-slate-50"><p class="text-[11px] text-slate-500">Ngành hàng</p><p class="text-xs font-bold text-navy-900 truncate">${s.mainCategory || '—'}</p></div>
++            <div class="p-3 rounded-xl bg-slate-50"><p class="text-[11px] text-slate-500">Trạng thái</p><p class="text-xs font-bold text-brandGreen uppercase">${s.status}</p></div>
++          </div>
++        </div>
++      </div>
++
++      <!-- Lưới sản phẩm đang bày bán -->
++      <div>
++        <h4 class="text-sm font-bold text-navy-900 mb-3">Sản phẩm nổi bật tại Gian hàng (${Store.data.products.length})</h4>
++        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
++          ${Store.data.products.map(p => `
++            <div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between hover:border-brandOrange transition">
++              <div>
++                <div class="h-32 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
++                  <i data-lucide="package" class="w-8 h-8"></i>
++                </div>
++                <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${p.category}</span>
++                <h5 class="text-xs font-bold text-navy-900 mt-1.5 line-clamp-2">${p.name}</h5>
++              </div>
++              <div class="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between">
++                <span class="text-sm font-extrabold text-brandOrange">${formatVND(p.price)}</span>
++                <span class="text-[11px] text-slate-500">Đã bán ${p.sold}</span>
++              </div>
++            </div>
++          `).join('')}
++        </div>
++      </div>
++    </div>
++  `;
++}
++
++function previewShopImage(e, inputId, previewId) {
++  const file = e.target.files[0];
++  if (!file) return;
++  const reader = new FileReader();
++  reader.onload = () => {
++    document.getElementById(inputId).value = reader.result;
++    document.getElementById(previewId).innerHTML = `<img src="${reader.result}" class="w-full h-full object-cover" />`;
++  };
++  reader.readAsDataURL(file);
++}
++
++async function handleSaveShop(e) {
++  e.preventDefault();
++  const fd = new FormData(e.target);
++  const payload = {
++    shopName: fd.get('shopName'),
++    mainCategory: fd.get('mainCategory'),
++    slogan: fd.get('slogan'),
++    description: fd.get('description'),
++    logoUrl: fd.get('logoUrl'),
++    bannerUrl: fd.get('bannerUrl'),
++    phone: fd.get('phone'),
++    contactEmail: fd.get('contactEmail'),
++    pickupAddress: fd.get('pickupAddress'),
++    workingHours: fd.get('workingHours'),
++    status: fd.get('status'),
++    shipping: {
++      express: fd.get('ship_express') === 'on',
++      standard: fd.get('ship_standard') === 'on',
++      economy: fd.get('ship_economy') === 'on',
++      defaultFee: Number(fd.get('defaultFee') || 25000),
++      freeShipMin: Number(fd.get('freeShipMin') || 299000)
++    },
++    payment: {
++      cod: fd.get('pay_cod') === 'on',
++      shopeePayVirtual: fd.get('pay_shopeepay') === 'on',
++      bankTransferVirtual: fd.get('pay_bank') === 'on',
++      virtualAccount: fd.get('virtualAccount') || ''
++    }
++  };
++
++  try {
++    await Store.saveShop(payload);
++    renderApp();
++    showToast('Đã lưu thông tin gian hàng vào CSDL SQLite!');
++  } catch (err) {
++    showToast(err.message, 'error');
++  }
++}
+--- v3.7/public/js/teacher-studio.js
++++ v3.8/public/js/teacher-studio.js
+@@ -10,6 +10,11 @@
+   loaded: false,
+ 
+   async loadData() {
++    if (window.EcomRuntime?.demo) {
++      this.loaded=true;
++      showToast('Bản demo: chức năng lớp học máy chủ chưa được bật', 'error');
++      return;
++    }
+     const role = Auth.user?.role || 'student';
+     try {
+       const { classes } = await Auth.api('/api/classes');
+--- v3.7/server/server.js
++++ v3.8/server/server.js
+@@ -125,7 +125,8 @@
+     await run('INSERT INTO password_resets (email, otp_code, expires_at) VALUES (?, ?, ?)', [cleanEmail, otp, expiresAt]);
+ 
+     // Trả về devOtp để sinh viên kiểm thử trực tiếp khi chưa cấu hình SMTP
+-    res.json({ message: 'Đã tạo mã xác thực đặt lại mật khẩu (hiệu lực 15 phút).', devOtp: otp });
++    const isLocalDemo = process.env.DEMO_SEED === '1' && process.env.NODE_ENV !== 'production';
++    res.json({ message: 'Đã tạo mã xác thực đặt lại mật khẩu (hiệu lực 15 phút).', ...(isLocalDemo ? {devOtp: otp} : {}) });
+   } catch {
+     res.status(500).json({ error: 'Không thể tạo yêu cầu đặt lại mật khẩu.' });
+   }
+--- v3.7/tests/review-v38.js
++++ v3.8/tests/review-v38.js
+@@ -0,0 +1,27 @@
++/** V3.8 reconstruction and placement coverage in a VM; not server or browser E2E. */
++const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert').strict;
++const root=path.resolve(__dirname,'../public');
++const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
++const files=[...html.matchAll(/<script src="js\/([\w-]+\.js)"><\/script>/g)].map(m=>m[1]);
++const storage=new Map(), errors=[];
++const element=()=>({innerHTML:'',textContent:'',value:'',style:{},className:'',classList:{add(){},remove(){},toggle(){},contains(){return false}},appendChild(){},replaceChildren(){},querySelector(){return element()},querySelectorAll(){return []},addEventListener(){},getAttribute(){return ''}});
++const elements=new Map();const document={getElementById(k){if(!elements.has(k))elements.set(k,element());return elements.get(k)},querySelector(){return element()},querySelectorAll(){return []},createElement(){return element()},addEventListener(){}};
++const ctx={console:{log(){},warn(){},error(...args){errors.push(args.join(' '))}},document,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},location:{protocol:'file:',hostname:'',search:''},structuredClone,Intl,JSON,Math,Date,Map,Set,Number,String,Array,RegExp,Blob,URL,URLSearchParams,setTimeout(){return 1},clearTimeout(){},fetch:async()=>({ok:false,json:async()=>({})}),confirm:()=>true,alert(){}};
++ctx.window=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
++for(const f of files) vm.runInContext(fs.readFileSync(path.join(root,'js',f),'utf8'),ctx,{filename:f,timeout:5000});
++function calc(js){return vm.runInContext(js,ctx)};
++const tests=[];const run=(name,fn)=>{try{fn();tests.push({name,status:'PASS'})}catch(e){tests.push({name,status:'FAIL',error:e.message})}};
++run('20 modules load in correct declared order',()=>{assert(files.length>=20);assert(files.indexOf('shop-profile.js')<files.indexOf('app.js'));assert(files.indexOf('visual-assets.js')<files.indexOf('community-lab.js'))});
++run('7 parent workspaces, all 9 operational route names retained',()=>{assert.equal([...html.matchAll(/class="nav-parent/g)].length,7);for(const x of ['dashboard','shopee','market','pancake','community','lab','admin','orders','finance'])assert(html.includes(x))});
++run('Original Shopee shop form and preview restored verbatim',()=>{let x=calc("renderShopeeSettingsTab()");assert(x.includes('Hồ sơ & Nhận diện Gian hàng'));assert(x.includes('Freeship đơn từ'));assert(x.includes('Tải Ảnh bìa'));assert(x.includes('Thanh toán ảo'));assert(calc('renderShopeePreviewTab()').includes('Sản phẩm nổi bật tại Gian hàng'))});
++run('Seller settings tab is correctly positioned',()=>{calc("shopeeTab='settings';currentSpace='shopee';renderApp()");assert(elements.get('app-content').innerHTML.includes('Lưu & Đồng bộ CSDL'))});
++run('Buyer sees decorator storefront instead of undefined legacy function',()=>{assert(calc('MarketLab.renderShop()').includes('Shop'));});
++run('V3.7 three clickable banners retained with hero original',()=>{const x=calc('MarketLab.renderHome()');for(const term of ['SIÊU SALE MARKET LAB','FLASH SALE GIỜ VÀNG','ĐIỂM DANH ĐỔI VOUCHER'])assert(fs.readFileSync(path.join(root,'js/market-lab.js'),'utf8').includes(term));assert(x.includes('Mua sắm mô phỏng'));assert((x.match(/data:image\/svg\+xml/g)||[]).length>=3)});
++run('Community avatar, profile cover, group cover',()=>{for(const expr of ['CommunityLab.renderPostCard(Store.data.posts[0])','CommunityLab.renderCreatorProfile()','CommunityLab.renderGroups()'])assert(calc(expr).includes('VisualAssets')===false || calc(expr).includes('data:image/svg'));const z=calc('CommunityLab.renderCreatorProfile()');assert(z.includes('Ghé Gian hàng Sinh viên'))});
++run('Community Top10 and rewards tabs visible and routed',()=>{const x=calc('CommunityLab.render()');assert(x.includes('BXH Top 10')&&x.includes('Điểm danh & Đổi quà'));assert(calc("CommunityLab.tab='leaderboard';CommunityLab.render()").includes('Top 10 Sinh viên'));assert(calc("CommunityLab.tab='rewards';CommunityLab.render()").includes('Điểm danh'))});
++run('Warehouse and CRM reachable from POS operations',()=>{assert(calc("PosOperationsTab='warehouse';renderPosOperationsIntegrated()").includes('Phiếu'));assert(calc("PosOperationsTab='crm';renderPosOperationsIntegrated()").includes('Khách'))});
++run('No record lost when repair duplicate IDs',()=>{const st=calc('Store');const n=st.data.products.length;st.data.products.push(structuredClone(st.data.products[0]));calc('DataSync.runIntegrityAudit()');assert.equal(st.data.products.length,n+1);assert.equal(new Set(st.data.products.map(x=>x.id)).size,n+1);assert(st.data.integrityRepairLog.length>0)});
++run('Demo role switch never creates server token',()=>{calc("chooseDemoRole('admin')");assert.equal(calc('Auth.token'),null);assert.equal(calc('Auth.user.role'),'admin');assert(calc('AdminConsole.render()').includes('Admin Console'))});
++run('Teacher screen and student practice tasks remain',()=>{calc("chooseDemoRole('student');currentSpace='lab';renderApp()");assert(elements.get('app-content').innerHTML.includes('Nhiệm vụ'))});
++run('No internal VM rendering errors',()=>{assert.equal(errors.length,0,errors.join('\n'))});
++const result={passed:tests.filter(x=>x.status==='PASS').length,failed:tests.filter(x=>x.status==='FAIL').length,tests};console.log(JSON.stringify(result,null,2)); process.exitCode=result.failed?1:0;

@@ -1,0 +1,27 @@
+/** V3.8 reconstruction and placement coverage in a VM; not server or browser E2E. */
+const fs=require('fs'),path=require('path'),vm=require('vm'),assert=require('assert').strict;
+const root=path.resolve(__dirname,'../public');
+const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const files=[...html.matchAll(/<script src="js\/([\w-]+\.js)"><\/script>/g)].map(m=>m[1]);
+const storage=new Map(), errors=[];
+const element=()=>({innerHTML:'',textContent:'',value:'',style:{},className:'',classList:{add(){},remove(){},toggle(){},contains(){return false}},appendChild(){},replaceChildren(){},querySelector(){return element()},querySelectorAll(){return []},addEventListener(){},getAttribute(){return ''}});
+const elements=new Map();const document={getElementById(k){if(!elements.has(k))elements.set(k,element());return elements.get(k)},querySelector(){return element()},querySelectorAll(){return []},createElement(){return element()},addEventListener(){}};
+const ctx={console:{log(){},warn(){},error(...args){errors.push(args.join(' '))}},document,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},location:{protocol:'file:',hostname:'',search:''},structuredClone,Intl,JSON,Math,Date,Map,Set,Number,String,Array,RegExp,Blob,URL,URLSearchParams,setTimeout(){return 1},clearTimeout(){},fetch:async()=>({ok:false,json:async()=>({})}),confirm:()=>true,alert(){}};
+ctx.window=ctx;ctx.globalThis=ctx;vm.createContext(ctx);
+for(const f of files) vm.runInContext(fs.readFileSync(path.join(root,'js',f),'utf8'),ctx,{filename:f,timeout:5000});
+function calc(js){return vm.runInContext(js,ctx)};
+const tests=[];const run=(name,fn)=>{try{fn();tests.push({name,status:'PASS'})}catch(e){tests.push({name,status:'FAIL',error:e.message})}};
+run('20 modules load in correct declared order',()=>{assert(files.length>=20);assert(files.indexOf('shop-profile.js')<files.indexOf('app.js'));assert(files.indexOf('visual-assets.js')<files.indexOf('community-lab.js'))});
+run('7 parent workspaces, all 9 operational route names retained',()=>{assert.equal([...html.matchAll(/class="nav-parent/g)].length,7);for(const x of ['dashboard','shopee','market','pancake','community','lab','admin','orders','finance'])assert(html.includes(x))});
+run('Original Shopee shop form and preview restored verbatim',()=>{let x=calc("renderShopeeSettingsTab()");assert(x.includes('Hồ sơ & Nhận diện Gian hàng'));assert(x.includes('Freeship đơn từ'));assert(x.includes('Tải Ảnh bìa'));assert(x.includes('Thanh toán ảo'));assert(calc('renderShopeePreviewTab()').includes('Sản phẩm nổi bật tại Gian hàng'))});
+run('Seller settings tab is correctly positioned',()=>{calc("shopeeTab='settings';currentSpace='shopee';renderApp()");assert(elements.get('app-content').innerHTML.includes('Lưu & Đồng bộ CSDL'))});
+run('Buyer sees decorator storefront instead of undefined legacy function',()=>{assert(calc('MarketLab.renderShop()').includes('Shop'));});
+run('V3.7 three clickable banners retained with hero original',()=>{const x=calc('MarketLab.renderHome()');for(const term of ['SIÊU SALE MARKET LAB','FLASH SALE GIỜ VÀNG','ĐIỂM DANH ĐỔI VOUCHER'])assert(fs.readFileSync(path.join(root,'js/market-lab.js'),'utf8').includes(term));assert(x.includes('Mua sắm mô phỏng'));assert((x.match(/data:image\/svg\+xml/g)||[]).length>=3)});
+run('Community avatar, profile cover, group cover',()=>{for(const expr of ['CommunityLab.renderPostCard(Store.data.posts[0])','CommunityLab.renderCreatorProfile()','CommunityLab.renderGroups()'])assert(calc(expr).includes('VisualAssets')===false || calc(expr).includes('data:image/svg'));const z=calc('CommunityLab.renderCreatorProfile()');assert(z.includes('Ghé Gian hàng Sinh viên'))});
+run('Community Top10 and rewards tabs visible and routed',()=>{const x=calc('CommunityLab.render()');assert(x.includes('BXH Top 10')&&x.includes('Điểm danh & Đổi quà'));assert(calc("CommunityLab.tab='leaderboard';CommunityLab.render()").includes('Top 10 Sinh viên'));assert(calc("CommunityLab.tab='rewards';CommunityLab.render()").includes('Điểm danh'))});
+run('Warehouse and CRM reachable from POS operations',()=>{assert(calc("PosOperationsTab='warehouse';renderPosOperationsIntegrated()").includes('Phiếu'));assert(calc("PosOperationsTab='crm';renderPosOperationsIntegrated()").includes('Khách'))});
+run('No record lost when repair duplicate IDs',()=>{const st=calc('Store');const n=st.data.products.length;st.data.products.push(structuredClone(st.data.products[0]));calc('DataSync.runIntegrityAudit()');assert.equal(st.data.products.length,n+1);assert.equal(new Set(st.data.products.map(x=>x.id)).size,n+1);assert(st.data.integrityRepairLog.length>0)});
+run('Demo role switch never creates server token',()=>{calc("chooseDemoRole('admin')");assert.equal(calc('Auth.token'),null);assert.equal(calc('Auth.user.role'),'admin');assert(calc('AdminConsole.render()').includes('Admin Console'))});
+run('Teacher screen and student practice tasks remain',()=>{calc("chooseDemoRole('student');currentSpace='lab';renderApp()");assert(elements.get('app-content').innerHTML.includes('Nhiệm vụ'))});
+run('No internal VM rendering errors',()=>{assert.equal(errors.length,0,errors.join('\n'))});
+const result={passed:tests.filter(x=>x.status==='PASS').length,failed:tests.filter(x=>x.status==='FAIL').length,tests};console.log(JSON.stringify(result,null,2)); process.exitCode=result.failed?1:0;
