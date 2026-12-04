@@ -1,0 +1,58 @@
+{
+  "passed": 13,
+  "failed": 0,
+  "tests": [
+    {
+      "name": "20 modules load in correct declared order",
+      "status": "PASS"
+    },
+    {
+      "name": "7 parent workspaces, all 9 operational route names retained",
+      "status": "PASS"
+    },
+    {
+      "name": "Original Shopee shop form and preview restored verbatim",
+      "status": "PASS"
+    },
+    {
+      "name": "Seller settings tab is correctly positioned",
+      "status": "PASS"
+    },
+    {
+      "name": "Buyer sees decorator storefront instead of undefined legacy function",
+      "status": "PASS"
+    },
+    {
+      "name": "V3.7 three clickable banners retained with hero original",
+      "status": "PASS"
+    },
+    {
+      "name": "Community avatar, profile cover, group cover",
+      "status": "PASS"
+    },
+    {
+      "name": "Community Top10 and rewards tabs visible and routed",
+      "status": "PASS"
+    },
+    {
+      "name": "Warehouse and CRM reachable from POS operations",
+      "status": "PASS"
+    },
+    {
+      "name": "No record lost when repair duplicate IDs",
+      "status": "PASS"
+    },
+    {
+      "name": "Demo role switch never creates server token",
+      "status": "PASS"
+    },
+    {
+      "name": "Teacher screen and student practice tasks remain",
+      "status": "PASS"
+    },
+    {
+      "name": "No internal VM rendering errors",
+      "status": "PASS"
+    }
+  ]
+}

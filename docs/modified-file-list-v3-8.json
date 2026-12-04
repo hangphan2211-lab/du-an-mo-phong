@@ -1,0 +1,116 @@
+[
+  {
+    "file": "docs/changes-v3-8.json",
+    "status": "ADDED",
+    "old_bytes": 0,
+    "new_bytes": 2261
+  },
+  {
+    "file": "docs/quick-switcher-original-v3-7.html",
+    "status": "ADDED",
+    "old_bytes": 0,
+    "new_bytes": 2239
+  },
+  {
+    "file": "docs/review-v38-test-result.json",
+    "status": "ADDED",
+    "old_bytes": 0,
+    "new_bytes": 1379
+  },
+  {
+    "file": "docs/sidebar-original-v3-7.html",
+    "status": "ADDED",
+    "old_bytes": 0,
+    "new_bytes": 9219
+  },
+  {
+    "file": "docs/source-map-v3-8.csv",
+    "status": "ADDED",
+    "old_bytes": 0,
+    "new_bytes": 3925
+  },
+  {
+    "file": "docs/v3-8-smoke.json",
+    "status": "ADDED",
+    "old_bytes": 0,
+    "new_bytes": 1708
+  },
+  {
+    "file": "public/css/generated.css",
+    "status": "MODIFIED",
+    "old_bytes": 68890,
+    "new_bytes": 69306
+  },
+  {
+    "file": "public/gemini-ecommerce-lab-demo.html",
+    "status": "MODIFIED",
+    "old_bytes": 536295,
+    "new_bytes": 564955
+  },
+  {
+    "file": "public/index.html",
+    "status": "MODIFIED",
+    "old_bytes": 22569,
+    "new_bytes": 25506
+  },
+  {
+    "file": "public/js/admin-console.js",
+    "status": "MODIFIED",
+    "old_bytes": 19866,
+    "new_bytes": 20064
+  },
+  {
+    "file": "public/js/app.js",
+    "status": "MODIFIED",
+    "old_bytes": 50011,
+    "new_bytes": 53737
+  },
+  {
+    "file": "public/js/community-lab.js",
+    "status": "MODIFIED",
+    "old_bytes": 24691,
+    "new_bytes": 26431
+  },
+  {
+    "file": "public/js/data-sync.js",
+    "status": "MODIFIED",
+    "old_bytes": 7313,
+    "new_bytes": 7892
+  },
+  {
+    "file": "public/js/gamification-lab.js",
+    "status": "MODIFIED",
+    "old_bytes": 12381,
+    "new_bytes": 12707
+  },
+  {
+    "file": "public/js/market-lab.js",
+    "status": "MODIFIED",
+    "old_bytes": 30860,
+    "new_bytes": 32367
+  },
+  {
+    "file": "public/js/shop-profile.js",
+    "status": "ADDED",
+    "old_bytes": 0,
+    "new_bytes": 17076
+  },
+  {
+    "file": "public/js/teacher-studio.js",
+    "status": "MODIFIED",
+    "old_bytes": 20996,
+    "new_bytes": 21174
+  },
+  {
+    "file": "server/server.js",
+    "status": "MODIFIED",
+    "old_bytes": 20387,
+    "new_bytes": 20509
+  },
+  {
+    "file": "tests/review-v38.js",
+    "status": "ADDED",
+    "old_bytes": 0,
+    "new_bytes": 5494
+  }
+]

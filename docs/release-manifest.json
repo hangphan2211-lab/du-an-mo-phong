@@ -1,0 +1,289 @@
+{
+  "name": "GEMINI E-Commerce Practice Lab V3.8 source reconstruction and UI positioning audit",
+  "released": "2026-12-04",
+  "classification": "RECONSTRUCTED_DEMO_TESTED_NOT_FULL_STACK_PRODUCTION",
+  "source": "User provided ~11950-line Gemini conversation and older V3.7 source archive; full original conversation is NOT included in public package",
+  "tests": {
+    "existing_node_vm": "11/11 PASS",
+    "extended_route_source_audit": "13/13 PASS",
+    "browser_inline_ui_interactions": "6/6 PASS",
+    "chromium_desktop_and_mobile": "pass for tested pages with page.set_content",
+    "backend_http_and_production": "NOT VERIFIED",
+    "all_original_business_requirements": "NOT VERIFIED"
+  },
+  "deployment": {
+    "github_pushed": false,
+    "public_online_verified": false,
+    "github_pages": "static preview workflow only",
+    "backend": "not verified/production ready"
+  },
+  "file_count_excluding_manifest": 53,
+  "standalone_html_sha256": "97a5314958add8a403a60ca43c45fc4cf6168336608148b927887fea2867533e",
+  "files": [
+    {
+      "path": ".env.example",
+      "bytes": 103,
+      "sha256": "3027b3512baac35858d2dbe4400c947f9dbb0e8fc800fb4fc21d97357163375f"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 510,
+      "sha256": "c5e0577887993910ff463f0114a9a8247a01d11759ecbad5f74fd00df8b4d132"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "bytes": 434,
+      "sha256": "7b5f8e1ca6a7d94b39928e223ccb2cbd211c94f102fc8c86d55b360d2a047fcd"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 103,
+      "sha256": "bd034e03325024a91483673ab0ebc6d750ceaaf667182d4951d4f227b9580d75"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1370,
+      "sha256": "f433636cf70ab9a8b3da544ae8d262994d4cdf52534abb842f587b37042120c6"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1093,
+      "sha256": "5b447a29dadb93859be06f722d57e80d2d1bfc9c15887201cd570bc6ab7c26fd"
+    },
+    {
+      "path": "README.md",
+      "bytes": 6953,
+      "sha256": "a312d67b7af2241da13b1d2ac66c410c28eae8e486813aec7c1c6292c3e6a4e4"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1108,
+      "sha256": "307a69f9aebfe8975c98ed7c85356f560793a2d968bf5e06a6262a8210ec9ea7"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 831,
+      "sha256": "fd203ea14bae9ea8f16addc3df2d1889133aeb6bdef682246bb4398b286458c8"
+    },
+    {
+      "path": "docs/VM_TEST_RESULT.json",
+      "bytes": 4011,
+      "sha256": "478f28f08239c6e27cdb6fef321b7c4e4ff39b3b5303f2c4fa58dc4300242955"
+    },
+    {
+      "path": "docs/assembly-audit.md",
+      "bytes": 5421,
+      "sha256": "81bd761e0dd20f44bc59f8053860c841ebfc293a8438ff3976cc373128d435bc"
+    },
+    {
+      "path": "docs/audit-reorganization-v3-8.md",
+      "bytes": 5153,
+      "sha256": "1d4692de6082d2ba32152e5244e22df397a157b472ae054bb4cde86bb4ff768e"
+    },
+    {
+      "path": "docs/changes-v3-8.json",
+      "bytes": 2261,
+      "sha256": "a19caa327998f8354a66ebc2499eba8af967b30b0301ebb04e990ff281245831"
+    },
+    {
+      "path": "docs/full-diff-v3-7-to-v3-8.patch",
+      "bytes": 162852,
+      "sha256": "282995baa569e11e3704c0370d70de7185f0b8935eda2f78856c4a12c0449f2c"
+    },
+    {
+      "path": "docs/limitations.md",
+      "bytes": 2999,
+      "sha256": "d601bf90205ee8c1fb613dffb94cf49f76dfab1aa3153502ab1223ecd74ffce5"
+    },
+    {
+      "path": "docs/master-prompt-v3-3.md",
+      "bytes": 32862,
+      "sha256": "7714b02cd59261c75f93a1cfc1e62d8f14c32b3e73dedabc0b8cd79b93cba13a"
+    },
+    {
+      "path": "docs/modified-file-list-v3-8.json",
+      "bytes": 2276,
+      "sha256": "ad9c3a3accb24e6083738f396b42078729e21ca57a779025e013883ad10baef1"
+    },
+    {
+      "path": "docs/quick-switcher-original-v3-7.html",
+      "bytes": 2239,
+      "sha256": "af0c256636c871a1ee211842b6263fae5442a4e8f08231a2e20cdb1ebffd0dc0"
+    },
+    {
+      "path": "docs/review-v38-test-result.json",
+      "bytes": 1379,
+      "sha256": "5be2b3098278e270defeab5f7c84f7c255baa03b43348937e39826cbb45a3289"
+    },
+    {
+      "path": "docs/sidebar-original-v3-7.html",
+      "bytes": 9219,
+      "sha256": "80772055e4940e07193e45af5e46c37b5a7fcaab9bb3247456844b7eef1ea1c8"
+    },
+    {
+      "path": "docs/smoke-results.json",
+      "bytes": 1195,
+      "sha256": "6763bbb3fd489dd7253f76277a54370d78d7d3b64b324ada95ad75336f194c30"
+    },
+    {
+      "path": "docs/source-map-v3-8.csv",
+      "bytes": 3925,
+      "sha256": "c69e3566bee7fc1940ef4e03e655a7deb014af04f06855d46455c5a3ef129531"
+    },
+    {
+      "path": "docs/v3-8-smoke.json",
+      "bytes": 1708,
+      "sha256": "3d35db1af3b0a28c58bc43485180419db0891277e24cc338f16830f5eaf928bf"
+    },
+    {
+      "path": "index.html",
+      "bytes": 340,
+      "sha256": "cc78cd87900e2f168f98a61d889415e53876da6be7066db730ee27b2e4ecb35c"
+    },
+    {
+      "path": "public/css/generated.css",
+      "bytes": 69306,
+      "sha256": "e72cb69c8b47f35e0d1447d5156df32b6d5e733e408b2ddbff7adf66526c0c79"
+    },
+    {
+      "path": "public/gemini-ecommerce-lab-demo.html",
+      "bytes": 564955,
+      "sha256": "97a5314958add8a403a60ca43c45fc4cf6168336608148b927887fea2867533e"
+    },
+    {
+      "path": "public/index.html",
+      "bytes": 25506,
+      "sha256": "30d6052ff51e6a5324f5abe244a1efa3c933fc1cbd9a072f4669bdcf0929a904"
+    },
+    {
+      "path": "public/js/admin-console.js",
+      "bytes": 20064,
+      "sha256": "2e3a4749b74b84f1a93c4708fdca8e2ccec1aef47ff1c09ddd398f312802958a"
+    },
+    {
+      "path": "public/js/app.js",
+      "bytes": 53737,
+      "sha256": "12fcd6c5f9313d7830a45f190c8355d708373c935c038484ae6e02e381447c0e"
+    },
+    {
+      "path": "public/js/auth.js",
+      "bytes": 9574,
+      "sha256": "b2b4043a4c3a012c75792dc99cd513226f349b0643bdee11cfca1d2cb98fc556"
+    },
+    {
+      "path": "public/js/community-lab.js",
+      "bytes": 26431,
+      "sha256": "bb08fa602d8173ab566500dfb1c9b6615754a6abdaa2f182af550cf0bb483ccc"
+    },
+    {
+      "path": "public/js/data-sync.js",
+      "bytes": 7892,
+      "sha256": "57844664f5199a2bdc12d74b4e21d49a4095413f6d80077dd67d41ea86dfe23c"
+    },
+    {
+      "path": "public/js/finance-crm.js",
+      "bytes": 23622,
+      "sha256": "1f54f992774fb6cef028adc2bf99b0b8e2d425f6856ff8c6821b0b26288d8eb2"
+    },
+    {
+      "path": "public/js/gamification-lab.js",
+      "bytes": 12707,
+      "sha256": "92bc89fbacffdeaaaf55635ac5ed574d2e47d60cfe980be0f0fcfa30651d4359"
+    },
+    {
+      "path": "public/js/icon-fallback.js",
+      "bytes": 2379,
+      "sha256": "e228cb43435f20b38c2f2533e573878b0a17b066b34b687a9f5fe9e4216e5f62"
+    },
+    {
+      "path": "public/js/market-lab.js",
+      "bytes": 32367,
+      "sha256": "ec311494bc0b795da235e6b5bf4af89918e5e393428e233e933de49585e628e6"
+    },
+    {
+      "path": "public/js/marketing-advanced.js",
+      "bytes": 19784,
+      "sha256": "b52b481a5838fc2c0ec37d9ed36422f38e665f6a32b0ba45c603cbeac91d769a"
+    },
+    {
+      "path": "public/js/marketing-center.js",
+      "bytes": 17046,
+      "sha256": "98d0ba8c78fadd868167e61a3389ac9bbfe58587b9cb338f08cfcf8a279d19ea"
+    },
+    {
+      "path": "public/js/order-manager.js",
+      "bytes": 19290,
+      "sha256": "68a85835d4dad698d115d9cd3099145eb052f13779f073d35c2373eb1f226826"
+    },
+    {
+      "path": "public/js/pancake-pos.js",
+      "bytes": 28972,
+      "sha256": "7772e08cb8bbe6adfa8af1ddc244531245179f154c8a51ce1c11d6a84b65f05f"
+    },
+    {
+      "path": "public/js/product-manager.js",
+      "bytes": 18015,
+      "sha256": "b16af4f14e86d4eb09b7d32ff5e69b6234d741a9d42b30d25f6c91e3e4e05ccd"
+    },
+    {
+      "path": "public/js/shop-decorator.js",
+      "bytes": 23959,
+      "sha256": "df4fe94a18b1ed6e99824697ef5281b7f00650b3f31736bf1009b76a65cec289"
+    },
+    {
+      "path": "public/js/shop-profile.js",
+      "bytes": 17076,
+      "sha256": "d57e88236a5275644d8f4d73f31d9a4dfad774a22e8efc886e3719ef7414ddfa"
+    },
+    {
+      "path": "public/js/shopee-product.js",
+      "bytes": 23319,
+      "sha256": "dcbc630b97d20c4fc517904433d9df53877586e69c6faf464b31da6e92588c73"
+    },
+    {
+      "path": "public/js/store.js",
+      "bytes": 65089,
+      "sha256": "d0a0e95ffa9595849464623ee4179d601ef179422138f16fd3407677c767fb39"
+    },
+    {
+      "path": "public/js/teacher-studio.js",
+      "bytes": 21174,
+      "sha256": "3cf448ec88b8f1bdfd2201fc451a21296321e98e3751808290d891989582341e"
+    },
+    {
+      "path": "public/js/visual-assets.js",
+      "bytes": 6990,
+      "sha256": "899b7e9438a77cfc2d566fc7c23d0aceb353f04879cdac6bce4cd27521229a50"
+    },
+    {
+      "path": "public/js/warehouse-pos.js",
+      "bytes": 21166,
+      "sha256": "ff28f0cad700c9b4f707f28398d907bbabc8678d937dec60f34db3752118b578"
+    },
+    {
+      "path": "server/db.js",
+      "bytes": 7511,
+      "sha256": "f17c35d446e14c0f0de0c14720fd2e501b43c9256c56928e2fa14ebd4f8d68d4"
+    },
+    {
+      "path": "server/package.json",
+      "bytes": 378,
+      "sha256": "ff5bbd7d098f15d1d6d82586e4dd252ed8e4b7abdf966356c24825149796129e"
+    },
+    {
+      "path": "server/server.js",
+      "bytes": 20509,
+      "sha256": "d0361fd4f8b7873405c1eb268f3b95072dc86933134cd637502fb2a8773cdee1"
+    },
+    {
+      "path": "tests/review-v38.js",
+      "bytes": 5494,
+      "sha256": "e78b56a713e5056244b48dc9dcd552251150883dd6557be714bb62f3bd46bda3"
+    },
+    {
+      "path": "tests/smoke.js",
+      "bytes": 5255,
+      "sha256": "ef10110656b49b1805269055f48da76051c0f6f953f86a9e86e193320516ab94"
+    }
+  ]
+}
