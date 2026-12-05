@@ -1,8 +1,0 @@
-node_modules/
-*.sqlite
-*.sqlite-journal
-.env
-.DS_Store
-docs/private/
-*TRANSCRIPT_ORIGINAL*
-server/.env
