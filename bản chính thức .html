@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VHU Connect (UniConnect) — Cộng đồng, TMĐT Lab & UniClass LMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0052a5;
+      --primary-hover: #003e7e;
+      --primary-soft: rgba(0, 82, 165, 0.1);
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --success: #10b981;
+      --success-soft: rgba(16, 185, 129, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --teacher: #7c3aed;
+      --teacher-soft: rgba(124, 58, 237, 0.12);
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+      --nav-height: 64px;
+    }
+
+    [data-theme="dark"] {
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --teacher: #a78bfa;
+      --teacher-soft: rgba(167, 139, 250, 0.16);
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2640;
+      --border: #253352;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.55;
+      -webkit-font-smoothing: antialiased; padding-bottom: 72px;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    button, input, textarea, select { font-family: inherit; color: inherit; }
+    img { max-width: 100%; display: block; }
+
+    /* Header */
+    .topbar {
+      position: sticky; top: 0; z-index: 50; height: var(--nav-height);
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm); display: flex; align-items: center;
+      justify-content: space-between; padding: 0 20px; gap: 14px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; flex-shrink: 0; }
+    .brand-logo {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: linear-gradient(135deg, #0052a5, #0284c7); color: #fff;
+      font-weight: 800; font-size: 15px; display: grid; place-items: center;
+      box-shadow: 0 4px 12px rgba(0, 82, 165, 0.3);
+    }
+    .brand-text h1 { font-size: 17px; font-weight: 800; line-height: 1.1; }
+    .brand-text span { font-size: 11px; color: var(--text-muted); font-weight: 600; }
+    .search-box { flex: 1; max-width: 400px; position: relative; }
+    .search-box input {
+      width: 100%; padding: 9px 14px 9px 38px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-2); font-size: 13.5px; outline: none;
+    }
+    .search-box input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .search-box svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 16px; height: 16px; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .role-pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; cursor: pointer; border: 1px solid var(--border);
+      background: var(--primary-soft); color: var(--primary);
+    }
+    .role-pill.lecturer { background: var(--teacher-soft); color: var(--teacher); border-color: rgba(124, 58, 237, 0.35); }
+    .coin-pill {
+      display: flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px;
+      background: var(--accent-soft); color: #b45309; font-weight: 700; font-size: 12.5px;
+      cursor: pointer; border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    [data-theme="dark"] .coin-pill { color: #fbbf24; }
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-2); display: grid; place-items: center; cursor: pointer; position: relative;
+    }
+    .icon-btn:hover { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+    .notif-dot { position: absolute; top: 5px; right: 6px; width: 8px; height: 8px; background: var(--danger); border-radius: 50%; border: 2px solid var(--surface); }
+    .avatar-sm { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; cursor: pointer; border: 2px solid var(--primary); }
+
+    /* Layout */
+    .app-shell {
+      max-width: 1420px; margin: 20px auto; padding: 0 16px;
+      display: grid; grid-template-columns: 256px minmax(0, 1fr) 305px; gap: 20px; align-items: start;
+    }
+    .sidebar-left, .sidebar-right { position: sticky; top: calc(var(--nav-height) + 20px); display: flex; flex-direction: column; gap: 16px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+
+    /* Sidebar Nav */
+    .nav-menu { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-label { font-size: 11px; font-weight: 800; text-transform: uppercase; color: var(--text-muted); padding: 6px 12px 2px; letter-spacing: 0.4px; }
+    .nav-divider { height: 1px; background: var(--border); margin: 6px 8px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px;
+      border: none; background: transparent; font-size: 13.5px; font-weight: 600;
+      color: var(--text-muted); cursor: pointer; text-align: left; width: 100%; transition: 0.16s;
+    }
+    .nav-item:hover { background: var(--surface-2); color: var(--text); }
+    .nav-item.active { background: var(--primary-soft); color: var(--primary); font-weight: 700; }
+    .nav-item.teacher-active.active { background: var(--teacher-soft); color: var(--teacher); }
+    .badge-mini { margin-left: auto; font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: var(--accent-soft); color: #b45309; font-weight: 700; }
+    .badge-new { margin-left: auto; font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: var(--success-soft); color: var(--success); font-weight: 700; }
+    .badge-teacher { margin-left: auto; font-size: 10.5px; padding: 2px 7px; border-radius: 999px; background: var(--teacher-soft); color: var(--teacher); font-weight: 700; }
+    [data-theme="dark"] .badge-mini { color: #fbbf24; }
+
+    /* Buttons */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 16px; border-radius: 10px; border: none; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: 0.18s; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-teacher { background: var(--teacher); color: #fff; }
+    .btn-teacher:hover:not(:disabled) { filter: brightness(0.92); }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--surface-2); border-color: var(--primary); color: var(--primary); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-soft:hover { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 8px; }
+    .btn-xs { padding: 4px 9px; font-size: 11.5px; border-radius: 7px; }
+    .btn-full { width: 100%; }
+
+    /* Badges & Pills */
+    .verified-badge { display: inline-flex; align-items: center; gap: 4px; background: var(--primary-soft); color: var(--primary); padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .demo-tag { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 6px; font-size: 10.5px; font-weight: 700; background: rgba(100, 116, 139, 0.16); color: var(--text-muted); }
+    .status-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .status-ok { background: var(--success-soft); color: var(--success); }
+    .status-warn { background: var(--accent-soft); color: #b45309; }
+    .status-err { background: var(--danger-soft); color: var(--danger); }
+    .status-info { background: var(--primary-soft); color: var(--primary); }
+    .status-teacher { background: var(--teacher-soft); color: var(--teacher); }
+    .pill-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .pill-row::-webkit-scrollbar { display: none; }
+    .filter-pill { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); font-size: 12.5px; font-weight: 600; color: var(--text-muted); cursor: pointer; white-space: nowrap; }
+    .filter-pill.active, .filter-pill:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .filter-pill.teacher-pill.active, .filter-pill.teacher-pill:hover { background: var(--teacher); border-color: var(--teacher); color: #fff; }
+
+    /* Hero & Banners */
+    .hero-banner {
+      position: relative; border-radius: var(--radius); overflow: hidden; min-height: 165px; color: #fff;
+      padding: 22px; display: flex; flex-direction: column; justify-content: flex-end; margin-bottom: 16px;
+      background: linear-gradient(120deg, rgba(0, 56, 122, 0.92), rgba(2, 132, 199, 0.78)),
+                  url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1200&q=80') center/cover;
+      box-shadow: var(--shadow-md);
+    }
+    .teacher-hero {
+      background: linear-gradient(125deg, #312e81 0%, #6d28d9 60%, #0284c7 100%);
+      color: #fff; border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px; box-shadow: var(--shadow-md);
+    }
+    .hero-banner h2 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+    .hero-banner p { font-size: 13.5px; opacity: 0.92; max-width: 580px; }
+    .hero-stats { display: flex; gap: 18px; margin-top: 12px; flex-wrap: wrap; font-size: 12.5px; font-weight: 600; }
+
+    /* Stories */
+    .stories-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
+    .stories-row::-webkit-scrollbar { display: none; }
+    .story-card { flex: 0 0 112px; height: 164px; border-radius: 14px; position: relative; overflow: hidden; cursor: pointer; border: 2px solid var(--border); }
+    .story-card img.story-bg { width: 100%; height: 100%; object-fit: cover; }
+    .story-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.78) 0%, transparent 55%); }
+    .story-avatar { position: absolute; top: 8px; left: 8px; width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; z-index: 2; }
+    .story-name { position: absolute; bottom: 8px; left: 8px; right: 8px; color: #fff; font-size: 11.5px; font-weight: 700; z-index: 2; line-height: 1.25; }
+
+    /* Composer & Posts */
+    .composer { padding: 16px; margin-bottom: 16px; }
+    .composer-top { display: flex; gap: 12px; align-items: center; }
+    .composer-trigger { flex: 1; text-align: left; padding: 11px 16px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted); font-size: 14px; cursor: pointer; }
+    .composer-actions { display: flex; justify-content: space-between; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); gap: 8px; flex-wrap: wrap; }
+    .post-card { padding: 18px; margin-bottom: 16px; }
+    .post-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .post-author { display: flex; gap: 12px; align-items: center; }
+    .post-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--border); }
+    .post-author-name { font-weight: 700; font-size: 14.5px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .post-meta { font-size: 12px; color: var(--text-muted); }
+    .post-category-tag { font-size: 11.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--surface-2); color: var(--primary); border: 1px solid var(--border); white-space: nowrap; }
+    .verified-source-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--primary-soft); border-left: 3px solid var(--primary); padding: 8px 12px; border-radius: 8px; margin-bottom: 12px; font-size: 12.5px; flex-wrap: wrap; }
+    .post-content { font-size: 14.5px; white-space: pre-line; margin-bottom: 12px; }
+    .hashtag { color: var(--primary); font-weight: 600; }
+    .post-image-wrap { border-radius: 12px; overflow: hidden; margin-bottom: 12px; border: 1px solid var(--border); max-height: 440px; }
+    .post-image-wrap img { width: 100%; height: 100%; max-height: 440px; object-fit: cover; }
+    .post-stats { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-muted); padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 8px; }
+    .post-actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .action-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px; border-radius: 8px; border: none; background: transparent; color: var(--text-muted); font-weight: 600; font-size: 13px; cursor: pointer; }
+    .action-btn:hover { background: var(--surface-2); color: var(--text); }
+    .action-btn.liked { color: var(--danger); }
+    .action-btn.saved { color: var(--accent); }
+    .comments-box { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+    .comment-item { display: flex; gap: 10px; margin-bottom: 10px; }
+    .comment-avatar { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .comment-bubble { background: var(--surface-2); padding: 8px 12px; border-radius: 12px; font-size: 13px; flex: 1; }
+    .comment-bubble strong { font-size: 13px; display: block; margin-bottom: 2px; }
+    .comment-form { display: flex; gap: 8px; margin-top: 8px; }
+    .comment-form input { flex: 1; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13px; outline: none; }
+
+    /* Grids & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .media-card { overflow: hidden; display: flex; flex-direction: column; }
+    .media-card .cover { height: 150px; width: 100%; object-fit: cover; background: var(--surface-2); }
+    .media-card .body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .media-card h3 { font-size: 15px; font-weight: 700; line-height: 1.3; }
+    .media-card p { font-size: 13px; color: var(--text-muted); }
+    .media-card .footer { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+
+    /* E-Com & UniClass */
+    .kpi-card { padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+    .kpi-label { font-size: 11.5px; color: var(--text-muted); font-weight: 600; }
+    .kpi-value { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    .kpi-sub { font-size: 11px; color: var(--success); font-weight: 700; margin-top: 2px; }
+    .step-track { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 14px; }
+    .step-node { padding: 10px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); text-align: center; cursor: pointer; }
+    .step-node.done { background: var(--success-soft); border-color: var(--success); }
+    .step-num { font-size: 11px; font-weight: 800; color: var(--primary); }
+    .step-node.done .step-num { color: var(--success); }
+    .step-title { font-size: 11.5px; font-weight: 700; margin-top: 2px; line-height: 1.25; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; }
+    table.data-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.data-table th, table.data-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    table.data-table th { background: var(--surface-2); font-size: 11.5px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; }
+    table.data-table tr:last-child td { border-bottom: none; }
+    .progress-bar { height: 8px; border-radius: 999px; background: var(--border); overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); transition: width 0.3s; }
+
+    /* Top 10, Checkin, Profile, Widgets */
+    .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; align-items: end; }
+    .podium-card { text-align: center; padding: 18px 12px; }
+    .podium-card.rank-1 { border: 2px solid var(--accent); background: linear-gradient(180deg, var(--accent-soft), var(--surface)); transform: translateY(-6px); }
+    .rank-badge { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; margin: 0 auto 8px; color: #fff; }
+    .rank-1 .rank-badge { background: #f59e0b; } .rank-2 .rank-badge { background: #64748b; } .rank-3 .rank-badge { background: #b45309; }
+    .podium-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin: 0 auto 8px; border: 3px solid var(--surface); }
+    .rank-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .rank-row:last-child { border-bottom: none; }
+    .rank-num { width: 26px; font-weight: 800; color: var(--text-muted); text-align: center; }
+    .checkin-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 16px 0; }
+    .day-box { border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; background: var(--surface-2); font-size: 12px; }
+    .day-box.done { background: var(--success-soft); border-color: var(--success); color: var(--success); font-weight: 700; }
+    .day-box.today { border: 2px solid var(--accent); background: var(--accent-soft); }
+    .day-coin { font-weight: 800; font-size: 13px; margin-top: 4px; color: #d97706; }
+    .profile-cover { height: 200px; width: 100%; object-fit: cover; border-radius: var(--radius) var(--radius) 0 0; }
+    .profile-head { padding: 0 22px 20px; }
+    .profile-avatar-lg { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 4px solid var(--surface); margin-top: -52px; background: var(--surface); }
+    .widget { padding: 16px; }
+    .widget-title { font-size: 14px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .mini-list-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .mini-list-item:last-child { border-bottom: none; }
+
+    /* Modal & Toast */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); z-index: 100; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog { background: var(--surface); border-radius: var(--radius); border: 1px solid var(--border); width: 100%; max-width: 620px; max-height: 90vh; overflow-y: auto; padding: 20px; box-shadow: var(--shadow-md); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+    .form-control { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); font-size: 13.5px; outline: none; }
+    .form-control:focus { border-color: var(--primary); }
+    .toast-wrap { position: fixed; bottom: 84px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+    .toast { background: #0f172a; color: #fff; padding: 12px 16px; border-radius: 12px; font-size: 13.5px; font-weight: 600; box-shadow: var(--shadow-md); max-width: 380px; }
+
+    /* Mobile */
+    .mobile-subnav { display: none; margin-bottom: 12px; }
+    .mobile-bottom-nav { display: none; position: fixed; bottom: 0; left: 0; right: 0; height: 62px; background: var(--surface); border-top: 1px solid var(--border); z-index: 60; grid-template-columns: repeat(5, 1fr); align-items: center; }
+    .mobile-nav-btn { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: 10.5px; font-weight: 700; color: var(--text-muted); cursor: pointer; }
+    .mobile-nav-btn.active { color: var(--primary); }
+
+    @media (max-width: 1180px) { .app-shell { grid-template-columns: 230px minmax(0, 1fr); } .sidebar-right { display: none; } }
+    @media (max-width: 820px) {
+      .topbar { padding: 0 12px; gap: 8px; } .brand-text span, .coin-pill { display: none; } .search-box { max-width: none; }
+      .app-shell { grid-template-columns: 1fr; margin-top: 12px; padding: 0 12px; } .sidebar-left { display: none; }
+      .mobile-subnav { display: flex; } .mobile-bottom-nav { display: grid; }
+      .grid-2, .grid-3, .grid-4, .podium { grid-template-columns: 1fr; } .podium-card.rank-1 { transform: none; }
+      .step-track { grid-template-columns: repeat(2, 1fr); } .checkin-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" onclick="switchTab('feed')">
+      <div class="brand-logo">VHU</div>
+      <div class="brand-text"><h1>VHU Connect</h1><span>UniConnect • Cộng đồng, TMĐT & LMS</span></div>
+    </div>
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="globalSearch" placeholder="Tìm bài viết, sản phẩm, lớp UniClass, sự kiện..." oninput="handleSearch(this.value)" />
+    </div>
+    <div class="top-actions">
+      <button class="role-pill" id="roleSwitchBtn" onclick="openAuthModal()" title="Chuyển vai trò / Đăng nhập Sinh viên hoặc Giảng viên">🎓 Sinh viên</button>
+      <div class="coin-pill" onclick="switchTab('checkin')"><span>🪙</span><span id="headerCoins">320</span></div>
+      <button class="icon-btn" onclick="openNotifications()" title="Thông báo">🔔<span class="notif-dot"></span></button>
+      <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Sáng / Tối">🌙</button>
+      <img id="headerAvatar" class="avatar-sm" src="" alt="Avatar" onclick="switchTab('profile')" />
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar-left">
+      <div class="card nav-menu">
+        <div class="nav-label">Community Lab</div>
+        <button class="nav-item active" data-tab="feed" onclick="switchTab('feed')">🏠 Bảng tin VHU</button>
+        <button class="nav-item" data-tab="creators" onclick="switchTab('creators')">🎬 Kênh sáng tạo <span class="badge-mini">Hot</span></button>
+        <button class="nav-item" data-tab="groups" onclick="switchTab('groups')">👥 Nhóm & CLB</button>
+        <button class="nav-item" data-tab="events" onclick="switchTab('events')">📅 Sự kiện VHU</button>
+        <button class="nav-item" data-tab="top10" onclick="switchTab('top10')">🏆 Top 10 nổi tiếng</button>
+        <button class="nav-item" data-tab="checkin" onclick="switchTab('checkin')">🎁 Điểm danh thưởng</button>
+        <button class="nav-item" data-tab="market" onclick="switchTab('market')">🛍️ Gian hàng SV</button>
+        <button class="nav-item" data-tab="profile" onclick="switchTab('profile')">👤 Trang cá nhân</button>
+        <div class="nav-divider"></div>
+        <div class="nav-label">Thực hành TMĐT & LMS</div>
+        <button class="nav-item" data-tab="ecom" onclick="switchTab('ecom')">🛒 Kênh TMĐT Lab <span class="badge-new">Sync</span></button>
+        <button class="nav-item teacher-active" data-tab="uniclass" id="navUniClassBtn" onclick="switchTab('uniclass')">🎓 UniClass LMS <span class="badge-teacher" id="navRoleTag">SV</span></button>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="openPostModal()">✏️ Đăng bài viết mới</button>
+      <div class="card widget">
+        <div class="widget-title">🔐 Phân quyền hệ thống</div>
+        <p style="font-size:12px;color:var(--text-muted);margin-bottom:10px;" id="sidebarRoleDesc"></p>
+        <button class="btn btn-outline btn-sm btn-full" onclick="openAuthModal()" style="margin-bottom:8px;">🔄 Đổi tài khoản SV / GV</button>
+        <button class="btn btn-outline btn-sm btn-full" onclick="resetDemoData()">♻️ Khôi phục dữ liệu mẫu</button>
+      </div>
+    </aside>
+
+    <main>
+      <div class="pill-row mobile-subnav">
+        <button class="filter-pill active" data-tab="feed" onclick="switchTab('feed')">🏠 Bảng tin</button>
+        <button class="filter-pill" data-tab="ecom" onclick="switchTab('ecom')">🛒 TMĐT Lab</button>
+        <button class="filter-pill" data-tab="uniclass" onclick="switchTab('uniclass')">🎓 UniClass</button>
+        <button class="filter-pill" data-tab="creators" onclick="switchTab('creators')">🎬 Sáng tạo</button>
+        <button class="filter-pill" data-tab="groups" onclick="switchTab('groups')">👥 CLB</button>
+        <button class="filter-pill" data-tab="events" onclick="switchTab('events')">📅 Sự kiện</button>
+        <button class="filter-pill" data-tab="top10" onclick="switchTab('top10')">🏆 Top 10</button>
+        <button class="filter-pill" data-tab="checkin" onclick="switchTab('checkin')">🎁 Điểm danh</button>
+        <button class="filter-pill" data-tab="market" onclick="switchTab('market')">🛍️ Gian hàng</button>
+      </div>
+      <div id="viewContainer"></div>
+    </main>
+
+    <aside class="sidebar-right">
+      <div class="card widget">
+        <div class="widget-title"><span>⚡ Tổng quan TMĐT Lab</span><a href="javascript:void(0)" onclick="switchTab('ecom')" style="font-size:12px;">Mở Lab</a></div>
+        <div id="ecomMiniWidget"></div>
+      </div>
+      <div class="card widget">
+        <div class="widget-title"><span>🔥 Điểm danh mỗi ngày</span><span class="demo-tag">Chuỗi <span id="miniStreak">3</span> ngày</span></div>
+        <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">Tích <strong>VHU Coins</strong> đổi voucher căn tin & quà CLB.</p>
+        <button class="btn btn-accent btn-sm btn-full" id="miniCheckinBtn" onclick="doDailyCheckin()">🎁 Điểm danh ngay (+50 Coins)</button>
+      </div>
+      <div class="card widget">
+        <div class="widget-title"><span>📢 Tin chính thức VHU</span><span class="verified-badge">✓ Xác minh</span></div>
+        <div id="officialNewsWidget"></div>
+      </div>
+      <div class="card widget">
+        <div class="widget-title"><span>🏆 Nổi bật tuần này</span><a href="javascript:void(0)" onclick="switchTab('top10')" style="font-size:12px;">Top 10</a></div>
+        <div id="top3Widget"></div>
+      </div>
+      <div class="card widget">
+        <div class="widget-title"><span>📅 Sự kiện sắp diễn ra</span><a href="javascript:void(0)" onclick="switchTab('events')" style="font-size:12px;">Tất cả</a></div>
+        <div id="upcomingEventsWidget"></div>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="mobile-bottom-nav">
+    <button class="mobile-nav-btn active" data-tab="feed" onclick="switchTab('feed')"><span>🏠</span><span>Bảng tin</span></button>
+    <button class="mobile-nav-btn" data-tab="ecom" onclick="switchTab('ecom')"><span>🛒</span><span>TMĐT Lab</span></button>
+    <button class="mobile-nav-btn" data-tab="uniclass" onclick="switchTab('uniclass')"><span>🎓</span><span>UniClass</span></button>
+    <button class="mobile-nav-btn" data-tab="market" onclick="switchTab('market')"><span>🛍️</span><span>Gian hàng</span></button>
+    <button class="mobile-nav-btn" data-tab="profile" onclick="switchTab('profile')"><span>👤</span><span>Cá nhân</span></button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="modal-dialog" id="modalContent"></div>
+  </div>
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    function fallbackImg(el, label = 'VHU') {
+      el.onerror = null;
+      const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='480' height='300'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%230052a5'/><stop offset='100%' stop-color='%230284c7'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold' font-size='26'>${encodeURIComponent(label)}</text></svg>`;
+      el.src = 'data:image/svg+xml;charset=utf-8,' + svg;
+    }
+    const fmtVND = n => Number(n || 0).toLocaleString('vi-VN') + 'đ';
+
+    function calcProductSEO(prod) {
+      let score = 0; const checks = [];
+      const tLen = (prod.name || '').trim().length;
+      if (tLen >= 20 && tLen <= 85) { score += 25; checks.push('✓ Tiêu đề chuẩn SEO'); } else checks.push('✗ Tiêu đề nên 20–85 ký tự');
+      const kw = (prod.seoKeyword || '').trim().toLowerCase();
+      if (kw && (prod.name || '').toLowerCase().includes(kw)) { score += 25; checks.push('✓ Có từ khóa chính'); } else checks.push('✗ Thiếu từ khóa chính');
+      if ((prod.desc || '').trim().length >= 50) { score += 25; checks.push('✓ Mô tả >= 50 ký tự'); } else checks.push('✗ Mô tả còn ngắn');
+      if (prod.img && prod.price > 0 && prod.cost > 0) { score += 25; checks.push('✓ Đủ ảnh & giá vốn'); } else checks.push('✗ Thiếu ảnh/giá vốn');
+      return { score, checks };
+    }
+
+    const STORAGE_KEY = 'vhu_uniconnect_rbac_v3';
+    const DEFAULT_STATE = {
+      theme: 'light',
+      auth: {
+        role: 'student', // 'student' | 'lecturer'
+        lecturerProfile: {
+          name: 'ThS. Nguyễn Thiên Trang',
+          code: 'GV-VHU-089',
+          dept: 'Giảng viên Khoa Kinh tế — Quản trị',
+          avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=240&q=80'
+        }
+      },
+      currentUser: {
+        name: 'Nguyễn Minh Khôi', mssv: '231A010842', faculty: 'Khoa Công nghệ Thông tin — K23',
+        bio: 'Sinh viên năm 3 yêu thích UI/UX, cà phê sáng khu vực Âu Cơ và hoạt động CLB Truyền thông VHU.',
+        avatar: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=240&q=80',
+        cover: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1200&q=80',
+        coins: 320, streak: 3, lastCheckinDate: null, following: ['u1', 'u3'], redeemedRewards: []
+      },
+      stories: [
+        { id: 's1', name: 'HungHau Campus', avatar: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=120&q=80', img: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=600&q=80', caption: 'Buổi sáng nắng đẹp tại HungHau Campus — Đại lộ Nguyễn Văn Linh!' },
+        { id: 's2', name: 'CLB Guitar VHU', avatar: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=120&q=80', img: 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80', caption: 'Đêm nhạc Acoustic cuối tuần tại sân trường 613 Âu Cơ 🎸' },
+        { id: 's3', name: 'Thư viện 613', avatar: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=120&q=80', img: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=600&q=80', caption: 'Góc tự học siêu yên tĩnh mùa ôn thi cuối kỳ 📚' },
+        { id: 's4', name: 'Mùa Hè Xanh', avatar: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=120&q=80', img: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=600&q=80', caption: 'Chiến dịch tình nguyện sinh viên Văn Hiến lan tỏa yêu thương 💚' },
+        { id: 's5', name: 'VHU Esports', avatar: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=120&q=80', img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80', caption: 'Chung kết giải Liên Quân sinh viên VHU Cup 2026 🏆' }
+      ],
+      posts: [
+        {
+          id: 'p1', author: 'Phòng Công tác Sinh viên VHU', faculty: 'Cổng thông tin chính thức Trường ĐH Văn Hiến',
+          avatar: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=200&q=80',
+          time: '1 giờ trước', category: 'Tin chính thức', verified: true, sourceName: 'Trường Đại học Văn Hiến (vhu.edu.vn)', sourceUrl: 'https://vhu.edu.vn',
+          content: '📢 THÔNG BÁO: Mở cổng đăng ký xét Học bổng Khuyến khích học tập và Học bổng Hoàng Như Mai Học kỳ 1 năm học 2026–2027.\n\nSinh viên có ĐTB từ 3.2/4.0 và ĐRL từ 80 điểm nộp hồ sơ trực tuyến trên Portal trước 20/12/2026.\n\n#VHU #HocBongVHU #TinChinhThuc',
+          image: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=1000&q=80',
+          likes: 248, liked: false, saved: false,
+          comments: [{ author: 'Trần Thảo Vy', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&q=80', text: 'Cảm ơn quý thầy cô! Em vừa nộp hồ sơ xong trên portal rồi ạ ❤️' }]
+        },
+        {
+          id: 'p2', author: 'Trần Thảo Vy', faculty: 'Khoa Kinh tế — Quản trị • K22',
+          avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80',
+          time: '3 giờ trước', category: 'Học tập', verified: false,
+          content: 'Mình vừa tổng hợp xong bộ slide + đề cương ôn thi môn Marketing Căn bản và Nguyên lý Kế toán (có lời giải chi tiết). Bạn nào K24, K25 cần ôn cuối kỳ thì bình luận bên dưới mình gửi link nhé! 🚀\n\n#HocTapVHU #TaiLieuOnThi',
+          image: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1000&q=80',
+          likes: 164, liked: true, saved: true, comments: []
+        },
+        {
+          id: 'p3', author: 'CLB Truyền thông & Sự kiện VHU', faculty: 'Câu lạc bộ trực thuộc Hội Sinh viên VHU',
+          avatar: 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=200&q=80',
+          time: '5 giờ trước', category: 'Câu lạc bộ', verified: true, sourceName: 'Đoàn Thanh niên - Hội Sinh viên VHU', sourceUrl: 'https://vhu.edu.vn/vi/sinh-vien',
+          content: '🎬 TUYỂN THÀNH VIÊN GEN 12 — BẠN ĐÃ SẴN SÀNG TỎA SÁNG?\nĐam mê chụp ảnh, quay dựng Reels/TikTok, viết content sáng tạo tại HungHau Campus? Gia nhập đại gia đình Truyền thông VHU ngay!\n\n#CLBVHU #TruyenThongVHU',
+          image: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1000&q=80',
+          likes: 192, liked: false, saved: false, comments: []
+        },
+        {
+          id: 'p4', author: 'Lê Hoàng Nam', faculty: 'Khoa Du lịch • K23',
+          avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80',
+          time: '8 giờ trước', category: 'Đời sống', verified: false,
+          content: 'Review nhanh góc tự học tầng 3 thư viện cơ sở 613 Âu Cơ: máy lạnh mát rượi, wifi mạnh, nhiều ổ cắm điện cho laptop. Nên đi trước 8h sáng để chọn bàn gần cửa sổ nhé! ☕💻\n\n#DoiSongVHU #613AuCo',
+          image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=80',
+          likes: 118, liked: false, saved: false, comments: []
+        },
+        {
+          id: 'p5', author: 'Đoàn Thanh niên VHU', faculty: 'Hoạt động Phong trào & Sự kiện',
+          avatar: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=200&q=80',
+          time: '1 ngày trước', category: 'Sự kiện', verified: true, sourceName: 'Cổng Thông tin Đoàn - Hội VHU (vhu.edu.vn)', sourceUrl: 'https://vhu.edu.vn',
+          content: '🔥 NGÀY HỘI VIỆC LÀM VHU CAREER FAIR 2026\nQuy tụ hơn 60 doanh nghiệp đối tác với 1.500+ vị trí thực tập & chính thức. Mang theo CV phỏng vấn trực tiếp và nhận điểm rèn luyện!\n\n#VHUCareerFair #SuKienVHU',
+          image: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1000&q=80',
+          likes: 315, liked: false, saved: false, comments: []
+        }
+      ],
+      creators: [
+        { id: 'c1', title: 'Một ngày làm sinh viên IT tại HungHau Campus', type: 'Video ngắn', author: 'Minh Nhật Vlog', avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=120&q=80', cover: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80', views: '14.2K', likes: 890, liked: false, desc: 'Khám phá phòng Lab thực hành, khu căn tin và góc sống ảo tại HungHau Campus.' },
+        { id: 'c2', title: 'Podcast: Vượt qua khủng hoảng năm 2 đại học', type: 'Podcast', author: 'Radio Văn Hiến', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80', cover: 'https://images.unsplash.com/photo-1478737270239-2f02b77fc618?auto=format&fit=crop&w=700&q=80', views: '8.7K', likes: 540, liked: false, desc: 'Chia sẻ cách cân bằng giữa việc học, làm thêm và hoạt động câu lạc bộ.' },
+        { id: 'c3', title: 'Bộ ảnh: Hoàng hôn trên sân thượng 613 Âu Cơ', type: 'Nhiếp ảnh', author: 'CLB Nhiếp ảnh VHU', avatar: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=120&q=80', cover: 'https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?auto=format&fit=crop&w=700&q=80', views: '11.5K', likes: 1020, liked: true, desc: 'Những khoảnh khắc thanh xuân rực rỡ của sinh viên Văn Hiến sau giờ tan học.' },
+        { id: 'c4', title: 'Bí kíp đạt 3.8 GPA ngành Ngôn ngữ Anh', type: 'Blog', author: 'Phương Anh K22', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=120&q=80', cover: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=700&q=80', views: '9.3K', likes: 675, liked: false, desc: 'Phương pháp ghi chú Cornell, luyện shadowing và nguồn tài liệu miễn phí.' }
+      ],
+      groups: [
+        { id: 'g1', name: 'CLB Công nghệ & AI VHU', category: 'Học thuật', members: 1240, joined: true, cover: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80', desc: 'Giao lưu lập trình Web, Mobile, AI và luyện thi Hackathon.' },
+        { id: 'g2', name: 'Hội Review Môn Học & Tài Liệu VHU', category: 'Học tập', members: 5820, joined: true, cover: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=700&q=80', desc: 'Trao đổi kinh nghiệm đăng ký tín chỉ và đề cương ôn thi.' },
+        { id: 'g3', name: 'CLB Guitar & Âm nhạc Acoustic VHU', category: 'Nghệ thuật', members: 860, joined: false, cover: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=700&q=80', desc: 'Sinh hoạt tối thứ 5 hàng tuần và biểu diễn sự kiện.' },
+        { id: 'g4', name: 'CLB Tình nguyện Xanh Văn Hiến', category: 'Cộng đồng', members: 1530, joined: false, cover: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?auto=format&fit=crop&w=700&q=80', desc: 'Đồng hành cùng Xuân Tình Nguyện và Mùa Hè Xanh.' }
+      ],
+      events: [
+        { id: 'e1', title: 'VHU Career Fair 2026 — Ngày hội Việc làm', date: '15/12/2026 • 08:00', location: 'HungHau Campus', organizer: 'TT Hợp tác Doanh nghiệp VHU', verified: true, attendees: 642, registered: true, cover: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80', drl: '+5 ĐRL' },
+        { id: 'e2', title: 'Đêm nhạc Chào Tân Sinh Viên & Giáng Sinh VHU', date: '22/12/2026 • 18:00', location: 'Sân khấu chính HungHau', organizer: 'Đoàn - Hội Sinh viên VHU', verified: true, attendees: 1280, registered: false, cover: 'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80', drl: '+4 ĐRL' },
+        { id: 'e3', title: 'Workshop: Ứng dụng AI trong Thiết kế & Học tập', date: '18/12/2026 • 14:00', location: 'Hội trường 613 Âu Cơ', organizer: 'CLB Công nghệ & AI VHU', verified: false, attendees: 215, registered: false, cover: 'https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80', drl: '+3 ĐRL' },
+        { id: 'e4', title: 'Giải Chạy Bộ Sinh Viên VHU Run For Green', date: '28/12/2026 • 06:00', location: 'Khu đô thị Nam Sài Gòn', organizer: 'Hội Sinh viên VHU', verified: true, attendees: 490, registered: false, cover: 'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=800&q=80', drl: '+5 ĐRL' }
+      ],
+      top10: [
+        { id: 'u1', name: 'Trần Thảo Vy', faculty: 'Kinh tế — Quản trị', badge: 'Best Reviewer', points: 4850, followers: 2140, avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=160&q=80' },
+        { id: 'u2', name: 'Nguyễn Minh Nhật', faculty: 'Công nghệ Thông tin', badge: 'VHU Creator', points: 4520, followers: 1890, avatar: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=160&q=80' },
+        { id: 'u3', name: 'Phạm Ngọc Hân', faculty: 'Truyền thông', badge: 'Thủ lĩnh CLB', points: 4210, followers: 1760, avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=160&q=80' },
+        { id: 'u4', name: 'Lê Hoàng Nam', faculty: 'Khoa Du lịch', badge: 'Top Contributor', points: 3890, followers: 1420, avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=160&q=80' },
+        { id: 'u5', name: 'Võ Phương Anh', faculty: 'Ngôn ngữ Anh', badge: 'Học bổng Xuất sắc', points: 3640, followers: 1310, avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80' },
+        { id: 'u6', name: 'Đặng Quốc Bảo', faculty: 'Kỹ thuật Công nghệ', badge: 'Mentor IT', points: 3410, followers: 1180, avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=160&q=80' },
+        { id: 'u7', name: 'Huỳnh Bảo Trân', faculty: 'Tâm lý học', badge: 'Host Podcast', points: 3180, followers: 1090, avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=160&q=80' },
+        { id: 'u8', name: 'Bùi Đức Anh', faculty: 'Quản trị Khách sạn', badge: 'MC Sự kiện', points: 2950, followers: 980, avatar: 'https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=160&q=80' },
+        { id: 'u9', name: 'Ngô Khánh Linh', faculty: 'Đông phương học', badge: 'Tình nguyện viên', points: 2780, followers: 870, avatar: 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=160&q=80' },
+        { id: 'u10', name: 'Trương Gia Thịnh', faculty: 'Âm nhạc — Nghệ thuật', badge: 'Guitarist VHU', points: 2610, followers: 815, avatar: 'https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=160&q=80' }
+      ],
+      rewards: [
+        { id: 'r1', name: 'Voucher Trà sữa Căn tin HungHau 30K', cost: 150, stock: 24, img: 'https://images.unsplash.com/photo-1558857563-b371033873b8?auto=format&fit=crop&w=500&q=80' },
+        { id: 'r2', name: 'Sổ tay & Bút bi Văn Hiến Edition', cost: 220, stock: 18, img: 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=500&q=80' },
+        { id: 'r3', name: 'Áo thun Cộng đồng Sinh viên VHU', cost: 450, stock: 10, img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80' },
+        { id: 'r4', name: 'Balo Laptop HungHau Cao Cấp', cost: 800, stock: 5, img: 'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80' }
+      ],
+      market: [
+        { id: 'm1', title: 'Combo 3 Giáo trình Kinh tế Vi mô & Vĩ mô', price: '85.000đ', category: 'Giáo trình', condition: 'Pass giá SV', seller: 'Trần Thảo Vy', location: 'Cơ sở 613 Âu Cơ', img: 'https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=600&q=80' },
+        { id: 'm2', title: 'Áo đồng phục Thể dục VHU size L', price: '90.000đ', category: 'Đồng phục', condition: 'Mới 100%', seller: 'Phạm Gia Huy', location: 'HungHau Campus', img: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=600&q=80' },
+        { id: 'm3', title: 'Bàn phím cơ không dây 75% cho sinh viên IT', price: '420.000đ', category: 'Công nghệ', condition: 'Như mới', seller: 'Đặng Quốc Bảo', location: '624 Âu Cơ', img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80' },
+        { id: 'm4', title: 'Đèn bàn học chống cận cảm ứng sạc USB', price: '110.000đ', category: 'Đồ KTX', condition: 'Mới 98%', seller: 'Ngô Khánh Linh', location: 'Khu vực Tân Phú', img: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80' }
+      ],
+      ecom: {
+        activeShopId: 'shop1',
+        shops: [
+          {
+            id: 'shop1', name: 'VHU Tech & Study Store', type: 'Nhóm thực hành',
+            slogan: 'Phụ kiện học tập & công nghệ chuẩn sinh viên Văn Hiến',
+            banner: 'https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1000&q=80',
+            members: [
+              { name: 'Nguyễn Minh Khôi', mssv: '231A010842', role: 'Chủ shop (Admin)' },
+              { name: 'Trần Thảo Vy', mssv: '221A020115', role: 'Marketing & Social' },
+              { name: 'Đặng Quốc Bảo', mssv: '231A010490', role: 'Kho WH01 & Pancake POS' }
+            ]
+          },
+          {
+            id: 'shop2', name: 'Green VHU Handmade', type: 'Cá nhân',
+            slogan: 'Sản phẩm tái chế xanh & quà lưu niệm VHU',
+            banner: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1000&q=80',
+            members: [{ name: 'Ngô Khánh Linh', mssv: '231A050218', role: 'Chủ shop (Admin)' }]
+          }
+        ],
+        products: [
+          { id: 'pr1', shopId: 'shop1', sku: 'VHU-KB75', name: 'Bàn phím cơ không dây 75% gõ êm cho sinh viên IT', seoKeyword: 'bàn phím cơ', category: 'Công nghệ', price: 490000, cost: 310000, stockWH01: 18, sold: 12, img: 'https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80', desc: 'Bàn phím cơ không dây 75% kết nối Bluetooth 5.0 và USB-C, pin trâu 3000mAh, phù hợp lập trình và chạy deadline.' },
+          { id: 'pr2', shopId: 'shop1', sku: 'VHU-LAMP01', name: 'Đèn bàn học chống cận cảm ứng 3 chế độ sáng USB', seoKeyword: 'đèn bàn học', category: 'Học tập', price: 165000, cost: 95000, stockWH01: 25, sold: 19, img: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80', desc: 'Đèn bàn học chống cận ánh sáng chuẩn RA>90 bảo vệ mắt khi ôn thi khuya, gập gọn dễ mang theo KTX.' },
+          { id: 'pr3', shopId: 'shop1', sku: 'VHU-STAND02', name: 'Giá đỡ Laptop hợp kim nhôm tản nhiệt gấp gọn', seoKeyword: 'giá đỡ laptop', category: 'Phụ kiện', price: 139000, cost: 72000, stockWH01: 30, sold: 14, img: 'https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?auto=format&fit=crop&w=600&q=80', desc: 'Giá đỡ laptop hợp kim nhôm nguyên khối 6 nấc chỉnh độ cao, chống đau cổ vai gáy cho sinh viên.' },
+          { id: 'pr4', shopId: 'shop2', sku: 'VHU-TOTE01', name: 'Túi Tote Canvas Văn Hiến Xanh in hình HungHau Campus', seoKeyword: 'túi tote', category: 'Handmade', price: 89000, cost: 42000, stockWH01: 40, sold: 22, img: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=600&q=80', desc: 'Túi tote vải canvas dày dặn đựng vừa laptop 15.6 inch và giáo trình, thiết kế độc quyền sinh viên VHU.' }
+        ],
+        vouchers: [
+          { id: 'v1', shopId: 'shop1', code: 'VHU20K', discount: 20000, minOrder: 150000, active: true, used: 7 },
+          { id: 'v2', shopId: 'shop1', code: 'SINHVIEN10', discount: 10000, minOrder: 100000, active: true, used: 11 },
+          { id: 'v3', shopId: 'shop2', code: 'GREEN15K', discount: 15000, minOrder: 80000, active: true, used: 5 }
+        ],
+        orders: [
+          { id: 'ORD-1001', shopId: 'shop1', channel: 'Market Lab', customer: 'Lê Hoàng Nam', productId: 'pr1', productName: 'Bàn phím cơ không dây 75% gõ êm cho sinh viên IT', qty: 1, total: 470000, discount: 20000, cogs: 310000, status: 'Hoàn thành', date: '04/12/2026' },
+          { id: 'ORD-1002', shopId: 'shop1', channel: 'Pancake POS', customer: 'Phạm Ngọc Hân', productId: 'pr2', productName: 'Đèn bàn học chống cận cảm ứng 3 chế độ sáng USB', qty: 2, total: 330000, discount: 0, cogs: 190000, status: 'Hoàn thành', date: '05/12/2026' },
+          { id: 'ORD-1003', shopId: 'shop1', channel: 'Market Lab', customer: 'Võ Phương Anh', productId: 'pr3', productName: 'Giá đỡ Laptop hợp kim nhôm tản nhiệt gấp gọn', qty: 1, total: 139000, discount: 0, cogs: 72000, status: 'Đang giao', date: '05/12/2026' }
+        ],
+        sharedToCommunityCount: { shop1: 2, shop2: 1 }
+      },
+      uniclass: {
+        activeClassId: 'cls1',
+        classes: [
+          {
+            id: 'cls1', code: 'ECOM301-K23', name: 'Thực hành Thương mại Điện tử & Vận hành Gian hàng',
+            lecturer: 'ThS. Nguyễn Thiên Trang', semester: 'HK1 2026–2027',
+            students: [
+              { mssv: '231A010842', name: 'Nguyễn Minh Khôi', faculty: 'CNTT — K23', groupId: 'grp1' },
+              { mssv: '221A020115', name: 'Trần Thảo Vy', faculty: 'Kinh tế — K22', groupId: 'grp1' },
+              { mssv: '231A010490', name: 'Đặng Quốc Bảo', faculty: 'CNTT — K23', groupId: 'grp1' },
+              { mssv: '231A050218', name: 'Ngô Khánh Linh', faculty: 'Đông phương — K23', groupId: 'grp2' },
+              { mssv: '231A040112', name: 'Lê Hoàng Nam', faculty: 'Du lịch — K23', groupId: 'grp2' }
+            ],
+            lessons: [
+              { id: 'ls1', title: 'Chương 1: Thiết lập gian hàng, Phân quyền & Tối ưu SEO sản phẩm', duration: '45 phút', summary: 'Hướng dẫn đặt tiêu đề chuẩn SEO 20–85 ký tự, từ khóa chính, định giá bán và giá vốn trên Seller Center.', link: 'https://vhu.edu.vn' },
+              { id: 'ls2', title: 'Chương 2: Vận hành đa kênh Market Lab, Pancake POS & Đối soát kho WH01', duration: '60 phút', summary: 'Quy trình xử lý đơn hàng, tạo Voucher, đồng bộ tồn kho WH01 và đọc báo cáo lợi nhuận gộp P&L.', link: 'https://vhu.edu.vn' }
+            ],
+            groups: [
+              { id: 'grp1', name: 'Nhóm 1 — VHU Tech Pioneers', shopId: 'shop1', members: ['Nguyễn Minh Khôi', 'Trần Thảo Vy', 'Đặng Quốc Bảo'], rubric: { setup: 9, seo: 9, marketing: 8, ops: 9, finance: 8.5 }, feedback: 'Gian hàng chuẩn SEO, liên thông POS và Market Lab tốt.' },
+              { id: 'grp2', name: 'Nhóm 2 — Green VHU Creators', shopId: 'shop2', members: ['Ngô Khánh Linh', 'Lê Hoàng Nam'], rubric: { setup: 8.5, seo: 8, marketing: 7.5, ops: 8, finance: 8 }, feedback: 'Ý tưởng sản phẩm xanh tốt, cần tăng đơn hàng thực hành.' }
+            ],
+            assignments: [
+              { id: 'a1', title: 'Tình huống 1: Khởi tạo gian hàng & Tối ưu SEO (>= 3 SP đạt 75+ điểm)', deadline: '10/12/2026', type: 'Seller Center & SEO', desc: 'Đăng tối thiểu 3 sản phẩm chuẩn SEO, phân quyền rõ thành viên trong shop.' },
+              { id: 'a2', title: 'Tình huống 2: Tạo mã giảm giá & Chia sẻ chiến dịch sang Community Lab', deadline: '14/12/2026', type: 'Marketing & Social', desc: 'Tạo tối thiểu 1 Voucher đang bật và đăng bài quảng bá lên Bảng tin VHU.' },
+              { id: 'a3', title: 'Tình huống 3: Xử lý đơn Market Lab + Pancake POS & Đối soát kho WH01', deadline: '18/12/2026', type: 'Vận hành & Tài chính', desc: 'Phát sinh đơn từ cả 2 kênh và đảm bảo biên lợi nhuận dương trong báo cáo P&L.' }
+            ],
+            submissions: [
+              { id: 'sub1', assignId: 'a1', groupId: 'grp1', studentName: 'Nguyễn Minh Khôi', mssv: '231A010842', note: 'Nhóm 1 đã hoàn tất 3 sản phẩm đạt 100/100 điểm SEO và phân quyền đủ 3 thành viên.', evidenceUrl: 'Seller Center → VHU Tech & Study Store', submittedAt: '04/12/2026 14:20', status: 'Đã chấm' },
+              { id: 'sub2', assignId: 'a2', groupId: 'grp1', studentName: 'Trần Thảo Vy', mssv: '221A020115', note: 'Đã tạo mã VHU20K và chia sẻ 2 bài quảng bá sang Community Lab.', evidenceUrl: 'Community Lab → #TMDTLab', submittedAt: '05/12/2026 09:15', status: 'Chờ duyệt' }
+            ]
+          }
+        ]
+      }
+    };
+
+    let state = loadState();
+    let activeTab = 'feed', feedFilter = 'Tất cả', marketFilter = 'Tất cả', creatorFilter = 'Tất cả', groupFilter = 'Tất cả', profileSubTab = 'posts', ecomSubTab = 'overview';
+    let teacherSubTab = 'overview'; // overview | classes | students | groups | lessons | assignments | progress | rubric | report
+    let studentUniTab = 'myclass'; // myclass | lessons | assignments | grades
+    let searchQuery = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE), ...parsed,
+          auth: { ...structuredClone(DEFAULT_STATE.auth), ...(parsed.auth || {}) },
+          ecom: { ...structuredClone(DEFAULT_STATE.ecom), ...(parsed.ecom || {}) },
+          uniclass: { ...structuredClone(DEFAULT_STATE.uniclass), ...(parsed.uniclass || {}) }
+        };
+      } catch { return structuredClone(DEFAULT_STATE); }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch { showToast('Bộ nhớ trình duyệt đầy.'); }
+      updateHeaderAndWidgets();
+    }
+    function resetDemoData() {
+      if (!confirm('Khôi phục toàn bộ dữ liệu mẫu ban đầu của UniConnect?')) return;
+      localStorage.removeItem(STORAGE_KEY); state = structuredClone(DEFAULT_STATE); applyTheme(); renderAll(); showToast('Đã khôi phục dữ liệu mẫu!');
+    }
+
+    /* =========================================================
+       STRICT RBAC GUARD (KIỂM TRA QUYỀN THỰC SỰ TRƯỚC MỌI THAO TÁC)
+    ========================================================= */
+    const isLecturer = () => state.auth.role === 'lecturer';
+    const isStudent = () => state.auth.role === 'student';
+
+    function requireRole(requiredRole, actionLabel = 'thao tác này') {
+      if (state.auth.role !== requiredRole) {
+        const roleName = requiredRole === 'lecturer' ? 'Giảng viên' : 'Sinh viên';
+        showToast(`⛔ Từ chối quyền: Chỉ ${roleName} mới được phép ${actionLabel}!`);
+        return false;
+      }
+      return true;
+    }
+
+    function openAuthModal() {
+      const curRole = state.auth.role;
+      openModal(`
+        <div class="modal-header">
+          <h3>🔐 Đăng nhập / Chuyển vai trò UniConnect</h3>
+          <button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button>
+        </div>
+        <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">
+          Hệ thống kiểm tra quyền thực sự ở tầng nghiệp vụ (RBAC). Chọn vai trò để trải nghiệm giao diện và quyền hạn tương ứng:
+        </p>
+        <div class="grid-2" style="margin-bottom:16px;">
+          <div class="card" style="padding:14px;border:2px solid ${curRole==='student'?'var(--primary)':'var(--border)'};cursor:pointer;" onclick="loginAsRole('student')">
+            <div style="font-size:22px;margin-bottom:6px;">🎓</div>
+            <strong>Sinh viên (Student)</strong>
+            <div style="font-size:12px;color:var(--text-muted);margin:4px 0 8px;">${escapeHTML(state.currentUser.name)} • ${escapeHTML(state.currentUser.mssv)}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">• Tham gia lớp bằng mã<br/>• Xem bài giảng & Nộp bài<br/>• Thực hành TMĐT Lab<br/>• Không được tạo lớp/chấm điểm</div>
+          </div>
+          <div class="card" style="padding:14px;border:2px solid ${curRole==='lecturer'?'var(--teacher)':'var(--border)'};cursor:pointer;" onclick="loginAsRole('lecturer')">
+            <div style="font-size:22px;margin-bottom:6px;">👩‍🏫</div>
+            <strong>Giảng viên (Lecturer)</strong>
+            <div style="font-size:12px;color:var(--text-muted);margin:4px 0 8px;">${escapeHTML(state.auth.lecturerProfile.name)} • ${escapeHTML(state.auth.lecturerProfile.code)}</div>
+            <div style="font-size:11.5px;color:var(--text-muted);">• Mở Teacher Dashboard riêng<br/>• Tạo lớp, chia nhóm, giao bài<br/>• Soi tiến độ TMĐT trực tiếp<br/>• Chấm Rubric & Xuất CSV</div>
+          </div>
+        </div>
+        <div style="font-size:12px;color:var(--text-muted);background:var(--surface-2);padding:10px;border-radius:10px;">
+          🛡️ <strong>Kiểm thử bảo mật:</strong> Khi ở chế độ Sinh viên, mọi lệnh tạo lớp, giao bài, phân nhóm hoặc chấm Rubric đều bị hàm <code>requireRole('lecturer')</code> chặn trực tiếp.
+        </div>
+      `);
+    }
+
+    function loginAsRole(role) {
+      state.auth.role = role;
+      saveState();
+      closeModal();
+      renderAll();
+      showToast(role === 'lecturer'
+        ? `👩‍🏫 Đã đăng nhập vai trò Giảng viên (${state.auth.lecturerProfile.name})`
+        : `🎓 Đã đăng nhập vai trò Sinh viên (${state.currentUser.name})`);
+    }
+
+    const escapeHTML = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const formatHashtags = t => escapeHTML(t).replace(/(#[a-zA-Z0-9_À-ỹ]+)/g, '<span class="hashtag">$1</span>');
+    function showToast(msg) {
+      const w = document.getElementById('toastWrap'), el = document.createElement('div');
+      el.className = 'toast'; el.textContent = msg; w.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 3200);
+    }
+    function openModal(html) { document.getElementById('modalContent').innerHTML = html; document.getElementById('modalBackdrop').classList.add('open'); }
+    function closeModal() { document.getElementById('modalBackdrop').classList.remove('open'); }
+    function applyTheme() { document.documentElement.setAttribute('data-theme', state.theme); document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙'; }
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); }
+    function todayKey() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`; }
+    function switchTab(tab) { activeTab = tab; document.querySelectorAll('[data-tab]').forEach(el => el.classList.toggle('active', el.dataset.tab === tab)); renderView(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    function handleSearch(val) { searchQuery = val.trim().toLowerCase(); renderView(); }
+
+    function getShopMetrics(shopId) {
+      const prods = state.ecom.products.filter(p => p.shopId === shopId);
+      const orders = state.ecom.orders.filter(o => o.shopId === shopId && o.status !== 'Đã hủy');
+      const vouchers = state.ecom.vouchers.filter(v => v.shopId === shopId && v.active);
+      const revenue = orders.reduce((s, o) => s + o.total, 0);
+      const cogs = orders.reduce((s, o) => s + o.cogs, 0);
+      const discount = orders.reduce((s, o) => s + (o.discount || 0), 0);
+      const profit = revenue - cogs;
+      const avgSeo = prods.length ? Math.round(prods.reduce((s, p) => s + calcProductSEO(p).score, 0) / prods.length) : 0;
+      const communityShares = (state.ecom.sharedToCommunityCount && state.ecom.sharedToCommunityCount[shopId]) || 0;
+      return { prods, orders, vouchers, revenue, cogs, discount, profit, avgSeo, communityShares };
+    }
+
+    function updateHeaderAndWidgets() {
+      const lec = isLecturer();
+      const roleBtn = document.getElementById('roleSwitchBtn');
+      roleBtn.textContent = lec ? '👩‍🏫 Giảng viên' : '🎓 Sinh viên';
+      roleBtn.className = lec ? 'role-pill lecturer' : 'role-pill';
+
+      const navUniBtn = document.getElementById('navUniClassBtn');
+      if (navUniBtn) navUniBtn.innerHTML = lec
+        ? `👩‍🏫 Teacher Dashboard <span class="badge-teacher">GV</span>`
+        : `🎓 UniClass LMS <span class="badge-new">SV</span>`;
+
+      document.getElementById('sidebarRoleDesc').innerHTML = lec
+        ? `Đang đăng nhập: <strong>${escapeHTML(state.auth.lecturerProfile.name)}</strong> (Toàn quyền quản lý lớp, giao bài, chấm Rubric).`
+        : `Đang đăng nhập: <strong>${escapeHTML(state.currentUser.name)}</strong> (Quyền Sinh viên: học tập, thực hành TMĐT & nộp bài).`;
+
+      document.getElementById('headerCoins').textContent = state.currentUser.coins;
+      const hAv = document.getElementById('headerAvatar');
+      hAv.src = lec ? state.auth.lecturerProfile.avatar : state.currentUser.avatar;
+      hAv.onerror = () => fallbackImg(hAv, lec ? 'GV' : 'SV');
+
+      const shop = state.ecom.shops.find(s => s.id === state.ecom.activeShopId) || state.ecom.shops[0];
+      const m = getShopMetrics(shop.id);
+      document.getElementById('ecomMiniWidget').innerHTML = `
+        <div style="font-weight:700;font-size:13px;margin-bottom:8px;color:var(--primary);">🏪 ${escapeHTML(shop.name)}</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:12px;">
+          <div style="padding:8px;border-radius:10px;background:var(--surface-2);"><div style="color:var(--text-muted);">Doanh thu</div><div style="font-weight:800;color:var(--success);">${fmtVND(m.revenue)}</div></div>
+          <div style="padding:8px;border-radius:10px;background:var(--surface-2);"><div style="color:var(--text-muted);">Đơn / SEO</div><div style="font-weight:800;">${m.orders.length} đơn • ${m.avgSeo}/100</div></div>
+        </div>`;
+
+      document.getElementById('miniStreak').textContent = state.currentUser.streak;
+      const checked = state.currentUser.lastCheckinDate === todayKey();
+      const mb = document.getElementById('miniCheckinBtn');
+      mb.textContent = checked ? '✅ Hôm nay đã điểm danh' : '🎁 Điểm danh ngay (+50 Coins)';
+      mb.className = checked ? 'btn btn-outline btn-sm btn-full' : 'btn btn-accent btn-sm btn-full';
+
+      document.getElementById('officialNewsWidget').innerHTML = state.posts.filter(p => p.verified).slice(0, 3).map(p => `
+        <div class="mini-list-item" style="cursor:pointer;align-items:flex-start;" onclick="feedFilter='Tin chính thức'; switchTab('feed')">
+          <div><div style="font-weight:700;font-size:12.5px;">${escapeHTML(p.content.split('\n')[0].slice(0, 65))}...</div><div style="font-size:11px;color:var(--primary);font-weight:600;">Nguồn: ${escapeHTML(p.sourceName || 'vhu.edu.vn')}</div></div>
+        </div>`).join('');
+
+      document.getElementById('top3Widget').innerHTML = state.top10.slice(0, 3).map((u, i) => `
+        <div class="mini-list-item"><span style="font-weight:800;color:${i===0?'#f59e0b':'var(--text-muted)'};width:18px;">#${i+1}</span>
+          <img src="${u.avatar}" onerror="fallbackImg(this,'VHU')" style="width:32px;height:32px;border-radius:50%;object-fit:cover;" />
+          <div style="flex:1;min-width:0;"><div style="font-weight:700;font-size:13px;">${escapeHTML(u.name)}</div><div style="font-size:11px;color:var(--text-muted);">${u.points.toLocaleString()} điểm</div></div>
+        </div>`).join('');
+
+      document.getElementById('upcomingEventsWidget').innerHTML = state.events.slice(0, 2).map(e => `
+        <div class="mini-list-item" style="cursor:pointer;align-items:flex-start;" onclick="switchTab('events')">
+          <img src="${e.cover}" onerror="fallbackImg(this,'Event')" style="width:44px;height:44px;border-radius:10px;object-fit:cover;flex-shrink:0;" />
+          <div><div style="font-weight:700;font-size:12.5px;">${escapeHTML(e.title)}</div><div style="font-size:11px;color:var(--text-muted);">${escapeHTML(e.date)}</div></div>
+        </div>`).join('');
+    }
+
+    function renderAll() { updateHeaderAndWidgets(); renderView(); }
+    function renderView() {
+      const c = document.getElementById('viewContainer');
+      const map = { feed: renderFeed, creators: renderCreators, groups: renderGroups, events: renderEvents, top10: renderTop10, checkin: renderCheckin, market: renderMarket, profile: renderProfile, ecom: renderEcomLab, uniclass: renderUniClass };
+      c.innerHTML = (map[activeTab] || renderFeed)();
+    }
+
+    /* 1. FEED */
+    function renderFeed() {
+      const cats = ['Tất cả', 'Tin chính thức', 'Học tập', 'Đời sống', 'Câu lạc bộ', 'Sự kiện', 'TMĐT Lab', 'Đã lưu'];
+      const list = state.posts.filter(p => {
+        const mc = feedFilter === 'Tất cả' ? true : feedFilter === 'Đã lưu' ? p.saved : feedFilter === 'Tin chính thức' ? p.verified : p.category === feedFilter;
+        const ms = !searchQuery || p.content.toLowerCase().includes(searchQuery) || p.author.toLowerCase().includes(searchQuery);
+        return mc && ms;
+      });
+      return `
+        <div class="hero-banner">
+          <span class="verified-badge" style="background:rgba(255,255,255,0.2);color:#fff;width:fit-content;margin-bottom:8px;">🎓 Đại học Văn Hiến — Thành nhân trước thành danh</span>
+          <h2>Chào mừng đến với VHU Connect (UniConnect)!</h2>
+          <p>Kết nối cộng đồng sinh viên, thực hành TMĐT đa kênh (Seller Center, Market Lab, Pancake POS) và lớp học UniClass LMS phân quyền chuẩn.</p>
+          <div class="hero-stats"><span>👥 24.500+ Sinh viên</span><span>🛒 TMĐT Lab + POS</span><span>🔐 RBAC SV / GV</span></div>
+        </div>
+        <div class="stories-row">${state.stories.map(s => `<div class="story-card" onclick="openStory('${s.id}')"><img class="story-bg" src="${s.img}" onerror="fallbackImg(this,'VHU')" /><img class="story-avatar" src="${s.avatar}" onerror="fallbackImg(this,'V')" /><div class="story-name">${escapeHTML(s.name)}</div></div>`).join('')}</div>
+        <div class="card composer">
+          <div class="composer-top"><img class="post-avatar" src="${isLecturer()?state.auth.lecturerProfile.avatar:state.currentUser.avatar}" onerror="fallbackImg(this,'VHU')" /><button class="composer-trigger" onclick="openPostModal()">${escapeHTML(isLecturer()?state.auth.lecturerProfile.name:state.currentUser.name)} ơi, hôm nay ở VHU có gì mới?</button></div>
+          <div class="composer-actions">
+            <button class="btn btn-outline btn-sm" onclick="openPostModal('Học tập')">📚 Học tập</button>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('ecom')">🛒 TMĐT Lab</button>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('uniclass')">${isLecturer()?'👩‍🏫 Teacher Dashboard':'🎓 UniClass LMS'}</button>
+            <button class="btn btn-primary btn-sm" onclick="openPostModal()">✨ Đăng bài</button>
+          </div>
+        </div>
+        <div class="pill-row" style="margin-bottom:14px;">${cats.map(c => `<button class="filter-pill ${feedFilter===c?'active':''}" onclick="feedFilter='${c}'; renderView()">${c}</button>`).join('')}</div>
+        ${list.length ? list.map(renderPostCard).join('') : `<div class="card" style="padding:36px;text-align:center;color:var(--text-muted);">Không tìm thấy bài viết phù hợp.</div>`}`;
+    }
+
+    function renderPostCard(p) {
+      return `
+        <article class="card post-card" id="post-${p.id}">
+          <div class="post-header">
+            <div class="post-author"><img class="post-avatar" src="${p.avatar}" onerror="fallbackImg(this,'VHU')" /><div><div class="post-author-name">${escapeHTML(p.author)} ${p.verified ? '<span class="verified-badge">✓ Chính thức</span>' : ''}</div><div class="post-meta">${escapeHTML(p.faculty)} • ${escapeHTML(p.time)}</div></div></div>
+            <span class="post-category-tag">${escapeHTML(p.category)}</span>
+          </div>
+          ${p.verified ? `<div class="verified-source-bar"><span>🛡️ <strong>Nguồn xác minh:</strong> ${escapeHTML(p.sourceName || 'Trường ĐH Văn Hiến')}</span><a href="${p.sourceUrl || 'https://vhu.edu.vn'}" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Xem nguồn ↗</a></div>` : ''}
+          <div class="post-content">${formatHashtags(p.content)}</div>
+          ${p.linkedShopId ? `<div style="margin-bottom:12px;"><button class="btn btn-soft btn-sm" onclick="state.ecom.activeShopId='${p.linkedShopId}'; ecomSubTab='marketlab'; switchTab('ecom')">🛒 Mua ngay trên Market Lab</button></div>` : ''}
+          ${p.image ? `<div class="post-image-wrap"><img src="${p.image}" onerror="fallbackImg(this,'VHU Connect')" /></div>` : ''}
+          <div class="post-stats"><span>❤️ ${p.likes} lượt thích</span><span>${p.comments.length} bình luận</span></div>
+          <div class="post-actions">
+            <button class="action-btn ${p.liked?'liked':''}" onclick="toggleLike('${p.id}')">${p.liked ? '❤️ Đã thích' : '🤍 Thích'}</button>
+            <button class="action-btn" onclick="document.getElementById('cmt-${p.id}').focus()">💬 Bình luận</button>
+            <button class="action-btn ${p.saved?'saved':''}" onclick="toggleSave('${p.id}')">${p.saved ? '🔖 Đã lưu' : '📑 Lưu bài'}</button>
+            <button class="action-btn" onclick="sharePost('${p.id}')">↗️ Chia sẻ</button>
+          </div>
+          <div class="comments-box">
+            ${p.comments.map(c => `<div class="comment-item"><img class="comment-avatar" src="${c.avatar}" onerror="fallbackImg(this,'SV')" /><div class="comment-bubble"><strong>${escapeHTML(c.author)}</strong><span>${escapeHTML(c.text)}</span></div></div>`).join('')}
+            <form class="comment-form" onsubmit="addComment(event,'${p.id}')"><input id="cmt-${p.id}" placeholder="Viết bình luận..." required /><button type="submit" class="btn btn-soft btn-sm">Gửi</button></form>
+          </div>
+        </article>`;
+    }
+    function toggleLike(id) { const p = state.posts.find(x => x.id === id); p.liked = !p.liked; p.likes += p.liked ? 1 : -1; saveState(); renderView(); }
+    function toggleSave(id) { const p = state.posts.find(x => x.id === id); p.saved = !p.saved; saveState(); renderView(); showToast(p.saved ? 'Đã lưu bài viết!' : 'Đã bỏ lưu.'); }
+    function addComment(e, id) {
+      e.preventDefault(); const inp = document.getElementById('cmt-' + id);
+      const author = isLecturer() ? state.auth.lecturerProfile.name : state.currentUser.name;
+      const avatar = isLecturer() ? state.auth.lecturerProfile.avatar : state.currentUser.avatar;
+      state.posts.find(x => x.id === id).comments.push({ author, avatar, text: inp.value.trim() });
+      state.currentUser.coins += 5; saveState(); renderView(); showToast('+5 VHU Coins!');
+    }
+    function sharePost(id) { navigator.clipboard?.writeText(`${location.origin}${location.pathname}#post-${id}`).catch(() => {}); showToast('Đã sao chép liên kết bài viết!'); }
+    function openStory(id) { const s = state.stories.find(x => x.id === id); openModal(`<div class="modal-header"><strong>${escapeHTML(s.name)}</strong><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><img src="${s.img}" onerror="fallbackImg(this,'VHU')" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:12px;" /><p style="font-weight:600;">${escapeHTML(s.caption)}</p>`); }
+    function openPostModal(cat = 'Đời sống') {
+      openModal(`<div class="modal-header"><h3>✏️ Tạo bài viết mới</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitNewPost(event)"><div class="form-group"><label>Chuyên mục</label><select id="npCat" class="form-control">${['Học tập','Đời sống','Câu lạc bộ','Sự kiện','TMĐT Lab'].map(c=>`<option ${c===cat?'selected':''}>${c}</option>`).join('')}</select></div><div class="form-group"><label>Nội dung</label><textarea id="npTxt" class="form-control" rows="4" required></textarea></div><div class="form-group"><label>Link ảnh (tùy chọn)</label><input id="npImg" type="url" class="form-control" /></div><button class="btn btn-primary btn-full" type="submit">🚀 Đăng bài (+15 Coins)</button></form>`);
+    }
+    function submitNewPost(e) {
+      e.preventDefault();
+      const author = isLecturer() ? state.auth.lecturerProfile.name : state.currentUser.name;
+      const faculty = isLecturer() ? state.auth.lecturerProfile.dept : state.currentUser.faculty;
+      const avatar = isLecturer() ? state.auth.lecturerProfile.avatar : state.currentUser.avatar;
+      state.posts.unshift({ id: 'p' + Date.now(), author, faculty, avatar, time: 'Vừa xong', category: document.getElementById('npCat').value, verified: isLecturer(), sourceName: isLecturer() ? 'Giảng viên Trường ĐH Văn Hiến' : '', content: document.getElementById('npTxt').value.trim(), image: document.getElementById('npImg').value.trim(), likes: 1, liked: true, saved: false, comments: [] });
+      state.currentUser.coins += 15; saveState(); closeModal(); switchTab('feed'); showToast('Đăng bài thành công (+15 Coins)!');
+    }
+
+    /* 2–8. CREATORS, GROUPS, EVENTS, TOP 10, CHECKIN, MARKET, PROFILE */
+    function renderCreators() {
+      const types = ['Tất cả', 'Video ngắn', 'Podcast', 'Nhiếp ảnh', 'Blog'];
+      const list = state.creators.filter(c => (creatorFilter === 'Tất cả' || c.type === creatorFilter) && (!searchQuery || c.title.toLowerCase().includes(searchQuery)));
+      return `<div class="card" style="padding:18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;"><div><h2 style="font-size:19px;font-weight:800;">🎬 Kênh Sáng Tạo VHU</h2><p style="font-size:13px;color:var(--text-muted);">Vlog, Podcast, Nhiếp ảnh & Blog sinh viên Văn Hiến.</p></div><button class="btn btn-primary btn-sm" onclick="openCreatorModal()">+ Gửi tác phẩm</button></div>
+      <div class="pill-row" style="margin-bottom:14px;">${types.map(t=>`<button class="filter-pill ${creatorFilter===t?'active':''}" onclick="creatorFilter='${t}'; renderView()">${t}</button>`).join('')}</div>
+      <div class="grid-2">${list.map(c=>`<div class="card media-card"><img class="cover" src="${c.cover}" onerror="fallbackImg(this,'Creator')" /><div class="body"><span class="verified-badge" style="width:fit-content;">${escapeHTML(c.type)}</span><h3>${escapeHTML(c.title)}</h3><p>${escapeHTML(c.desc)}</p><div class="footer"><button class="btn ${c.liked?'btn-primary':'btn-outline'} btn-xs" onclick="toggleCreatorLike('${c.id}')">${c.liked?'❤️':'🤍'} ${c.likes}</button><span style="font-size:12px;color:var(--text-muted);">👁️ ${c.views} • ${escapeHTML(c.author)}</span></div></div></div>`).join('')}</div>`;
+    }
+    function toggleCreatorLike(id) { const c = state.creators.find(x => x.id === id); c.liked = !c.liked; c.likes += c.liked ? 1 : -1; saveState(); renderView(); }
+    function openCreatorModal() { openModal(`<div class="modal-header"><h3>✨ Gửi tác phẩm sáng tạo</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitCreator(event)"><div class="form-group"><label>Tiêu đề</label><input id="crT" class="form-control" required /></div><div class="form-group"><label>Thể loại</label><select id="crTy" class="form-control"><option>Video ngắn</option><option>Podcast</option><option>Nhiếp ảnh</option><option>Blog</option></select></div><div class="form-group"><label>Mô tả</label><textarea id="crD" class="form-control" rows="3" required></textarea></div><button class="btn btn-primary btn-full" type="submit">Đăng ngay</button></form>`); }
+    function submitCreator(e) { e.preventDefault(); state.creators.unshift({ id: 'c'+Date.now(), title: document.getElementById('crT').value.trim(), type: document.getElementById('crTy').value, author: state.currentUser.name, avatar: state.currentUser.avatar, cover: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=700&q=80', views: '1', likes: 1, liked: true, desc: document.getElementById('crD').value.trim() }); saveState(); closeModal(); renderView(); showToast('Đã đăng tác phẩm!'); }
+
+    function renderGroups() {
+      const list = state.groups.filter(g => (groupFilter === 'Tất cả' || g.joined) && (!searchQuery || g.name.toLowerCase().includes(searchQuery)));
+      return `<div class="card" style="padding:18px;margin-bottom:16px;"><h2 style="font-size:19px;font-weight:800;">👥 Nhóm & Câu Lạc Bộ VHU</h2><div class="pill-row" style="margin-top:10px;"><button class="filter-pill ${groupFilter==='Tất cả'?'active':''}" onclick="groupFilter='Tất cả'; renderView()">Tất cả (${state.groups.length})</button><button class="filter-pill ${groupFilter==='Đã tham gia'?'active':''}" onclick="groupFilter='Đã tham gia'; renderView()">Đã tham gia (${state.groups.filter(x=>x.joined).length})</button></div></div>
+      <div class="grid-2">${list.map(g=>`<div class="card media-card"><img class="cover" src="${g.cover}" onerror="fallbackImg(this,'CLB')" /><div class="body"><span class="post-category-tag" style="width:fit-content;">${escapeHTML(g.category)}</span><h3>${escapeHTML(g.name)}</h3><p>${escapeHTML(g.desc)}</p><div class="footer"><span style="font-size:12px;color:var(--text-muted);">👥 ${g.members.toLocaleString()}</span><button class="btn ${g.joined?'btn-outline':'btn-primary'} btn-sm" onclick="toggleGroup('${g.id}')">${g.joined?'✓ Đã tham gia':'+ Tham gia'}</button></div></div></div>`).join('')}</div>`;
+    }
+    function toggleGroup(id) { const g = state.groups.find(x => x.id === id); g.joined = !g.joined; g.members += g.joined ? 1 : -1; saveState(); renderView(); }
+
+    function renderEvents() {
+      return `<div class="card" style="padding:18px;margin-bottom:16px;"><h2 style="font-size:19px;font-weight:800;">📅 Sự Kiện Sinh Viên VHU</h2></div>
+      <div class="grid-2">${state.events.map(e=>`<div class="card media-card"><img class="cover" src="${e.cover}" onerror="fallbackImg(this,'Event')" /><div class="body"><div style="font-size:12px;font-weight:700;color:var(--primary);">🗓️ ${escapeHTML(e.date)} • ${escapeHTML(e.drl)}</div><h3>${escapeHTML(e.title)}</h3><p>📍 ${escapeHTML(e.location)} • ${escapeHTML(e.organizer)}</p><div class="footer"><span style="font-size:12px;color:var(--text-muted);">🎟️ ${e.attendees}</span><button class="btn ${e.registered?'btn-outline':'btn-primary'} btn-sm" onclick="toggleEvent('${e.id}')">${e.registered?'✓ Đã đăng ký':'Đăng ký'}</button></div></div></div>`).join('')}</div>`;
+    }
+    function toggleEvent(id) { const e = state.events.find(x => x.id === id); e.registered = !e.registered; e.attendees += e.registered ? 1 : -1; saveState(); renderView(); }
+
+    function renderTop10() {
+      const top3 = state.top10.slice(0, 3), rest = state.top10.slice(3), order = [top3[1], top3[0], top3[2]];
+      return `<div class="card" style="padding:18px;margin-bottom:16px;"><h2 style="font-size:19px;font-weight:800;">🏆 Top 10 Sinh Viên Nổi Bật</h2></div>
+      <div class="podium">${order.map((u, i) => { const r = i===1?1:i===0?2:3, f = state.currentUser.following.includes(u.id); return `<div class="card podium-card rank-${r}"><div class="rank-badge">#${r}</div><img class="podium-avatar" src="${u.avatar}" onerror="fallbackImg(this,'Top')" /><div style="font-weight:800;">${escapeHTML(u.name)}</div><div style="font-size:12px;color:var(--text-muted);margin-bottom:6px;">${escapeHTML(u.faculty)}</div><div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:8px;">${u.points.toLocaleString()} điểm</div><button class="btn ${f?'btn-outline':'btn-primary'} btn-sm btn-full" onclick="toggleFollow('${u.id}')">${f?'✓ Đang theo dõi':'+ Theo dõi'}</button></div>`; }).join('')}</div>
+      <div class="card">${rest.map((u, i) => { const f = state.currentUser.following.includes(u.id); return `<div class="rank-row"><div class="rank-num">#${i+4}</div><img src="${u.avatar}" onerror="fallbackImg(this,'SV')" style="width:42px;height:42px;border-radius:50%;object-fit:cover;" /><div style="flex:1;"><div style="font-weight:700;">${escapeHTML(u.name)}</div><div style="font-size:12px;color:var(--text-muted);">${escapeHTML(u.faculty)}</div></div><div style="font-weight:800;color:var(--primary);margin-right:8px;">${u.points.toLocaleString()}</div><button class="btn ${f?'btn-outline':'btn-soft'} btn-sm" onclick="toggleFollow('${u.id}')">${f?'Đang theo dõi':'Theo dõi'}</button></div>`; }).join('')}</div>`;
+    }
+    function toggleFollow(uid) { const i = state.currentUser.following.indexOf(uid); if (i >= 0) state.currentUser.following.splice(i, 1); else state.currentUser.following.push(uid); saveState(); renderView(); }
+
+    function renderCheckin() {
+      const days = [20, 30, 40, 50, 60, 80, 150], checked = state.currentUser.lastCheckinDate === todayKey(), st = state.currentUser.streak;
+      return `<div class="card" style="padding:20px;margin-bottom:16px;"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;"><h2 style="font-size:19px;font-weight:800;">🎁 Điểm Danh Nhận VHU Coins</h2><div style="font-size:22px;font-weight:800;color:#d97706;">🪙 ${state.currentUser.coins} Coins</div></div>
+      <div class="checkin-grid">${days.map((c, i) => { const d = i+1, done = d <= (st%7===0&&st>0?7:st%7), td = !checked && d === (st%7)+1; return `<div class="day-box ${done?'done':''} ${td?'today':''}"><div>Ngày ${d}</div><div class="day-coin">+${c} 🪙</div></div>`; }).join('')}</div>
+      <button class="btn ${checked?'btn-outline':'btn-accent'} btn-full" onclick="doDailyCheckin()" ${checked?'disabled':''}>${checked?'✅ Đã điểm danh hôm nay':'🔥 Điểm danh ngay (+50 Coins)'}</button></div>
+      <div class="card" style="padding:18px;"><h3 style="margin-bottom:12px;">🛍️ Đổi Quà Sinh Viên</h3><div class="grid-2">${state.rewards.map(r=>`<div class="card media-card" style="box-shadow:none;"><img class="cover" style="height:125px;" src="${r.img}" onerror="fallbackImg(this,'Quà')" /><div class="body"><h3>${escapeHTML(r.name)}</h3><div style="font-weight:800;color:#d97706;">🪙 ${r.cost} Coins</div><div class="footer"><span style="font-size:12px;color:var(--text-muted);">Còn ${r.stock}</span><button class="btn btn-primary btn-sm" onclick="redeemReward('${r.id}')">Đổi ngay</button></div></div></div>`).join('')}</div></div>`;
+    }
+    function doDailyCheckin() { if (state.currentUser.lastCheckinDate === todayKey()) return; state.currentUser.lastCheckinDate = todayKey(); state.currentUser.streak++; state.currentUser.coins += 50; saveState(); renderView(); showToast('🎉 +50 VHU Coins!'); }
+    function redeemReward(id) { const r = state.rewards.find(x => x.id === id); if (!r || r.stock <= 0 || state.currentUser.coins < r.cost) return showToast('Không đủ VHU Coins hoặc hết quà!'); state.currentUser.coins -= r.cost; r.stock--; state.currentUser.redeemedRewards.unshift({ name: r.name, cost: r.cost, date: new Date().toLocaleDateString('vi-VN'), code: 'VHU-' + Math.random().toString(36).slice(2, 7).toUpperCase() }); saveState(); renderView(); showToast('🎁 Đổi quà thành công!'); }
+
+    function renderMarket() {
+      const cats = ['Tất cả', 'Giáo trình', 'Đồng phục', 'Công nghệ', 'Đồ KTX'];
+      const list = state.market.filter(m => (marketFilter === 'Tất cả' || m.category === marketFilter) && (!searchQuery || m.title.toLowerCase().includes(searchQuery)));
+      return `<div class="card" style="padding:18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;"><div><h2 style="font-size:19px;font-weight:800;">🛍️ Gian Hàng Sinh Viên VHU</h2></div><div style="display:flex;gap:8px;"><button class="btn btn-soft btn-sm" onclick="ecomSubTab='marketlab'; switchTab('ecom')">🛒 Sang Market Lab</button><button class="btn btn-primary btn-sm" onclick="openSellModal()">+ Đăng bán</button></div></div>
+      <div class="pill-row" style="margin-bottom:14px;">${cats.map(c=>`<button class="filter-pill ${marketFilter===c?'active':''}" onclick="marketFilter='${c}'; renderView()">${c}</button>`).join('')}</div>
+      <div class="grid-2">${list.map(m=>`<div class="card media-card"><img class="cover" src="${m.img}" onerror="fallbackImg(this,'Market')" /><div class="body"><div style="font-weight:800;color:var(--primary);">${escapeHTML(m.price)}</div><h3>${escapeHTML(m.title)}</h3><p>👤 ${escapeHTML(m.seller)} • 📍 ${escapeHTML(m.location)}</p><div class="footer"><button class="btn btn-primary btn-sm btn-full" onclick="showToast('Đã gửi yêu cầu hẹn giao dịch đến ${escapeHTML(m.seller)}!')">Đặt hẹn nhận hàng</button></div></div></div>`).join('')}</div>`;
+    }
+    function openSellModal() { openModal(`<div class="modal-header"><h3>🛍️ Đăng bán món đồ</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitSell(event)"><div class="form-group"><label>Tên món đồ</label><input id="mkT" class="form-control" required /></div><div class="form-group"><label>Giá bán</label><input id="mkP" class="form-control" required placeholder="50.000đ" /></div><button class="btn btn-primary btn-full" type="submit">Đăng ngay</button></form>`); }
+    function submitSell(e) { e.preventDefault(); state.market.unshift({ id: 'm'+Date.now(), title: document.getElementById('mkT').value.trim(), price: document.getElementById('mkP').value.trim(), category: 'Giáo trình', condition: 'Pass giá SV', seller: state.currentUser.name, location: '613 Âu Cơ', img: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&w=600&q=80' }); saveState(); closeModal(); renderView(); showToast('Đã đăng bán!'); }
+
+    function renderProfile() {
+      const u = state.currentUser, myPosts = state.posts.filter(p => p.author === u.name), saved = state.posts.filter(p => p.saved);
+      return `<div class="card" style="overflow:hidden;margin-bottom:16px;"><img class="profile-cover" src="${u.cover}" onerror="fallbackImg(this,'Cover')" /><div class="profile-head"><div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;"><img class="profile-avatar-lg" src="${u.avatar}" onerror="fallbackImg(this,'SV')" /><button class="btn btn-outline btn-sm" onclick="openEditProfile()">✏️ Sửa hồ sơ</button></div><h2 style="font-size:20px;font-weight:800;margin-top:8px;">${escapeHTML(u.name)} <span class="verified-badge">${escapeHTML(u.mssv)}</span></h2><div style="font-size:13px;font-weight:600;color:var(--primary);">${escapeHTML(u.faculty)}</div><p style="font-size:13.5px;color:var(--text-muted);margin:6px 0 12px;">${escapeHTML(u.bio)}</p><div style="display:flex;gap:16px;font-size:13px;font-weight:700;"><span>📝 ${myPosts.length} Bài</span><span>🪙 ${u.coins} Coins</span><span>🔖 ${saved.length} Đã lưu</span></div></div></div>
+      <div class="pill-row" style="margin-bottom:14px;"><button class="filter-pill ${profileSubTab==='posts'?'active':''}" onclick="profileSubTab='posts'; renderView()">Bài viết (${myPosts.length})</button><button class="filter-pill ${profileSubTab==='saved'?'active':''}" onclick="profileSubTab='saved'; renderView()">Đã lưu (${saved.length})</button><button class="filter-pill ${profileSubTab==='rewards'?'active':''}" onclick="profileSubTab='rewards'; renderView()">Quà đã đổi (${u.redeemedRewards.length})</button></div>
+      ${profileSubTab==='posts'?(myPosts.length?myPosts.map(renderPostCard).join(''):`<div class="card" style="padding:24px;text-align:center;color:var(--text-muted);">Chưa có bài viết.</div>`):''}
+      ${profileSubTab==='saved'?(saved.length?saved.map(renderPostCard).join(''):`<div class="card" style="padding:24px;text-align:center;color:var(--text-muted);">Chưa lưu bài nào.</div>`):''}
+      ${profileSubTab==='rewards'?(u.redeemedRewards.length?`<div class="card" style="padding:14px;">${u.redeemedRewards.map(r=>`<div class="mini-list-item"><div style="flex:1;"><strong>${escapeHTML(r.name)}</strong><div style="font-size:12px;color:var(--text-muted);">${r.date}</div></div><span class="verified-badge">${r.code}</span></div>`).join('')}</div>`:`<div class="card" style="padding:24px;text-align:center;color:var(--text-muted);">Chưa đổi quà.</div>`):''}`;
+    }
+    function openEditProfile() { const u = state.currentUser; openModal(`<div class="modal-header"><h3>✏️ Sửa hồ sơ</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="saveProfile(event)"><div class="form-group"><label>Họ tên</label><input id="pfN" class="form-control" value="${escapeHTML(u.name)}" required /></div><div class="form-group"><label>Khoa / Khóa</label><input id="pfF" class="form-control" value="${escapeHTML(u.faculty)}" required /></div><div class="form-group"><label>Giới thiệu</label><textarea id="pfB" class="form-control" rows="3">${escapeHTML(u.bio)}</textarea></div><button class="btn btn-primary btn-full" type="submit">Lưu</button></form>`); }
+    function saveProfile(e) { e.preventDefault(); state.currentUser.name = document.getElementById('pfN').value.trim(); state.currentUser.faculty = document.getElementById('pfF').value.trim(); state.currentUser.bio = document.getElementById('pfB').value.trim(); saveState(); closeModal(); renderView(); showToast('Đã lưu hồ sơ!'); }
+    function openNotifications() { openModal(`<div class="modal-header"><h3>🔔 Thông báo</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><div class="mini-list-item"><span>📢</span><div>Phòng CTSV VHU mở cổng Học bổng HK1 2026–2027.</div></div><div class="mini-list-item"><span>🛒</span><div>TMĐT Lab: Đã đồng bộ ${state.ecom.orders.length} đơn hàng kho WH01.</div></div><div class="mini-list-item"><span>🎓</span><div>UniClass: ${state.uniclass.classes[0].assignments.length} tình huống thực hành đang mở.</div></div>`); }
+
+    /* 9. KÊNH TMĐT LAB */
+    function renderEcomLab() {
+      const shop = state.ecom.shops.find(s => s.id === state.ecom.activeShopId) || state.ecom.shops[0];
+      const m = getShopMetrics(shop.id);
+      const subTabs = [
+        { id: 'overview', label: '1. Shop & Phân quyền' },
+        { id: 'products', label: `2. Sản phẩm & SEO (${m.prods.length})` },
+        { id: 'marketing', label: `3. Marketing (${m.vouchers.length})` },
+        { id: 'orders', label: `4. Đơn & Kho WH01 (${m.orders.length})` },
+        { id: 'pos', label: '5. Pancake POS' },
+        { id: 'marketlab', label: '6. Market Lab' },
+        { id: 'finance', label: '7. Tài chính P&L' }
+      ];
+      const steps = [shop.members.length >= 1, m.prods.length >= 1, m.avgSeo >= 75, m.vouchers.length >= 1, m.orders.length >= 1, m.profit > 0];
+      let body = '';
+      if (ecomSubTab === 'overview') {
+        body = `
+          <div class="card" style="padding:18px;margin-bottom:16px;">
+            <h3 style="font-size:16px;font-weight:800;">🧭 Lộ trình thực hành TMĐT 6 bước</h3>
+            <div class="step-track">
+              <div class="step-node ${steps[0]?'done':''}" onclick="ecomSubTab='overview'; renderView()"><div class="step-num">Bước 1 ${steps[0]?'✓':''}</div><div class="step-title">Tạo Shop & Quyền</div></div>
+              <div class="step-node ${steps[1]?'done':''}" onclick="ecomSubTab='products'; renderView()"><div class="step-num">Bước 2 ${steps[1]?'✓':''}</div><div class="step-title">Đăng sản phẩm</div></div>
+              <div class="step-node ${steps[2]?'done':''}" onclick="ecomSubTab='products'; renderView()"><div class="step-num">Bước 3 ${steps[2]?'✓':''}</div><div class="step-title">SEO ≥ 75</div></div>
+              <div class="step-node ${steps[3]?'done':''}" onclick="ecomSubTab='marketing'; renderView()"><div class="step-num">Bước 4 ${steps[3]?'✓':''}</div><div class="step-title">Voucher & Share</div></div>
+              <div class="step-node ${steps[4]?'done':''}" onclick="ecomSubTab='pos'; renderView()"><div class="step-num">Bước 5 ${steps[4]?'✓':''}</div><div class="step-title">Đơn & POS</div></div>
+              <div class="step-node ${steps[5]?'done':''}" onclick="ecomSubTab='finance'; renderView()"><div class="step-num">Bước 6 ${steps[5]?'✓':''}</div><div class="step-title">Tài chính P&L</div></div>
+            </div>
+          </div>
+          <div class="card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;"><h3 style="font-size:16px;font-weight:800;">👥 Phân quyền thành viên gian hàng</h3><button class="btn btn-primary btn-sm" onclick="openAddShopMemberModal()">+ Thêm thành viên</button></div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Thành viên</th><th>MSSV</th><th>Vai trò</th><th>Thao tác</th></tr></thead><tbody>
+              ${shop.members.map((mem, idx) => `<tr><td><strong>${escapeHTML(mem.name)}</strong></td><td>${escapeHTML(mem.mssv)}</td><td><select class="form-control" style="padding:5px 8px;font-size:12.5px;" onchange="updateShopMemberRole(${idx},this.value)">${['Chủ shop (Admin)','Sản phẩm & SEO','Marketing & Social','Kho WH01 & Pancake POS','Kế toán & Tài chính'].map(r=>`<option ${mem.role===r?'selected':''}>${r}</option>`).join('')}</select></td><td>${idx>0?`<button class="btn btn-danger btn-xs" onclick="removeShopMember(${idx})">Xóa</button>`:'<span class="status-pill status-info">Chủ shop</span>'}</td></tr>`).join('')}
+            </tbody></table></div>
+          </div>`;
+      } else if (ecomSubTab === 'products') {
+        body = `<div class="card" style="padding:18px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;"><h3 style="font-size:16px;font-weight:800;">📦 Sản phẩm & Chấm điểm SEO</h3><button class="btn btn-primary btn-sm" onclick="openProductModal()">+ Thêm sản phẩm</button></div>
+        <div class="grid-2">${m.prods.map(p => { const seo = calcProductSEO(p), sc = seo.score>=75?'status-ok':seo.score>=50?'status-warn':'status-err'; return `<div class="card media-card" style="box-shadow:none;"><img class="cover" style="height:135px;" src="${p.img}" onerror="fallbackImg(this,'${escapeHTML(p.sku)}')" /><div class="body"><div style="display:flex;justify-content:space-between;"><span class="demo-tag">${escapeHTML(p.sku)}</span><span class="status-pill ${sc}">SEO: ${seo.score}/100</span></div><h3>${escapeHTML(p.name)}</h3><div style="font-size:13px;font-weight:800;color:var(--primary);">Bán: ${fmtVND(p.price)} <span style="font-weight:500;color:var(--text-muted);">(Vốn: ${fmtVND(p.cost)})</span></div><div style="font-size:12px;color:var(--text-muted);">Kho WH01: <strong>${p.stockWH01}</strong> • Đã bán: <strong>${p.sold}</strong></div><div style="font-size:11px;color:var(--text-muted);background:var(--surface-2);padding:6px 8px;border-radius:8px;">${seo.checks.join(' • ')}</div><div class="footer"><button class="btn btn-soft btn-xs" onclick="shareProductToCommunity('${p.id}')">📣 Chia sẻ Feed</button><button class="btn btn-outline btn-xs" onclick="openProductModal('${p.id}')">✏️ Sửa SEO</button></div></div></div>`; }).join('')}</div></div>`;
+      } else if (ecomSubTab === 'marketing') {
+        const vcs = state.ecom.vouchers.filter(v => v.shopId === shop.id);
+        body = `<div class="card" style="padding:18px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><h3 style="font-size:16px;font-weight:800;">📣 Marketing & Voucher</h3><button class="btn btn-primary btn-sm" onclick="openVoucherModal()">+ Tạo Voucher</button></div>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Mã</th><th>Giảm</th><th>Đơn tối thiểu</th><th>Đã dùng</th><th>Trạng thái</th><th>Thao tác</th></tr></thead><tbody>
+        ${vcs.map(v=>`<tr><td><strong>${escapeHTML(v.code)}</strong></td><td style="color:var(--success);font-weight:700;">-${fmtVND(v.discount)}</td><td>${fmtVND(v.minOrder)}</td><td>${v.used}</td><td><span class="status-pill ${v.active?'status-ok':'status-err'}">${v.active?'Bật':'Tắt'}</span></td><td style="display:flex;gap:6px;"><button class="btn btn-outline btn-xs" onclick="toggleVoucher('${v.id}')">${v.active?'Tắt':'Bật'}</button><button class="btn btn-soft btn-xs" onclick="shareVoucherToCommunity('${v.id}')">📣 Đăng Feed</button></td></tr>`).join('')}
+        </tbody></table></div></div>`;
+      } else if (ecomSubTab === 'orders') {
+        const ords = state.ecom.orders.filter(o => o.shopId === shop.id);
+        body = `<div class="card" style="padding:18px;margin-bottom:16px;"><h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">📋 Đơn hàng (Market Lab & Pancake POS)</h3>
+        <div class="table-wrap"><table class="data-table"><thead><tr><th>Mã đơn</th><th>Kênh</th><th>Khách & Sản phẩm</th><th>Tổng thu</th><th>Trạng thái</th></tr></thead><tbody>
+        ${ords.map(o=>`<tr><td><strong>${escapeHTML(o.id)}</strong><div style="font-size:11px;color:var(--text-muted);">${o.date}</div></td><td><span class="status-pill ${o.channel==='Pancake POS'?'status-warn':'status-info'}">${escapeHTML(o.channel)}</span></td><td><strong>${escapeHTML(o.customer)}</strong><div style="font-size:12px;color:var(--text-muted);">${escapeHTML(o.productName)} × ${o.qty}</div></td><td style="font-weight:800;color:var(--primary);">${fmtVND(o.total)}</td><td><select class="form-control" style="padding:5px;font-size:12px;" onchange="updateOrderStatus('${o.id}',this.value)">${['Mới','Đã xác nhận','Đang đóng gói','Đang giao','Hoàn thành','Đã hủy'].map(st=>`<option ${o.status===st?'selected':''}>${st}</option>`).join('')}</select></td></tr>`).join('')}
+        </tbody></table></div></div>
+        <div class="card" style="padding:18px;"><h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">🏭 Tồn kho WH01</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>SKU</th><th>Sản phẩm</th><th>Tồn WH01</th><th>Nhập thêm</th></tr></thead><tbody>
+        ${m.prods.map(p=>`<tr><td><strong>${escapeHTML(p.sku)}</strong></td><td>${escapeHTML(p.name)}</td><td><span class="status-pill ${p.stockWH01>5?'status-ok':'status-err'}">${p.stockWH01} cái</span></td><td><button class="btn btn-soft btn-xs" onclick="restockProduct('${p.id}',10)">+ Nhập 10</button></td></tr>`).join('')}
+        </tbody></table></div></div>`;
+      } else if (ecomSubTab === 'pos') {
+        body = `<div class="card" style="padding:18px;"><h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">💳 Pancake POS Lab — Tạo đơn tại quầy / Livestream</h3>
+        <form onsubmit="submitPosOrder(event)" class="grid-2">
+          <div class="form-group"><label>Sản phẩm (Kho WH01)</label><select id="posProdId" class="form-control" required>${m.prods.map(p=>`<option value="${p.id}">${escapeHTML(p.name)} — ${fmtVND(p.price)} (Còn: ${p.stockWH01})</option>`).join('')}</select></div>
+          <div class="form-group"><label>Khách hàng</label><input id="posCustomer" class="form-control" required placeholder="Tên khách / SĐT" /></div>
+          <div class="form-group"><label>Số lượng</label><input id="posQty" type="number" min="1" value="1" class="form-control" required /></div>
+          <div class="form-group"><label>Giảm giá (VNĐ)</label><input id="posDiscount" type="number" min="0" value="0" step="5000" class="form-control" /></div>
+          <div style="grid-column:1/-1;"><button type="submit" class="btn btn-success btn-full">✅ Xuất đơn POS & Trừ kho WH01</button></div>
+        </form></div>`;
+      } else if (ecomSubTab === 'marketlab') {
+        body = `<div class="grid-2">${state.ecom.products.map(p => { const ps = state.ecom.shops.find(s => s.id === p.shopId); return `<div class="card media-card"><img class="cover" src="${p.img}" onerror="fallbackImg(this,'Market Lab')" /><div class="body"><span class="verified-badge" style="width:fit-content;">🏪 ${escapeHTML(ps?ps.name:'VHU Shop')}</span><h3>${escapeHTML(p.name)}</h3><div style="font-size:16px;font-weight:800;color:var(--primary);">${fmtVND(p.price)}</div><div class="footer"><span style="font-size:12px;color:var(--text-muted);">Kho: ${p.stockWH01} • Bán: ${p.sold}</span><button class="btn btn-primary btn-sm" onclick="openMarketLabCheckout('${p.id}')" ${p.stockWH01<=0?'disabled':''}>🛒 Đặt mua</button></div></div></div>`; }).join('')}</div>`;
+      } else if (ecomSubTab === 'finance') {
+        const margin = m.revenue > 0 ? Math.round((m.profit / m.revenue) * 100) : 0;
+        body = `<div class="grid-4" style="margin-bottom:16px;">
+          <div class="kpi-card"><div class="kpi-label">Doanh thu</div><div class="kpi-value" style="color:var(--primary);">${fmtVND(m.revenue)}</div><div class="kpi-sub">${m.orders.length} đơn</div></div>
+          <div class="kpi-card"><div class="kpi-label">Giá vốn (COGS)</div><div class="kpi-value">${fmtVND(m.cogs)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Voucher</div><div class="kpi-value" style="color:#d97706;">${fmtVND(m.discount)}</div></div>
+          <div class="kpi-card"><div class="kpi-label">Lợi nhuận gộp</div><div class="kpi-value" style="color:var(--success);">${fmtVND(m.profit)}</div><div class="kpi-sub">Biên LN: ${margin}%</div></div>
+        </div>`;
+      }
+      return `<div class="card" style="overflow:hidden;margin-bottom:16px;"><div style="height:115px;background:linear-gradient(120deg,rgba(0,56,122,0.88),rgba(2,132,199,0.75)),url('${shop.banner}') center/cover;padding:16px 20px;color:#fff;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px;"><div><span class="verified-badge" style="background:rgba(255,255,255,0.2);color:#fff;">🏪 ${escapeHTML(shop.type)}</span><h2 style="font-size:19px;font-weight:800;margin-top:4px;">${escapeHTML(shop.name)}</h2></div><div style="display:flex;gap:8px;"><select class="form-control" style="padding:6px 10px;font-size:12.5px;width:auto;color:#0f172a;background:#fff;" onchange="state.ecom.activeShopId=this.value; saveState(); renderView()">${state.ecom.shops.map(s=>`<option value="${s.id}" ${s.id===shop.id?'selected':''}>${escapeHTML(s.name)}</option>`).join('')}</select><button class="btn btn-accent btn-sm" onclick="openCreateShopModal()">+ Tạo Shop</button></div></div><div style="padding:12px 16px;"><div class="pill-row">${subTabs.map(t=>`<button class="filter-pill ${ecomSubTab===t.id?'active':''}" onclick="ecomSubTab='${t.id}'; renderView()">${t.label}</button>`).join('')}</div></div></div>${body}`;
+    }
+
+    function openCreateShopModal() { openModal(`<div class="modal-header"><h3>🏪 Tạo Gian hàng mới</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitCreateShop(event)"><div class="form-group"><label>Tên gian hàng</label><input id="shName" class="form-control" required /></div><div class="form-group"><label>Mô hình</label><select id="shType" class="form-control"><option>Nhóm thực hành</option><option>Cá nhân</option></select></div><div class="form-group"><label>Slogan</label><input id="shSlogan" class="form-control" required /></div><button class="btn btn-primary btn-full" type="submit">Tạo Shop</button></form>`); }
+    function submitCreateShop(e) { e.preventDefault(); const id = 'shop'+Date.now(); state.ecom.shops.push({ id, name: document.getElementById('shName').value.trim(), type: document.getElementById('shType').value, slogan: document.getElementById('shSlogan').value.trim(), banner: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1000&q=80', members: [{ name: state.currentUser.name, mssv: state.currentUser.mssv, role: 'Chủ shop (Admin)' }] }); state.ecom.activeShopId = id; saveState(); closeModal(); renderView(); showToast('Đã tạo gian hàng mới!'); }
+    function openAddShopMemberModal() { openModal(`<div class="modal-header"><h3>👥 Thêm thành viên</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitShopMember(event)"><div class="form-group"><label>Họ tên</label><input id="smN" class="form-control" required /></div><div class="form-group"><label>MSSV</label><input id="smM" class="form-control" required /></div><div class="form-group"><label>Vai trò</label><select id="smR" class="form-control"><option>Sản phẩm & SEO</option><option>Marketing & Social</option><option>Kho WH01 & Pancake POS</option><option>Kế toán & Tài chính</option></select></div><button class="btn btn-primary btn-full" type="submit">Thêm</button></form>`); }
+    function submitShopMember(e) { e.preventDefault(); state.ecom.shops.find(s => s.id === state.ecom.activeShopId).members.push({ name: document.getElementById('smN').value.trim(), mssv: document.getElementById('smM').value.trim(), role: document.getElementById('smR').value }); saveState(); closeModal(); renderView(); }
+    function updateShopMemberRole(idx, role) { state.ecom.shops.find(s => s.id === state.ecom.activeShopId).members[idx].role = role; saveState(); showToast('Đã cập nhật quyền!'); }
+    function removeShopMember(idx) { state.ecom.shops.find(s => s.id === state.ecom.activeShopId).members.splice(idx, 1); saveState(); renderView(); }
+    function openProductModal(editId = null) {
+      const p = editId ? state.ecom.products.find(x => x.id === editId) : null;
+      openModal(`<div class="modal-header"><h3>${p?'✏️ Sửa Sản phẩm & SEO':'📦 Đăng sản phẩm mới'}</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitProduct(event,'${editId||''}')"><div class="form-group"><label>Tên sản phẩm (20–85 ký tự)</label><input id="prName" class="form-control" required value="${p?escapeHTML(p.name):''}" /></div><div class="grid-2"><div class="form-group"><label>Từ khóa SEO</label><input id="prKw" class="form-control" required value="${p?escapeHTML(p.seoKeyword):''}" /></div><div class="form-group"><label>SKU</label><input id="prSku" class="form-control" required value="${p?escapeHTML(p.sku):'VHU-'+Math.floor(100+Math.random()*900)}" /></div></div><div class="grid-3"><div class="form-group"><label>Giá bán</label><input id="prPrice" type="number" class="form-control" required value="${p?p.price:199000}" /></div><div class="form-group"><label>Giá vốn</label><input id="prCost" type="number" class="form-control" required value="${p?p.cost:110000}" /></div><div class="form-group"><label>Kho WH01</label><input id="prStock" type="number" class="form-control" required value="${p?p.stockWH01:20}" /></div></div><div class="form-group"><label>Mô tả chuẩn SEO (>= 50 ký tự)</label><textarea id="prDesc" class="form-control" rows="3" required>${p?escapeHTML(p.desc):''}</textarea></div><div class="form-group"><label>Link ảnh</label><input id="prImg" type="url" class="form-control" value="${p?escapeHTML(p.img):'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80'}" /></div><button class="btn btn-primary btn-full" type="submit">💾 Lưu & Đồng bộ</button></form>`);
+    }
+    function submitProduct(e, editId) {
+      e.preventDefault();
+      const d = { name: document.getElementById('prName').value.trim(), seoKeyword: document.getElementById('prKw').value.trim(), sku: document.getElementById('prSku').value.trim(), price: Number(document.getElementById('prPrice').value), cost: Number(document.getElementById('prCost').value), stockWH01: Number(document.getElementById('prStock').value), desc: document.getElementById('prDesc').value.trim(), img: document.getElementById('prImg').value.trim() };
+      if (editId) { const i = state.ecom.products.findIndex(x => x.id === editId); state.ecom.products[i] = { ...state.ecom.products[i], ...d }; }
+      else state.ecom.products.unshift({ id: 'pr'+Date.now(), shopId: state.ecom.activeShopId, category: 'Thực hành', sold: 0, ...d });
+      saveState(); closeModal(); renderView(); showToast(`Đã lưu! Điểm SEO: ${calcProductSEO(d).score}/100`);
+    }
+    function shareProductToCommunity(pid) {
+      const p = state.ecom.products.find(x => x.id === pid), s = state.ecom.shops.find(x => x.id === p.shopId);
+      state.posts.unshift({ id: 'p'+Date.now(), author: s.name, faculty: 'Gian hàng TMĐT Lab', avatar: state.currentUser.avatar, time: 'Vừa xong', category: 'TMĐT Lab', verified: false, linkedShopId: s.id, content: `🔥 ${p.name} — Chỉ ${fmtVND(p.price)}!\n${p.desc}\n#TMDTLab #MarketLab`, image: p.img, likes: 1, liked: true, saved: false, comments: [] });
+      state.ecom.sharedToCommunityCount[s.id] = (state.ecom.sharedToCommunityCount[s.id] || 0) + 1;
+      saveState(); showToast('📣 Đã chia sẻ sản phẩm lên Community Lab!');
+    }
+    function openVoucherModal() { openModal(`<div class="modal-header"><h3>🎟️ Tạo Voucher</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitVoucher(event)"><div class="form-group"><label>Mã Voucher</label><input id="vcC" class="form-control" required style="text-transform:uppercase;" /></div><div class="grid-2"><div class="form-group"><label>Giảm (VNĐ)</label><input id="vcD" type="number" value="15000" class="form-control" required /></div><div class="form-group"><label>Đơn tối thiểu</label><input id="vcM" type="number" value="100000" class="form-control" required /></div></div><button class="btn btn-primary btn-full" type="submit">Tạo</button></form>`); }
+    function submitVoucher(e) { e.preventDefault(); state.ecom.vouchers.unshift({ id: 'v'+Date.now(), shopId: state.ecom.activeShopId, code: document.getElementById('vcC').value.trim().toUpperCase(), discount: Number(document.getElementById('vcD').value), minOrder: Number(document.getElementById('vcM').value), active: true, used: 0 }); saveState(); closeModal(); renderView(); showToast('Đã tạo Voucher!'); }
+    function toggleVoucher(id) { const v = state.ecom.vouchers.find(x => x.id === id); v.active = !v.active; saveState(); renderView(); }
+    function shareVoucherToCommunity(id) {
+      const v = state.ecom.vouchers.find(x => x.id === id), s = state.ecom.shops.find(x => x.id === v.shopId);
+      state.posts.unshift({ id: 'p'+Date.now(), author: s.name, faculty: 'Marketing TMĐT Lab', avatar: state.currentUser.avatar, time: 'Vừa xong', category: 'TMĐT Lab', verified: false, linkedShopId: s.id, content: `🎁 MÃ GIẢM GIÁ [${v.code}] — GIẢM ${fmtVND(v.discount)} cho đơn từ ${fmtVND(v.minOrder)} tại ${s.name}!\n#VoucherVHU #TMDTLab`, image: s.banner, likes: 1, liked: true, saved: false, comments: [] });
+      state.ecom.sharedToCommunityCount[s.id] = (state.ecom.sharedToCommunityCount[s.id] || 0) + 1;
+      saveState(); showToast('📣 Đã đăng Voucher lên Community Lab!');
+    }
+    function updateOrderStatus(id, st) { state.ecom.orders.find(x => x.id === id).status = st; saveState(); renderView(); }
+    function restockProduct(id, q) { state.ecom.products.find(x => x.id === id).stockWH01 += q; saveState(); renderView(); showToast(`Đã nhập +${q} vào kho WH01!`); }
+    function submitPosOrder(e) {
+      e.preventDefault();
+      const p = state.ecom.products.find(x => x.id === document.getElementById('posProdId').value), q = Number(document.getElementById('posQty').value), d = Number(document.getElementById('posDiscount').value) || 0;
+      if (p.stockWH01 < q) return showToast('Không đủ tồn kho WH01!');
+      p.stockWH01 -= q; p.sold += q;
+      state.ecom.orders.unshift({ id: 'POS-'+Math.floor(1000+Math.random()*9000), shopId: p.shopId, channel: 'Pancake POS', customer: document.getElementById('posCustomer').value.trim(), productId: p.id, productName: p.name, qty: q, total: Math.max(0, p.price*q - d), discount: d, cogs: p.cost*q, status: 'Hoàn thành', date: new Date().toLocaleDateString('vi-VN') });
+      saveState(); ecomSubTab = 'orders'; renderView(); showToast('✅ Đã xuất đơn Pancake POS & trừ kho WH01!');
+    }
+    function openMarketLabCheckout(pid) {
+      const p = state.ecom.products.find(x => x.id === pid), vcs = state.ecom.vouchers.filter(v => v.shopId === p.shopId && v.active);
+      openModal(`<div class="modal-header"><h3>🛒 Đặt mua trên Market Lab</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><p style="margin-bottom:12px;"><strong>${escapeHTML(p.name)}</strong> — <strong style="color:var(--primary);">${fmtVND(p.price)}</strong></p><form onsubmit="confirmMLOrder(event,'${p.id}')"><div class="grid-2"><div class="form-group"><label>Số lượng</label><input id="mlQ" type="number" min="1" max="${p.stockWH01}" value="1" class="form-control" required /></div><div class="form-group"><label>Voucher</label><select id="mlV" class="form-control"><option value="">Không dùng</option>${vcs.map(v=>`<option value="${v.id}">${v.code} (-${fmtVND(v.discount)})</option>`).join('')}</select></div></div><button class="btn btn-primary btn-full" type="submit">Xác nhận đặt hàng</button></form>`);
+    }
+    function confirmMLOrder(e, pid) {
+      e.preventDefault();
+      const p = state.ecom.products.find(x => x.id === pid), q = Number(document.getElementById('mlQ').value), sub = p.price * q;
+      let d = 0; const vid = document.getElementById('mlV').value;
+      if (vid) { const v = state.ecom.vouchers.find(x => x.id === vid); if (sub >= v.minOrder) { d = v.discount; v.used++; } else return showToast(`Đơn cần tối thiểu ${fmtVND(v.minOrder)}!`); }
+      p.stockWH01 -= q; p.sold += q;
+      state.ecom.orders.unshift({ id: 'ORD-'+Math.floor(1000+Math.random()*9000), shopId: p.shopId, channel: 'Market Lab', customer: state.currentUser.name, productId: p.id, productName: p.name, qty: q, total: Math.max(0, sub - d), discount: d, cogs: p.cost*q, status: 'Mới', date: new Date().toLocaleDateString('vi-VN') });
+      saveState(); closeModal(); renderView(); showToast('🎉 Đặt hàng Market Lab thành công & đã đồng bộ kho WH01!');
+    }
+
+    /* =========================================================
+       10. UNICLASS LMS — PHÂN TÁCH HOÀN TOÀN TEACHER DASHBOARD & STUDENT PORTAL
+    ========================================================= */
+    function renderUniClass() {
+      return isLecturer() ? renderTeacherDashboard() : renderStudentUniClass();
+    }
+
+    /* 10A. GIAO DIỆN GIẢNG VIÊN (TEACHER DASHBOARD — 9 PHÂN HỆ) */
+    function renderTeacherDashboard() {
+      const cls = state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId) || state.uniclass.classes[0];
+      const tabs = [
+        { id: 'overview', label: '1. Tổng quan' },
+        { id: 'classes', label: `2. Lớp học (${state.uniclass.classes.length})` },
+        { id: 'students', label: `3. Sinh viên (${cls.students.length})` },
+        { id: 'groups', label: `4. Nhóm thực hành (${cls.groups.length})` },
+        { id: 'lessons', label: `5. Bài giảng (${cls.lessons.length})` },
+        { id: 'assignments', label: `6. Giao bài tập (${cls.assignments.length})` },
+        { id: 'progress', label: '7. Theo dõi tiến độ' },
+        { id: 'rubric', label: '8. Chấm điểm Rubric' },
+        { id: 'report', label: '9. Báo cáo' }
+      ];
+
+      const totalRev = cls.groups.reduce((s, g) => s + getShopMetrics(g.shopId).revenue, 0);
+      const totalOrders = cls.groups.reduce((s, g) => s + getShopMetrics(g.shopId).orders.length, 0);
+
+      let body = '';
+      if (teacherSubTab === 'overview') {
+        body = `
+          <div class="grid-4" style="margin-bottom:16px;">
+            <div class="kpi-card"><div class="kpi-label">Lớp đang quản lý</div><div class="kpi-value" style="color:var(--teacher);">${state.uniclass.classes.length}</div><div class="kpi-sub">${cls.students.length} sinh viên</div></div>
+            <div class="kpi-card"><div class="kpi-label">Nhóm thực hành</div><div class="kpi-value">${cls.groups.length}</div><div class="kpi-sub">Liên kết TMĐT Lab</div></div>
+            <div class="kpi-card"><div class="kpi-label">Tổng doanh thu lớp</div><div class="kpi-value" style="color:var(--success);">${fmtVND(totalRev)}</div><div class="kpi-sub">${totalOrders} đơn hàng thực</div></div>
+            <div class="kpi-card"><div class="kpi-label">Bài nộp minh chứng</div><div class="kpi-value" style="color:var(--primary);">${cls.submissions.length}</div><div class="kpi-sub">${cls.assignments.length} nhiệm vụ</div></div>
+          </div>
+          <div class="card" style="padding:18px;">
+            <h3 style="font-size:16px;font-weight:800;margin-bottom:10px;">🔎 Hoạt động thực hành gần đây của sinh viên</h3>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Sinh viên</th><th>Bài tập</th><th>Minh chứng</th><th>Thời gian</th><th>Trạng thái</th></tr></thead><tbody>
+              ${cls.submissions.map(s => {
+                const a = cls.assignments.find(x => x.id === s.assignId);
+                return `<tr><td><strong>${escapeHTML(s.studentName)}</strong><div style="font-size:11px;color:var(--text-muted);">${escapeHTML(s.mssv)}</div></td><td>${escapeHTML(a ? a.title : s.assignId)}</td><td style="font-size:12px;">${escapeHTML(s.note)}</td><td style="font-size:12px;">${escapeHTML(s.submittedAt)}</td><td><span class="status-pill ${s.status==='Đã chấm'?'status-ok':'status-warn'}">${escapeHTML(s.status)}</span></td></tr>`;
+              }).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Chưa có bài nộp.</td></tr>'}
+            </tbody></table></div>
+          </div>`;
+      } else if (teacherSubTab === 'classes') {
+        body = `
+          <div class="card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+              <h3 style="font-size:16px;font-weight:800;">🏫 Quản lý Lớp học phần</h3>
+              <button class="btn btn-teacher btn-sm" onclick="openCreateClassModal()">+ Tạo lớp học mới</button>
+            </div>
+            <div class="grid-2">${state.uniclass.classes.map(c => `
+              <div class="card" style="padding:14px;box-shadow:none;border:2px solid ${c.id===cls.id?'var(--teacher)':'var(--border)'};">
+                <div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span class="status-pill status-teacher">${escapeHTML(c.code)}</span><span style="font-size:12px;color:var(--text-muted);">${escapeHTML(c.semester)}</span></div>
+                <h4 style="margin-bottom:4px;">${escapeHTML(c.name)}</h4>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">👥 ${c.students.length} SV • 🧩 ${c.groups.length} nhóm • 📝 ${c.assignments.length} bài tập</div>
+                <button class="btn ${c.id===cls.id?'btn-outline':'btn-teacher'} btn-xs" onclick="state.uniclass.activeClassId='${c.id}'; saveState(); renderView()">${c.id===cls.id?'Đang chọn':'Quản lý lớp này'}</button>
+              </div>`).join('')}</div>
+          </div>`;
+      } else if (teacherSubTab === 'students') {
+        body = `
+          <div class="card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+              <h3 style="font-size:16px;font-weight:800;">👨‍🎓 Danh sách Sinh viên lớp ${escapeHTML(cls.code)}</h3>
+              <button class="btn btn-teacher btn-sm" onclick="openAddStudentModal()">+ Thêm sinh viên</button>
+            </div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>MSSV</th><th>Họ tên</th><th>Khoa / Khóa</th><th>Nhóm thực hành</th></tr></thead><tbody>
+              ${cls.students.map(st => {
+                const grp = cls.groups.find(g => g.id === st.groupId);
+                return `<tr><td><strong>${escapeHTML(st.mssv)}</strong></td><td>${escapeHTML(st.name)}</td><td>${escapeHTML(st.faculty)}</td><td><span class="status-pill status-info">${escapeHTML(grp ? grp.name : 'Chưa phân nhóm')}</span></td></tr>`;
+              }).join('')}
+            </tbody></table></div>
+          </div>`;
+      } else if (teacherSubTab === 'groups') {
+        body = `
+          <div class="card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+              <h3 style="font-size:16px;font-weight:800;">👥 Phân nhóm thực hành & Liên kết Gian hàng</h3>
+              <button class="btn btn-teacher btn-sm" onclick="openCreateGroupModal()">+ Tạo nhóm mới</button>
+            </div>
+            <div class="grid-2">${cls.groups.map(g => {
+              const s = state.ecom.shops.find(x => x.id === g.shopId), m = getShopMetrics(g.shopId);
+              return `<div class="card" style="padding:14px;box-shadow:none;">
+                <strong>${escapeHTML(g.name)}</strong>
+                <div style="font-size:12px;color:var(--text-muted);margin:4px 0 8px;">Thành viên: ${escapeHTML(g.members.join(', '))}</div>
+                <div style="font-size:12px;padding:8px;border-radius:8px;background:var(--surface-2);margin-bottom:10px;">🏪 Shop: <strong>${escapeHTML(s?s.name:'Chưa gắn')}</strong><br/>📦 ${m.prods.length} SP • SEO ${m.avgSeo}/100 • 🧾 ${m.orders.length} đơn • 💰 ${fmtVND(m.revenue)}</div>
+                <div style="display:flex;gap:8px;"><button class="btn btn-teacher btn-xs" onclick="inspectGroupEvidence('${g.id}')">🔍 Soi Gian hàng & Minh chứng</button><button class="btn btn-outline btn-xs" onclick="teacherSubTab='rubric'; renderView()">Chấm Rubric</button></div>
+              </div>`;
+            }).join('')}</div>
+          </div>`;
+      } else if (teacherSubTab === 'lessons') {
+        body = `
+          <div class="card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h3 style="font-size:16px;font-weight:800;">📚 Quản lý Bài giảng & Học liệu</h3>
+              <button class="btn btn-teacher btn-sm" onclick="openCreateLessonModal()">+ Đăng bài giảng</button>
+            </div>
+            ${cls.lessons.map(l => `<div style="padding:14px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;"><strong>${escapeHTML(l.title)}</strong><span class="demo-tag">⏱️ ${escapeHTML(l.duration)}</span></div><p style="font-size:13px;color:var(--text-muted);margin-top:4px;">${escapeHTML(l.summary)}</p></div>`).join('')}
+          </div>`;
+      } else if (teacherSubTab === 'assignments') {
+        body = `
+          <div class="card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h3 style="font-size:16px;font-weight:800;">📝 Giao bài tập & Thiết lập thời hạn</h3>
+              <button class="btn btn-teacher btn-sm" onclick="openAssignModal()">+ Giao bài mới</button>
+            </div>
+            ${cls.assignments.map(a => {
+              const subs = cls.submissions.filter(s => s.assignId === a.id);
+              return `<div style="padding:14px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span class="status-pill status-teacher">${escapeHTML(a.type)}</span><span style="font-size:12px;font-weight:700;color:var(--danger);">⏰ Hạn: ${escapeHTML(a.deadline)}</span></div>
+                <h4 style="margin:6px 0 4px;">${escapeHTML(a.title)}</h4>
+                <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">${escapeHTML(a.desc || '')}</p>
+                <div style="font-size:12px;font-weight:700;color:var(--primary);">📥 Đã nhận ${subs.length} bài nộp minh chứng</div>
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else if (teacherSubTab === 'progress') {
+        body = `
+          <div class="card" style="padding:18px;">
+            <h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">📈 Theo dõi tiến độ thực hành TMĐT trực tiếp</h3>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Nhóm / Gian hàng</th><th>SP & SEO</th><th>Voucher & Feed</th><th>Đơn & Doanh thu</th><th>Minh chứng</th><th>Kiểm tra</th></tr></thead><tbody>
+              ${cls.groups.map(g => {
+                const s = state.ecom.shops.find(x => x.id === g.shopId), m = getShopMetrics(g.shopId);
+                const subCount = cls.submissions.filter(x => x.groupId === g.id).length;
+                return `<tr>
+                  <td><strong>${escapeHTML(g.name)}</strong><div style="font-size:11.5px;color:var(--primary);">🏪 ${escapeHTML(s?s.name:'-')}</div></td>
+                  <td>${m.prods.length} SP • <strong>SEO ${m.avgSeo}</strong></td>
+                  <td>${m.vouchers.length} mã • ${m.communityShares} bài</td>
+                  <td>${m.orders.length} đơn • <strong style="color:var(--success);">${fmtVND(m.revenue)}</strong></td>
+                  <td>${subCount} bài nộp</td>
+                  <td><button class="btn btn-teacher btn-xs" onclick="inspectGroupEvidence('${g.id}')">🔍 Chi tiết</button></td>
+                </tr>`;
+              }).join('')}
+            </tbody></table></div>
+          </div>`;
+      } else if (teacherSubTab === 'rubric') {
+        body = `
+          <div class="card" style="padding:18px;">
+            <h3 style="font-size:16px;font-weight:800;margin-bottom:4px;">✅ Chấm điểm Rubric & Nhận xét (Chỉ Giảng viên)</h3>
+            <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:14px;">Dựa trên dữ liệu thực tế kéo từ Seller Center, Market Lab, Pancake POS và Community Lab.</p>
+            ${cls.groups.map(g => {
+              const m = getShopMetrics(g.shopId), total = ((g.rubric.setup+g.rubric.seo+g.rubric.marketing+g.rubric.ops+g.rubric.finance)/5).toFixed(2);
+              return `<div style="padding:14px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;background:var(--surface-2);">
+                <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                  <div><strong>${escapeHTML(g.name)}</strong> <button class="btn btn-outline btn-xs" onclick="inspectGroupEvidence('${g.id}')">🔍 Soi minh chứng</button></div>
+                  <span class="status-pill status-ok" style="font-size:13px;">Tổng điểm: ${total}/10</span>
+                </div>
+                <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">Live KPI: ${m.prods.length} SP • SEO ${m.avgSeo} • ${m.orders.length} đơn • ${fmtVND(m.revenue)} • ${m.communityShares} bài Feed</div>
+                <div class="grid-3" style="margin-bottom:10px;">${[['setup','1. Thiết lập Shop'],['seo','2. Sản phẩm & SEO'],['marketing','3. Marketing & Social'],['ops','4. Vận hành POS'],['finance','5. Tài chính P&L']].map(([k,l])=>`<div style="background:var(--surface);padding:8px;border-radius:8px;border:1px solid var(--border);"><div style="font-size:11.5px;font-weight:700;">${l}: <span style="color:var(--teacher);">${g.rubric[k]}</span></div><input type="range" min="0" max="10" step="0.5" value="${g.rubric[k]}" style="width:100%;" oninput="updateRubric('${g.id}','${k}',this.value)" /></div>`).join('')}</div>
+                <input class="form-control" value="${escapeHTML(g.feedback)}" onchange="updateRubricFeedback('${g.id}',this.value)" placeholder="Nhập nhận xét của giảng viên..." />
+              </div>`;
+            }).join('')}
+          </div>`;
+      } else if (teacherSubTab === 'report') {
+        body = `
+          <div class="card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+              <div><h3 style="font-size:16px;font-weight:800;">📄 Báo cáo tổng hợp lớp ${escapeHTML(cls.code)}</h3><p style="font-size:12.5px;color:var(--text-muted);">Xuất bảng điểm Rubric + KPI thực hành ra file CSV chuẩn UTF-8.</p></div>
+              <button class="btn btn-success btn-sm" onclick="exportUniClassCSV()">⬇️ Xuất báo cáo (.CSV)</button>
+            </div>
+            <div class="table-wrap"><table class="data-table"><thead><tr><th>Nhóm</th><th>SP</th><th>SEO TB</th><th>Đơn hàng</th><th>Doanh thu</th><th>Điểm Rubric</th><th>Nhận xét</th></tr></thead><tbody>
+              ${cls.groups.map(g => { const m = getShopMetrics(g.shopId), sc = ((g.rubric.setup+g.rubric.seo+g.rubric.marketing+g.rubric.ops+g.rubric.finance)/5).toFixed(2); return `<tr><td><strong>${escapeHTML(g.name)}</strong></td><td>${m.prods.length}</td><td>${m.avgSeo}</td><td>${m.orders.length}</td><td>${fmtVND(m.revenue)}</td><td style="font-weight:800;color:var(--success);">${sc}/10</td><td style="font-size:12px;">${escapeHTML(g.feedback)}</td></tr>`; }).join('')}
+            </tbody></table></div>
+          </div>`;
+      }
+
+      return `
+        <div class="teacher-hero">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+            <div>
+              <span class="verified-badge" style="background:rgba(255,255,255,0.2);color:#fff;">👩‍🏫 TEACHER DASHBOARD • ${escapeHTML(state.auth.lecturerProfile.code)}</span>
+              <h2 style="font-size:20px;font-weight:800;margin-top:6px;">${escapeHTML(cls.code)} — ${escapeHTML(cls.name)}</h2>
+              <p style="font-size:12.5px;opacity:0.9;">Giảng viên: ${escapeHTML(state.auth.lecturerProfile.name)} • ${escapeHTML(cls.semester)}</p>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <select class="form-control" style="padding:6px 10px;font-size:12.5px;width:auto;color:#0f172a;background:#fff;" onchange="state.uniclass.activeClassId=this.value; saveState(); renderView()">
+                ${state.uniclass.classes.map(c => `<option value="${c.id}" ${c.id===cls.id?'selected':''}>${escapeHTML(c.code)}</option>`).join('')}
+              </select>
+              <button class="btn btn-accent btn-sm" onclick="openCreateClassModal()">+ Tạo lớp</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="padding:12px 14px;margin-bottom:16px;">
+          <div class="pill-row">${tabs.map(t => `<button class="filter-pill teacher-pill ${teacherSubTab===t.id?'active':''}" onclick="teacherSubTab='${t.id}'; renderView()">${t.label}</button>`).join('')}</div>
+        </div>
+        ${body}`;
+    }
+
+    /* 10B. GIAO DIỆN SINH VIÊN (STUDENT UNICLASS — CHỈ THAM GIA, HỌC, NỘP BÀI, XEM ĐIỂM) */
+    function renderStudentUniClass() {
+      const cls = state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId) || state.uniclass.classes[0];
+      const myRecord = cls.students.find(s => s.mssv === state.currentUser.mssv);
+      const myGroup = myRecord ? cls.groups.find(g => g.id === myRecord.groupId) : null;
+      const tabs = [
+        { id: 'myclass', label: '1. Lớp học & Nhóm của tôi' },
+        { id: 'lessons', label: `2. Bài giảng (${cls.lessons.length})` },
+        { id: 'assignments', label: `3. Bài tập & Nộp bài (${cls.assignments.length})` },
+        { id: 'grades', label: '4. Kết quả & Nhận xét GV' }
+      ];
+
+      let body = '';
+      if (studentUniTab === 'myclass') {
+        const m = myGroup ? getShopMetrics(myGroup.shopId) : null;
+        const shop = myGroup ? state.ecom.shops.find(s => s.id === myGroup.shopId) : null;
+        body = `
+          <div class="card" style="padding:18px;margin-bottom:16px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+              <div>
+                <h3 style="font-size:16px;font-weight:800;">🎓 Tham gia lớp học phần bằng Mã lớp</h3>
+                <p style="font-size:12.5px;color:var(--text-muted);">Sinh viên chỉ tham gia lớp đã được Giảng viên tạo (VD: <code>ECOM301-K23</code>).</p>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="openJoinClassModal()">+ Nhập mã tham gia lớp</button>
+            </div>
+          </div>
+          ${myGroup ? `
+            <div class="card" style="padding:18px;">
+              <span class="status-pill status-ok" style="margin-bottom:8px;">✓ Đã ghi danh lớp ${escapeHTML(cls.code)}</span>
+              <h3 style="font-size:17px;font-weight:800;">${escapeHTML(myGroup.name)}</h3>
+              <p style="font-size:13px;color:var(--text-muted);margin:4px 0 12px;">Thành viên: ${escapeHTML(myGroup.members.join(', '))}</p>
+              <div class="grid-4" style="margin-bottom:14px;">
+                <div class="kpi-card"><div class="kpi-label">Gian hàng liên kết</div><div style="font-weight:800;font-size:13.5px;color:var(--primary);margin-top:4px;">${escapeHTML(shop?shop.name:'-')}</div></div>
+                <div class="kpi-card"><div class="kpi-label">Sản phẩm / SEO TB</div><div class="kpi-value">${m.prods.length} • ${m.avgSeo}</div></div>
+                <div class="kpi-card"><div class="kpi-label">Đơn hàng thực hành</div><div class="kpi-value">${m.orders.length}</div></div>
+                <div class="kpi-card"><div class="kpi-label">Doanh thu nhóm</div><div class="kpi-value" style="color:var(--success);">${fmtVND(m.revenue)}</div></div>
+              </div>
+              <button class="btn btn-primary btn-sm" onclick="state.ecom.activeShopId='${myGroup.shopId}'; switchTab('ecom')">🛒 Vào Kênh TMĐT Lab thực hành</button>
+            </div>
+          ` : `<div class="card" style="padding:24px;text-align:center;color:var(--text-muted);">Bạn chưa được phân nhóm trong lớp này. Hãy nhập mã lớp hoặc liên hệ Giảng viên!</div>`}`;
+      } else if (studentUniTab === 'lessons') {
+        body = `<div class="card" style="padding:18px;"><h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">📚 Bài giảng môn ${escapeHTML(cls.name)}</h3>
+          ${cls.lessons.map(l => `<div style="padding:14px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;"><div style="display:flex;justify-content:space-between;"><strong>${escapeHTML(l.title)}</strong><span class="demo-tag">⏱️ ${escapeHTML(l.duration)}</span></div><p style="font-size:13px;color:var(--text-muted);margin:6px 0;">${escapeHTML(l.summary)}</p><a href="${l.link}" target="_blank" rel="noopener noreferrer" style="font-size:12.5px;font-weight:700;">Xem tài liệu tham khảo ↗</a></div>`).join('')}
+        </div>`;
+      } else if (studentUniTab === 'assignments') {
+        body = `<div class="card" style="padding:18px;"><h3 style="font-size:16px;font-weight:800;margin-bottom:12px;">📝 Bài tập & Nộp minh chứng thực hành</h3>
+          ${cls.assignments.map(a => {
+            const mySub = myGroup ? cls.submissions.find(s => s.assignId === a.id && s.groupId === myGroup.id) : null;
+            return `<div style="padding:14px;border:1px solid var(--border);border-radius:12px;margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"><span class="verified-badge">${escapeHTML(a.type)}</span><span style="font-size:12px;font-weight:700;color:var(--danger);">⏰ Hạn nộp: ${escapeHTML(a.deadline)}</span></div>
+              <h4 style="margin:6px 0 4px;">${escapeHTML(a.title)}</h4>
+              <p style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">${escapeHTML(a.desc || '')}</p>
+              ${mySub
+                ? `<div style="padding:10px;border-radius:10px;background:var(--success-soft);font-size:12.5px;"><strong>✅ Đã nộp (${escapeHTML(mySub.submittedAt)}):</strong> ${escapeHTML(mySub.note)}</div>`
+                : `<button class="btn btn-primary btn-sm" onclick="openSubmitAssignModal('${a.id}')">📤 Nộp bài & Minh chứng</button>`}
+            </div>`;
+          }).join('')}
+        </div>`;
+      } else if (studentUniTab === 'grades') {
+        if (!myGroup) {
+          body = `<div class="card" style="padding:24px;text-align:center;color:var(--text-muted);">Chưa có dữ liệu điểm nhóm.</div>`;
+        } else {
+          const r = myGroup.rubric, total = ((r.setup+r.seo+r.marketing+r.ops+r.finance)/5).toFixed(2);
+          body = `<div class="card" style="padding:18px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;"><h3 style="font-size:16px;font-weight:800;">🏆 Kết quả đánh giá Rubric (${escapeHTML(myGroup.name)})</h3><span class="status-pill status-ok" style="font-size:14px;">Tổng điểm: ${total}/10</span></div>
+            <div class="grid-3" style="margin-bottom:14px;">
+              <div class="kpi-card"><div class="kpi-label">1. Thiết lập Shop</div><div class="kpi-value">${r.setup}/10</div></div>
+              <div class="kpi-card"><div class="kpi-label">2. Sản phẩm & SEO</div><div class="kpi-value">${r.seo}/10</div></div>
+              <div class="kpi-card"><div class="kpi-label">3. Marketing & Social</div><div class="kpi-value">${r.marketing}/10</div></div>
+              <div class="kpi-card"><div class="kpi-label">4. Vận hành POS</div><div class="kpi-value">${r.ops}/10</div></div>
+              <div class="kpi-card"><div class="kpi-label">5. Tài chính P&L</div><div class="kpi-value">${r.finance}/10</div></div>
+            </div>
+            <div style="padding:12px;border-radius:12px;background:var(--surface-2);font-size:13.5px;"><strong>💬 Nhận xét của Giảng viên (${escapeHTML(cls.lecturer)}):</strong><br/>${escapeHTML(myGroup.feedback || 'Chưa có nhận xét.')}</div>
+          </div>`;
+        }
+      }
+
+      return `
+        <div class="card" style="padding:18px;margin-bottom:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <span class="verified-badge">🎓 UniClass Sinh viên • ${escapeHTML(cls.semester)}</span>
+              <h2 style="font-size:19px;font-weight:800;margin-top:4px;">${escapeHTML(cls.code)} — ${escapeHTML(cls.name)}</h2>
+              <p style="font-size:12.5px;color:var(--text-muted);">Giảng viên: <strong>${escapeHTML(cls.lecturer)}</strong></p>
+            </div>
+            <select class="form-control" style="padding:6px 10px;font-size:12.5px;width:auto;" onchange="state.uniclass.activeClassId=this.value; saveState(); renderView()">
+              ${state.uniclass.classes.map(c => `<option value="${c.id}" ${c.id===cls.id?'selected':''}>${escapeHTML(c.code)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="pill-row">${tabs.map(t => `<button class="filter-pill ${studentUniTab===t.id?'active':''}" onclick="studentUniTab='${t.id}'; renderView()">${t.label}</button>`).join('')}</div>
+        </div>
+        ${body}`;
+    }
+
+    /* =========================================================
+       UNICLASS ACTIONS (KIỂM TRA QUYỀN THỰC SỰ BẰNG requireRole)
+    ========================================================= */
+    function inspectGroupEvidence(grpId) {
+      if (!requireRole('lecturer', 'kiểm tra minh chứng chi tiết của nhóm')) return;
+      const cls = state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId);
+      const g = cls.groups.find(x => x.id === grpId);
+      const shop = state.ecom.shops.find(s => s.id === g.shopId);
+      const m = getShopMetrics(g.shopId);
+      const subs = cls.submissions.filter(s => s.groupId === g.id);
+      openModal(`
+        <div class="modal-header"><h3>🔍 Kiểm tra thực hành: ${escapeHTML(g.name)}</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div>
+        <div style="margin-bottom:12px;font-size:13px;">
+          <strong>🏪 Gian hàng:</strong> ${escapeHTML(shop ? shop.name : 'Chưa liên kết')} • <strong>Doanh thu:</strong> <span style="color:var(--success);font-weight:800;">${fmtVND(m.revenue)}</span> • <strong>SEO TB:</strong> ${m.avgSeo}/100
+        </div>
+        <h4 style="font-size:13.5px;margin-bottom:6px;">📦 Sản phẩm đang bán (${m.prods.length})</h4>
+        <div style="margin-bottom:12px;">${m.prods.map(p => `<div class="mini-list-item"><img src="${p.img}" onerror="fallbackImg(this,'SP')" style="width:36px;height:36px;border-radius:8px;object-fit:cover;" /><div style="flex:1;"><strong>${escapeHTML(p.name)}</strong><div style="font-size:11.5px;color:var(--text-muted);">${fmtVND(p.price)} • Kho WH01: ${p.stockWH01} • SEO: ${calcProductSEO(p).score}/100</div></div></div>`).join('') || '<p style="font-size:12px;color:var(--text-muted);">Chưa có sản phẩm.</p>'}</div>
+        <h4 style="font-size:13.5px;margin-bottom:6px;">🧾 Đơn hàng phát sinh (${m.orders.length})</h4>
+        <div style="margin-bottom:12px;">${m.orders.map(o => `<div style="font-size:12px;padding:6px 8px;background:var(--surface-2);border-radius:8px;margin-bottom:4px;"><strong>${o.id}</strong> (${o.channel}) — ${escapeHTML(o.productName)} × ${o.qty} = <strong>${fmtVND(o.total)}</strong> [${o.status}]</div>`).join('') || '<p style="font-size:12px;color:var(--text-muted);">Chưa có đơn hàng.</p>'}</div>
+        <h4 style="font-size:13.5px;margin-bottom:6px;">📤 Bài nộp minh chứng (${subs.length})</h4>
+        <div>${subs.map(s => `<div style="font-size:12px;padding:8px;border:1px solid var(--border);border-radius:8px;margin-bottom:6px;"><strong>${escapeHTML(s.studentName)}</strong> (${s.submittedAt}): ${escapeHTML(s.note)}</div>`).join('') || '<p style="font-size:12px;color:var(--text-muted);">Chưa nộp minh chứng.</p>'}</div>
+      `);
+    }
+
+    function openCreateClassModal() {
+      if (!requireRole('lecturer', 'tạo lớp học mới')) return;
+      openModal(`<div class="modal-header"><h3>👩‍🏫 Tạo lớp UniClass mới</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitClass(event)"><div class="form-group"><label>Mã lớp</label><input id="ucC" class="form-control" required placeholder="VD: MKT205-K24" /></div><div class="form-group"><label>Tên môn học</label><input id="ucN" class="form-control" required /></div><div class="form-group"><label>Học kỳ</label><input id="ucS" class="form-control" value="HK1 2026–2027" required /></div><button class="btn btn-teacher btn-full" type="submit">Tạo lớp học</button></form>`);
+    }
+    function submitClass(e) {
+      e.preventDefault();
+      if (!requireRole('lecturer', 'tạo lớp học mới')) return;
+      const id = 'cls' + Date.now();
+      state.uniclass.classes.push({ id, code: document.getElementById('ucC').value.trim().toUpperCase(), name: document.getElementById('ucN').value.trim(), lecturer: state.auth.lecturerProfile.name, semester: document.getElementById('ucS').value.trim(), students: [], lessons: [], groups: [], assignments: [], submissions: [] });
+      state.uniclass.activeClassId = id; saveState(); closeModal(); renderView(); showToast('✅ Đã tạo lớp học mới!');
+    }
+
+    function openAddStudentModal() {
+      if (!requireRole('lecturer', 'thêm sinh viên vào lớp')) return;
+      const cls = state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId);
+      openModal(`<div class="modal-header"><h3>👨‍🎓 Thêm sinh viên vào lớp</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitAddStudent(event)"><div class="form-group"><label>MSSV</label><input id="stMssv" class="form-control" required placeholder="231A010xxx" /></div><div class="form-group"><label>Họ tên</label><input id="stName" class="form-control" required /></div><div class="form-group"><label>Khoa / Khóa</label><input id="stFac" class="form-control" value="CNTT — K23" required /></div><div class="form-group"><label>Phân vào nhóm</label><select id="stGrp" class="form-control"><option value="">Chưa phân nhóm</option>${cls.groups.map(g=>`<option value="${g.id}">${escapeHTML(g.name)}</option>`).join('')}</select></div><button class="btn btn-teacher btn-full" type="submit">Thêm sinh viên</button></form>`);
+    }
+    function submitAddStudent(e) {
+      e.preventDefault();
+      if (!requireRole('lecturer', 'thêm sinh viên vào lớp')) return;
+      const cls = state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId);
+      cls.students.push({ mssv: document.getElementById('stMssv').value.trim(), name: document.getElementById('stName').value.trim(), faculty: document.getElementById('stFac').value.trim(), groupId: document.getElementById('stGrp').value });
+      saveState(); closeModal(); renderView(); showToast('✅ Đã thêm sinh viên!');
+    }
+
+    function openCreateGroupModal() {
+      if (!requireRole('lecturer', 'phân nhóm thực hành')) return;
+      openModal(`<div class="modal-header"><h3>👥 Tạo nhóm thực hành</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitGroup(event)"><div class="form-group"><label>Tên nhóm</label><input id="ugN" class="form-control" required /></div><div class="form-group"><label>Thành viên (cách nhau dấu phẩy)</label><input id="ugM" class="form-control" required /></div><div class="form-group"><label>Liên kết Gian hàng TMĐT</label><select id="ugS" class="form-control">${state.ecom.shops.map(s=>`<option value="${s.id}">${escapeHTML(s.name)}</option>`).join('')}</select></div><button class="btn btn-teacher btn-full" type="submit">Tạo nhóm</button></form>`);
+    }
+    function submitGroup(e) {
+      e.preventDefault();
+      if (!requireRole('lecturer', 'phân nhóm thực hành')) return;
+      state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId).groups.push({ id: 'grp'+Date.now(), name: document.getElementById('ugN').value.trim(), shopId: document.getElementById('ugS').value, members: document.getElementById('ugM').value.split(',').map(x=>x.trim()).filter(Boolean), rubric: { setup:8, seo:8, marketing:8, ops:8, finance:8 }, feedback: '' });
+      saveState(); closeModal(); renderView(); showToast('✅ Đã tạo nhóm mới!');
+    }
+
+    function openCreateLessonModal() {
+      if (!requireRole('lecturer', 'đăng bài giảng')) return;
+      openModal(`<div class="modal-header"><h3>📚 Đăng bài giảng mới</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitLesson(event)"><div class="form-group"><label>Tiêu đề bài giảng</label><input id="lsT" class="form-control" required /></div><div class="form-group"><label>Thời lượng</label><input id="lsD" class="form-control" value="45 phút" required /></div><div class="form-group"><label>Tóm tắt nội dung</label><textarea id="lsS" class="form-control" rows="3" required></textarea></div><button class="btn btn-teacher btn-full" type="submit">Đăng bài giảng</button></form>`);
+    }
+    function submitLesson(e) {
+      e.preventDefault();
+      if (!requireRole('lecturer', 'đăng bài giảng')) return;
+      state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId).lessons.push({ id: 'ls'+Date.now(), title: document.getElementById('lsT').value.trim(), duration: document.getElementById('lsD').value.trim(), summary: document.getElementById('lsS').value.trim(), link: 'https://vhu.edu.vn' });
+      saveState(); closeModal(); renderView(); showToast('✅ Đã đăng bài giảng!');
+    }
+
+    function openAssignModal() {
+      if (!requireRole('lecturer', 'giao bài tập mới')) return;
+      openModal(`<div class="modal-header"><h3>📝 Giao bài tập / Tình huống</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitAssign(event)"><div class="form-group"><label>Tiêu đề nhiệm vụ</label><input id="asT" class="form-control" required /></div><div class="grid-2"><div class="form-group"><label>Phân hệ</label><select id="asTy" class="form-control"><option>Seller Center & SEO</option><option>Marketing & Social</option><option>Vận hành & Tài chính</option></select></div><div class="form-group"><label>Hạn nộp</label><input id="asD" class="form-control" value="25/12/2026" required /></div></div><div class="form-group"><label>Yêu cầu chi tiết</label><textarea id="asDesc" class="form-control" rows="3" required></textarea></div><button class="btn btn-teacher btn-full" type="submit">Giao bài cho lớp</button></form>`);
+    }
+    function submitAssign(e) {
+      e.preventDefault();
+      if (!requireRole('lecturer', 'giao bài tập mới')) return;
+      state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId).assignments.unshift({ id: 'a'+Date.now(), title: document.getElementById('asT').value.trim(), type: document.getElementById('asTy').value, deadline: document.getElementById('asD').value.trim(), desc: document.getElementById('asDesc').value.trim() });
+      saveState(); closeModal(); renderView(); showToast('✅ Đã giao bài tập mới!');
+    }
+
+    function updateRubric(gid, k, v) {
+      if (!requireRole('lecturer', 'chấm điểm Rubric')) return;
+      state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId).groups.find(x => x.id === gid).rubric[k] = Number(v);
+      saveState(); renderView();
+    }
+    function updateRubricFeedback(gid, txt) {
+      if (!requireRole('lecturer', 'viết nhận xét đánh giá')) return;
+      state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId).groups.find(x => x.id === gid).feedback = txt;
+      saveState(); showToast('✅ Đã lưu nhận xét giảng viên!');
+    }
+    function exportUniClassCSV() {
+      if (!requireRole('lecturer', 'xuất báo cáo điểm lớp')) return;
+      const cls = state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId);
+      const rows = [['Lop','Nhom','So SP','SEO TB','So don','Doanh thu','Diem Rubric','Nhan xet']];
+      cls.groups.forEach(g => { const m = getShopMetrics(g.shopId), sc = ((g.rubric.setup+g.rubric.seo+g.rubric.marketing+g.rubric.ops+g.rubric.finance)/5).toFixed(2); rows.push([cls.code, g.name, m.prods.length, m.avgSeo, m.orders.length, m.revenue, sc, g.feedback]); });
+      const blob = new Blob(['\uFEFF' + rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `BaoCao_${cls.code}.csv`; a.click(); showToast('📄 Đã tải file CSV!');
+    }
+
+    /* STUDENT-ONLY UNICLASS ACTIONS */
+    function openJoinClassModal() {
+      if (!requireRole('student', 'tham gia lớp học')) return;
+      openModal(`<div class="modal-header"><h3>🎓 Tham gia lớp bằng Mã lớp</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitJoinClass(event)"><div class="form-group"><label>Nhập mã lớp (do Giảng viên cung cấp)</label><input id="jcCode" class="form-control" required placeholder="VD: ECOM301-K23" style="text-transform:uppercase;" /></div><button class="btn btn-primary btn-full" type="submit">Tham gia lớp</button></form>`);
+    }
+    function submitJoinClass(e) {
+      e.preventDefault();
+      if (!requireRole('student', 'tham gia lớp học')) return;
+      const code = document.getElementById('jcCode').value.trim().toUpperCase();
+      const cls = state.uniclass.classes.find(c => c.code.toUpperCase() === code);
+      if (!cls) return showToast('❌ Không tìm thấy mã lớp này!');
+      if (!cls.students.some(s => s.mssv === state.currentUser.mssv)) {
+        cls.students.push({ mssv: state.currentUser.mssv, name: state.currentUser.name, faculty: state.currentUser.faculty, groupId: cls.groups[0] ? cls.groups[0].id : '' });
+      }
+      state.uniclass.activeClassId = cls.id; saveState(); closeModal(); renderView(); showToast(`✅ Đã tham gia lớp ${cls.code}!`);
+    }
+
+    function openSubmitAssignModal(assignId) {
+      if (!requireRole('student', 'nộp bài tập')) return;
+      openModal(`<div class="modal-header"><h3>📤 Nộp bài & Minh chứng thực hành</h3><button class="btn btn-outline btn-sm" onclick="closeModal()">✕</button></div><form onsubmit="submitStudentAssign(event,'${assignId}')"><div class="form-group"><label>Mô tả kết quả thực hành</label><textarea id="subNote" class="form-control" rows="3" required placeholder="VD: Đã tạo 3 sản phẩm chuẩn SEO, phát sinh 2 đơn POS..."></textarea></div><div class="form-group"><label>Đường dẫn / Vị trí minh chứng</label><input id="subUrl" class="form-control" value="TMĐT Lab → Seller Center & Market Lab" required /></div><button class="btn btn-primary btn-full" type="submit">Gửi bài nộp cho Giảng viên</button></form>`);
+    }
+    function submitStudentAssign(e, assignId) {
+      e.preventDefault();
+      if (!requireRole('student', 'nộp bài tập')) return;
+      const cls = state.uniclass.classes.find(c => c.id === state.uniclass.activeClassId);
+      const myRec = cls.students.find(s => s.mssv === state.currentUser.mssv);
+      cls.submissions.unshift({
+        id: 'sub' + Date.now(), assignId, groupId: myRec ? myRec.groupId : '',
+        studentName: state.currentUser.name, mssv: state.currentUser.mssv,
+        note: document.getElementById('subNote').value.trim(),
+        evidenceUrl: document.getElementById('subUrl').value.trim(),
+        submittedAt: new Date().toLocaleString('vi-VN'), status: 'Chờ duyệt'
+      });
+      state.currentUser.coins += 20; saveState(); closeModal(); renderView(); showToast('✅ Đã nộp bài thành công! (+20 VHU Coins)');
+    }
+
+    applyTheme();
+    renderAll();
+  </script>
+</body>
+</html>
